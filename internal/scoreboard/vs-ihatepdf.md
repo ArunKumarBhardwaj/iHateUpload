@@ -21,16 +21,16 @@ ihatepdf.cv is the rival that matters most: like us it processes files in the br
 - When we ship or measure something, update the row in the same commit.
 - Their tool list comes from `https://www.ihatepdf.cv/sitemap.xml` (last pulled 2026-10-17: 68 tool pages).
 
-## Summary (2026-10-21)
+## Summary (2026-12-12)
 
 | | Count |
 |---|---|
 | ✅ We are better (measured) | 37 rows |
 | 🟰 Equal (measured) | 22 rows |
 | ⚠️ They are better | 0 rows |
-| ❔ Shared, not compared yet | 1 rows |
-| ➕ Only we have | 21 tools (section 3) |
-| ❌ Only they have | 10 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
+| ❔ Shared, not compared yet | 4 rows |
+| ➕ Only we have | 63 tools (section 3) |
+| ❌ Only they have | 12 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
 
 Biggest wins: Compress PDF, PDF to Word (editable), page speed, accessibility, privacy hygiene, all image tools.
 Biggest gaps: on-device AI, blog content (113 posts vs none).
@@ -113,6 +113,9 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | HTML to PDF | Inline and <style> CSS (colour, background, borders, fonts, alignment), lists, tables, data images, A4/Letter/Legal/A3, orientation; text selectable | Full CSS as a raster (text not selectable), page size, orientation | 🟰 | merged from wave2 branches, agent browser-proved + lead render check; rival features from head-to-head notes, wave 2; no fresh side-by-side, 2026-10-17 (ours selectable, theirs keeps more CSS) |
 | Scan to PDF (camera) | Camera or photo upload; auto-detected corners with drag handles, perspective fix, edge trim; filters (original, document, grayscale, B&W, photo), brightness/contrast, turn, reorder/delete; page size; searchable OCR text layer (on by default) | Corner crop, filters, brightness/contrast, OCR text layer (20 languages) | ✅ | 2 synthetic perspective photos, defaults: ours corners found and page straight, theirs no crop (tilted page on background); Document 246 KB vs 355 KB, B&W 8.9 KB vs 310 KB; our OCR text clean, theirs mangled; 0.25 s (5 s with OCR) vs ~7 s. Lead checked renders. internal/benchmarks/scan, 2026-10-19 |
 | Ask / chat with PDF | Multi-turn chat, up to 10 PDFs, page-marked text, our server (no key) or own Gemini key from the browser (key stored only if ticked); honest copy | BYO Gemini key, multi-turn, up to 10 PDFs | 🟰 | Feature parity; ours adds a no-key path. Network mocked in tests, no live side-by-side (no key). internal/benchmarks/ask, 2026-10-19 |
+| Delete PDF Pages | /tools/delete-pages: click or type pages, kept pages copied to a new file | /delete-pdf-pages | ❔ | Their sitemap, 2026-12-12; not compared |
+| Text to PDF | /tools/text-to-pdf: line breaks kept, font, size, paper, Hindi | /txt-to-pdf | ❔ | Their sitemap, 2026-12-12; not compared |
+| PDF Inspector | /tools/pdf-info: version, sizes, fonts, security, scripts, attachments, what takes the space | /pdf-size-analyzer | ❔ | Their sitemap, 2026-12-12; not compared |
 
 ## 3. Only we have
 
@@ -134,6 +137,10 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | PDF to Markdown (GFM: headings, nested lists, pipe tables, links; zip with pictures; OCR; batch) | Not in their sitemap (they have Markdown to PDF only), 2026-10-24. Premium on iLovePDF after 2 free runs; on the shared invoice their table was one cell, ours 4 columns. Ours on 20 docs: text 0.99, headings 0.87, tables 1.00, lists 0.89, links 1.00. internal/benchmarks/pdf-to-markdown |
 | PDF to PDF/A (1b, 2b, 3b; batch, in the browser) | Not in their sitemap, 2026-10-24. Premium on iLovePDF (one free try, then a sign-up wall). Ours: 33/33 veraPDF-valid on an 11-file synthetic corpus, production build, 0 uploads. internal/benchmarks/pdfa |
 | Exam Photo & Signature Resizer (SSC, UPSC, NEET, JEE, CUET, IBPS, SBI, RRB, PAN presets; exact pixels, KB band, DPI; signature ink trim and paper whitening; optional name/date band; check that re-reads the output JPG; 9 per-exam pages) | Their sitemap has no image tools, 2026-10-17. Rules read from each body's official 2026 notice (sources and dates on each page). Live, synthetic images: all 9 presets, 21 files, every check green, sizes and pixels confirmed again with the browser decoder. internal/exam-photo/decisions.tsv |
+| 15 more image tools: photo metadata, hide parts, watermark, join, split, white background, round, social sizes, converter, WebP/PNG/AVIF/SVG pages, GIF, favicon | No image tools in their sitemap, 2026-12-12. Ours run end to end in the browser on synthetic files the same day |
+| PDF Booklet, PDF Margins, Change PDF Password, Extract Attachments, PDF to WebP | No page of their own in their sitemap, 2026-12-12 (a mode inside another tool was not ruled out) |
+| Create ZIP, Extract ZIP, Encrypt a File, Decrypt a File | Not in their sitemap, 2026-12-12 |
+| 18 video and audio tools: trim, compress, convert, crop, resize, rotate, mute, speed, GIF, pictures, MP3, join, volume, silence, reverse | No page in their sitemap, 2026-12-12; their only audio pages are audio-to-pdf and pdf-to-audio. Ours ran end to end in Chrome on synthetic clips the same day |
 | Drop-a-file tool suggester on the homepage | section 1 |
 
 ## 4. Only they have (our gap list)
@@ -143,6 +150,8 @@ Priority is our guess at value for a privacy-first PDF site; "skip" means off-br
 | Tool | Priority | Notes |
 |---|---|---|
 | Recent files / starred | Low | Local-only storage |
+| PDF to TIFF, TIFF to PDF, PDF to CSV, SVG / GIF / BMP to PDF | Medium | New pages in their sitemap, pulled 2026-12-12; CSV is covered by our PDF to Excel |
+| Redaction checker, Privacy scanner | Medium | In their sitemap, 2026-12-12 |
 | PDF to EPUB, eBook to PDF | Low | |
 | Create PDF (blank editor) | Low | |
 | Summarize PDF (on-device) | Low | transformers.js |

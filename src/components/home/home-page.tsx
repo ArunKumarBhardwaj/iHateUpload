@@ -51,7 +51,7 @@ export function HomePage({
         </h1>
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-xl text-lg leading-relaxed text-ink/70">
-            {toolCount} PDF and image tools that run on your own device, so
+            {toolCount} PDF, image, video and audio tools that run on your own device, so
             contracts, IDs and medical records never touch a server.
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -307,7 +307,7 @@ function DropStage() {
                   {dragging ? "Let go." : "Drop a file anywhere."}
                 </p>
                 <p className="mt-4 max-w-sm text-ink/60">
-                  PDF, JPG, PNG, HEIC, Word, Excel or PowerPoint. We show the
+                  PDF, photos, Word, Excel, PowerPoint, video or sound. We show the
                   tools that fit, and nothing is read until you pick one.
                 </p>
               </div>

@@ -1,3 +1,4 @@
+import { copyPagesOnly } from "@/lib/page-tools/copy-pages";
 import { encryptionFor } from "@/lib/protect";
 import { unlockPdfBytes, WrongPasswordError } from "@/lib/unlock";
 import imageCompression from "browser-image-compression";
@@ -68,7 +69,7 @@ async function loadHeic2Any() {
   return mod.default;
 }
 
-async function sniffImageKind(
+export async function sniffImageKind(
   file: Blob,
 ): Promise<"jpeg" | "png" | "heic" | "unknown"> {
   const buf = new Uint8Array(await file.slice(0, 12).arrayBuffer());
@@ -92,7 +93,7 @@ async function sniffImageKind(
   return "unknown";
 }
 
-async function encodeCanvasBlob(
+export async function encodeCanvasBlob(
   canvas: HTMLCanvasElement,
   type: string,
   quality?: number,
@@ -138,14 +139,14 @@ async function canvasToWebpBlob(
   }
 }
 
-function imageOutKind(file: File): "jpeg" | "png" | "webp" {
+export function imageOutKind(file: File): "jpeg" | "png" | "webp" {
   const name = file.name.toLowerCase();
   if (file.type === "image/png" || name.endsWith(".png")) return "png";
   if (file.type === "image/webp" || name.endsWith(".webp")) return "webp";
   return "jpeg";
 }
 
-async function canvasToKindBlob(
+export async function canvasToKindBlob(
   canvas: HTMLCanvasElement,
   kind: "jpeg" | "png" | "webp",
 ): Promise<Blob> {
@@ -154,7 +155,7 @@ async function canvasToKindBlob(
   return canvasToJpegBlob(canvas, 0.92);
 }
 
-function extForKind(kind: "jpeg" | "png" | "webp"): string {
+export function extForKind(kind: "jpeg" | "png" | "webp"): string {
   if (kind === "png") return "png";
   if (kind === "webp") return "webp";
   return "jpg";
@@ -231,7 +232,7 @@ async function imageFileToPngBlob(file: File): Promise<Blob> {
  * fires, and names the result something like tempImage1234.jpg. heic2any then
  * throws. Sniff the bytes and pass a JPEG through instead of decoding it twice.
  */
-async function heicFileToJpegBlob(file: File, quality = 0.92): Promise<Blob> {
+export async function heicFileToJpegBlob(file: File, quality = 0.92): Promise<Blob> {
   const kind = await sniffImageKind(file);
   if (kind === "jpeg") return file;
   const heic2any = await loadHeic2Any();
@@ -744,7 +745,7 @@ function uniqueNames(names: string[]) {
 /** Copies the listed pages of `donor` into a fresh document and saves it. */
 async function savePageSubset(donor: PDFDocument, indices: number[]) {
   const out = await PDFDocument.create();
-  const pages = await out.copyPages(donor, indices);
+  const pages = await copyPagesOnly(out, donor, indices);
   for (const page of pages) out.addPage(page);
   return out.save({ useObjectStreams: true });
 }
@@ -981,7 +982,7 @@ async function processPdfToImages(
   }
   if (!files[0]) throw new Error("Choose a PDF to convert.");
 
-  const png = options.format === "png";
+  const { format } = options;
   const quality = jpegQualityValue(options.quality);
   const limits = currentCanvasLimits();
   const { getDocument } = await loadPdfJs();
@@ -1024,11 +1025,15 @@ async function processPdfToImages(
           }
         }
         const blob = await renderPdfPage(page, plan, (canvas) =>
-          png ? canvasToPngBlob(canvas) : canvasToJpegBlob(canvas, quality),
+          format === "png"
+            ? canvasToPngBlob(canvas)
+            : format === "webp"
+              ? canvasToWebpBlob(canvas, quality)
+              : canvasToJpegBlob(canvas, quality),
         );
         results.push({
           id: crypto.randomUUID(),
-          name: `${bases[f]}-page-${pageNum}.${png ? "png" : "jpg"}`,
+          name: `${bases[f]}-page-${pageNum}.${format}`,
           size: blob.size,
           blob,
           originalSize: item.size,
@@ -1050,6 +1055,7 @@ async function processPdfToImages(
 
 export const processPdfToJpg = processPdfToImages;
 export const processPdfToPng = processPdfToImages;
+export const processPdfToWebp = processPdfToImages;
 
 /** Smallest only: flattening pages has to beat the kept-text result by this much. */
 const RASTER_MUST_BEAT = 0.6;
@@ -1187,7 +1193,7 @@ export async function processExtractPages(
   }
 
   const out = await PDFDocument.create();
-  const copied = await out.copyPages(donor, indices);
+  const copied = await copyPagesOnly(out, donor, indices);
   for (const page of copied) out.addPage(page);
   onProgress(0.8);
   const blob = pdfBlob(await out.save({ useObjectStreams: true }));

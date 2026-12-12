@@ -21,6 +21,8 @@ import type { ToolDefinition } from "@/lib/tools";
 export const FILE_THUMBNAIL_LIMIT = 24;
 export const PAGE_THUMBNAIL_LIMIT = 60;
 
+const isPdfFile = (file: File) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+
 /**
  * Renders carry the selection they belong to. A map from an older selection is
  * discarded on read, so nothing has to be cleared before the next one starts.
@@ -64,7 +66,8 @@ export function useFilePreviews(
   const generation = files.map((file) => file.id).join("|");
 
   useEffect(() => {
-    if (files.length === 0) return;
+    // Videos and sounds play in their own panel; decoding one as a picture only fails slowly.
+    if (files.length === 0 || kind === "media") return;
 
     const targets = files.slice(0, FILE_THUMBNAIL_LIMIT);
     const handedOut: ThumbnailState[] = [];
@@ -73,7 +76,7 @@ export function useFilePreviews(
     void (async () => {
       for (const item of targets) {
         const preview =
-          kind === "pdf"
+          kind === "pdf" || (kind === "file" && isPdfFile(item.file))
             ? await pdfPreview(item.file)
             : await imagePreview(item.file);
         if (cancelled) {

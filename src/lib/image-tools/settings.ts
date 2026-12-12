@@ -1,0 +1,162 @@
+import type { JoinSettings, SocialSizeId } from "./layout";
+import type { RatioBox } from "@/lib/tool-options";
+
+export type HideStyle = "black" | "pixelate" | "blur";
+export type WatermarkSpot = "tl" | "tr" | "center" | "bl" | "br" | "tile";
+export type PhotoFormat = "jpg" | "png" | "webp";
+
+/** Every option set of the image tools that draw on a canvas, by its `kind` in ToolOptions. */
+export type ImageToolOptions =
+  | { kind: "image-redact"; boxes: RatioBox[]; style: HideStyle }
+  | {
+      kind: "image-watermark";
+      text: string;
+      spot: WatermarkSpot;
+      /** Letter height as a percent of the picture's shorter side. */
+      size: number;
+      /** 5-100. */
+      opacity: number;
+      color: string;
+      rotation: number;
+    }
+  | ({ kind: "image-join" } & JoinSettings)
+  | { kind: "image-split"; rows: number; cols: number }
+  | {
+      kind: "image-convert";
+      format: PhotoFormat;
+      /** 10-100; JPG and WebP only. */
+      quality: number;
+      /** Shown through see-through areas in a JPG, which has none. */
+      background: string;
+    }
+  | {
+      kind: "svg-png";
+      mode: "scale" | "width";
+      scale: number;
+      width: number;
+    }
+  | {
+      kind: "image-cutout";
+      /** "auto" reads the background from the picture's edge. */
+      colour: string;
+      /** 0-100. */
+      tolerance: number;
+      reach: "everywhere" | "edges";
+      trim: boolean;
+    }
+  | {
+      kind: "image-round";
+      shape: "circle" | "rounded";
+      /** Percent of the shorter side, up to 50. */
+      radius: number;
+    }
+  | {
+      kind: "gif";
+      delayMs: number;
+      width: number;
+      loop: boolean;
+      fit: "fit" | "fill";
+    }
+  | {
+      kind: "social";
+      size: SocialSizeId;
+      fit: "fit" | "fill";
+      /** Fills the space around a fitted picture. "blur" uses the picture itself. */
+      background: string;
+    };
+
+type Kind = ImageToolOptions["kind"];
+
+export const IMAGE_DEFAULTS: { [K in Kind]: Extract<ImageToolOptions, { kind: K }> } = {
+  "image-redact": { kind: "image-redact", boxes: [], style: "black" },
+  "image-watermark": {
+    kind: "image-watermark",
+    text: "",
+    spot: "tile",
+    size: 6,
+    opacity: 35,
+    color: "#ffffff",
+    rotation: -30,
+  },
+  "image-join": {
+    kind: "image-join",
+    direction: "vertical",
+    columns: 2,
+    gap: 0,
+    background: "#ffffff",
+    match: true,
+  },
+  "image-split": { kind: "image-split", rows: 3, cols: 3 },
+  "image-convert": { kind: "image-convert", format: "jpg", quality: 90, background: "#ffffff" },
+  "svg-png": { kind: "svg-png", mode: "scale", scale: 2, width: 1024 },
+  "image-cutout": {
+    kind: "image-cutout",
+    colour: "auto",
+    tolerance: 12,
+    reach: "everywhere",
+    trim: false,
+  },
+  "image-round": { kind: "image-round", shape: "circle", radius: 12 },
+  gif: { kind: "gif", delayMs: 500, width: 480, loop: true, fit: "fit" },
+  social: { kind: "social", size: "ig-square", fit: "fill", background: "blur" },
+};
+
+export function isImageToolOptions(options: { kind: string }): options is ImageToolOptions {
+  return Object.hasOwn(IMAGE_DEFAULTS, options.kind);
+}
+
+const within = (n: number, low: number, high: number) => Number.isFinite(n) && n >= low && n <= high;
+const whole = (n: number, low: number, high: number) => Number.isInteger(n) && within(n, low, high);
+
+/** A box smaller than this is a slip of the hand, not a choice. */
+export const MIN_HIDE_BOX = 0.005;
+
+export function imageOptionsReady(o: ImageToolOptions): boolean {
+  switch (o.kind) {
+    case "image-redact":
+      return o.boxes.some((b) => b.w >= MIN_HIDE_BOX && b.h >= MIN_HIDE_BOX);
+    case "image-watermark":
+      return o.text.trim().length > 0;
+    case "image-join":
+      return whole(o.columns, 1, 20) && within(o.gap, 0, 1000);
+    case "image-split":
+      return whole(o.rows, 1, 20) && whole(o.cols, 1, 20) && o.rows * o.cols > 1;
+    case "image-convert":
+      return within(o.quality, 10, 100);
+    case "svg-png":
+      return o.mode === "scale" ? within(o.scale, 0.1, 64) : whole(o.width, 1, 16384);
+    case "image-cutout":
+      return within(o.tolerance, 0, 100);
+    case "image-round":
+      return within(o.radius, 0, 50);
+    case "gif":
+      return within(o.delayMs, 20, 60000) && whole(o.width, 16, 1920);
+    case "social":
+      return true;
+  }
+}
+
+export function imageOptionsHint(o: ImageToolOptions): string {
+  switch (o.kind) {
+    case "image-redact":
+      return "Drag over what you want hidden. Those pixels are replaced in the saved file, and its location data is dropped.";
+    case "image-watermark":
+      return "Type your text. It scales with each photo, so a batch looks the same at every size.";
+    case "image-join":
+      return "Pictures join in list order. Nothing is scaled up, so the result stays sharp.";
+    case "image-split":
+      return "Choose rows and columns. Each tile is saved as its own picture, numbered left to right.";
+    case "image-convert":
+      return "Opens JPG, PNG, WebP, AVIF, GIF, BMP, SVG and HEIC. An animated file gives its first frame.";
+    case "svg-png":
+      return "The drawing is redrawn at the new size, so it stays sharp. See-through areas stay see-through.";
+    case "image-cutout":
+      return "Works on plain backgrounds: logos, signatures, product shots on white. It does not cut people out of photos.";
+    case "image-round":
+      return "The corners become see-through, so the result is a PNG.";
+    case "gif":
+      return "Each picture is one frame, in list order. GIFs hold 256 colours per frame, so photos lose some shades.";
+    case "social":
+      return "The preview shows exactly what will be posted.";
+  }
+}

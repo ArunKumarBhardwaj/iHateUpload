@@ -1094,4 +1094,738 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "JPG. A JPG that is already under the target is returned unchanged.",
     },
   ],
+  "remove-photo-metadata": [
+    {
+      q: "Is my photo uploaded to remove its data?",
+      a: "No. The photo is read and cleaned in your browser tab, so it never leaves your device.",
+    },
+    {
+      q: "What gets removed?",
+      a: "GPS location, dates, camera and phone model, serial numbers, editing software, captions and owner names, plus embedded thumbnails. The main ones are listed for each photo before you clean it.",
+    },
+    {
+      q: "Does the picture lose quality?",
+      a: "JPG, PNG and WebP photos keep every pixel: only the hidden data is cut out, and the photo still shows the right way up. HEIC photos are converted to a high quality JPG.",
+    },
+  ],
+  "redact-image": [
+    {
+      q: "Is my screenshot uploaded?",
+      a: "No. The boxes are drawn and the picture is saved inside your browser tab.",
+    },
+    {
+      q: "Can someone uncover what I hid?",
+      a: "Not from a black box: those pixels are replaced in the saved file. Pixelate and blur also drop the detail, but short text such as a PIN can sometimes be guessed from any mosaic, so use black for secrets.",
+    },
+    {
+      q: "Is the location in my photo removed too?",
+      a: "Yes. The picture is redrawn when it is saved, which leaves out GPS, camera and date details.",
+    },
+    {
+      q: "Can I use the keyboard?",
+      a: "Yes. Press Add box, then use the arrow keys to move it, Shift and arrows to resize it, and Delete to remove it.",
+    },
+  ],
+  "watermark-image": [
+    {
+      q: "Are my photos uploaded?",
+      a: "No. The text is drawn onto each photo in your browser.",
+    },
+    {
+      q: "Can I watermark many photos at once?",
+      a: "Yes. Add as many as you like. The text scales with each photo, so it looks the same on big and small ones.",
+    },
+    {
+      q: "What format do I get back?",
+      a: "The same as you put in for JPG, PNG and WebP. HEIC and BMP are saved as JPG, and GIF and AVIF as PNG.",
+    },
+  ],
+  "join-images": [
+    {
+      q: "Are my pictures uploaded to join them?",
+      a: "No. They are drawn onto one canvas in your browser and saved from there.",
+    },
+    {
+      q: "Can I change the order?",
+      a: "Yes. The result follows the order of the cards, so move them before you press Join images.",
+    },
+    {
+      q: "Why is one picture smaller than before?",
+      a: "With Match sizes on, bigger pictures are scaled down so the edges line up. Nothing is scaled up in a stack or a row. Turn it off to keep every picture at its own size.",
+    },
+    {
+      q: "What format is the result?",
+      a: "JPG when every picture is a JPG, HEIC or BMP, otherwise PNG.",
+    },
+  ],
+  "split-image": [
+    {
+      q: "Is my picture uploaded?",
+      a: "No. It is cut into tiles in your browser.",
+    },
+    {
+      q: "How do I make an Instagram grid?",
+      a: "Choose 3 x 3 and post the highest number first, so tile 1 lands at the top left of your profile.",
+    },
+    {
+      q: "Are any pixels lost between tiles?",
+      a: "No. The tiles cover the picture exactly. When the size does not divide evenly, some tiles are one pixel wider than others.",
+    },
+  ],
+  "remove-white-background": [
+    {
+      q: "Is my logo or signature uploaded?",
+      a: "No. The background is removed in your browser.",
+    },
+    {
+      q: "Does this work on photos of people?",
+      a: "No. It removes one plain colour, so it suits logos, signatures, stamps and products on a plain backdrop. It does not find the outline of a person.",
+    },
+    {
+      q: "White parts inside my logo disappeared. How do I keep them?",
+      a: "Choose Only around the outside. Then white is removed only where it touches the edge of the picture.",
+    },
+    {
+      q: "What is the output format?",
+      a: "PNG, because JPG cannot store a see-through background.",
+    },
+  ],
+  "round-image": [
+    {
+      q: "Is my photo uploaded?",
+      a: "No. It is cropped in your browser.",
+    },
+    {
+      q: "Which part of the photo is in the circle?",
+      a: "The middle. If the face is off to one side, crop the photo first with Crop Image.",
+    },
+    {
+      q: "Why do I get a PNG?",
+      a: "The corners are see-through, and JPG cannot store that.",
+    },
+  ],
+  "social-image": [
+    {
+      q: "Is my photo uploaded?",
+      a: "No. It is resized in your browser. Posting it is up to you.",
+    },
+    {
+      q: "Will my photo be stretched?",
+      a: "No. Fill crops the edges that hang over, and Show the whole photo adds a blurred or plain border.",
+    },
+    {
+      q: "Which sizes are there?",
+      a: "Instagram post, portrait and story, X post and header, LinkedIn post and banner, YouTube thumbnail and banner, and the 1200 x 630 link preview size that most apps show when you share a web page.",
+    },
+  ],
+  "convert-image": [
+    {
+      q: "Are my images uploaded to convert them?",
+      a: "No. Each one is opened and saved again in your browser.",
+    },
+    {
+      q: "Which formats can I open?",
+      a: "JPG, PNG, WebP, AVIF, GIF, BMP, SVG and HEIC. You can mix them in one batch. TIFF and camera RAW files are not supported in most browsers.",
+    },
+    {
+      q: "What happens to animated GIFs?",
+      a: "You get the first frame as a still picture.",
+    },
+    {
+      q: "What happens to see-through areas?",
+      a: "PNG and WebP keep them. JPG has no transparency, so they are filled with the colour you pick, white by default.",
+    },
+  ],
+  "webp-to-png": [
+    {
+      q: "Are my WebP images uploaded?",
+      a: "No. They are converted in your browser.",
+    },
+    {
+      q: "Is transparency kept?",
+      a: "Yes. See-through areas stay see-through in the PNG.",
+    },
+    {
+      q: "Why is the PNG bigger?",
+      a: "PNG stores every pixel exactly, while WebP usually throws some detail away to stay small.",
+    },
+  ],
+  "png-to-webp": [
+    {
+      q: "Are my PNG images uploaded?",
+      a: "No. They are converted in your browser.",
+    },
+    {
+      q: "Is transparency kept?",
+      a: "Yes. WebP supports see-through areas.",
+    },
+    {
+      q: "Does it lose quality?",
+      a: "A little. It saves at quality 90, which looks the same to most eyes at a much smaller size. Use Image Converter to choose another quality.",
+    },
+    {
+      q: "Why did it fail in my browser?",
+      a: "Some browsers, such as Safari, can show WebP but not write it. The tool tells you when that happens. Chrome, Edge and Firefox work.",
+    },
+  ],
+  "avif-to-jpg": [
+    {
+      q: "Are my AVIF images uploaded?",
+      a: "No. They are converted in your browser.",
+    },
+    {
+      q: "What happens to see-through areas?",
+      a: "They become white, because JPG has no transparency. Use Image Converter to pick PNG or another colour.",
+    },
+    {
+      q: "Which browsers can open AVIF?",
+      a: "Current versions of Chrome, Edge, Firefox and Safari. An old browser says the picture could not be opened.",
+    },
+  ],
+  "svg-to-png": [
+    {
+      q: "Is my SVG uploaded?",
+      a: "No. It is drawn in your browser.",
+    },
+    {
+      q: "Will the PNG be blurry?",
+      a: "No. The drawing is redrawn at the size you choose instead of being stretched.",
+    },
+    {
+      q: "Why does my text look different?",
+      a: "An SVG can name a font it does not include. If that font is not on your device, another one is used. Convert the text to outlines first to keep it exact.",
+    },
+    {
+      q: "How big can it get?",
+      a: "Up to 16,384 pixels wide, or less on phones that cannot hold a picture that big. The result says so when it was limited.",
+    },
+  ],
+  "make-gif": [
+    {
+      q: "Are my pictures uploaded?",
+      a: "No. The GIF is built in your browser, and there is no watermark.",
+    },
+    {
+      q: "Why do colours look a little different?",
+      a: "A GIF can hold 256 colours per frame, so photos lose some shades.",
+    },
+    {
+      q: "How do I make the file smaller?",
+      a: "Use a smaller width or fewer pictures. Width makes the biggest difference.",
+    },
+    {
+      q: "What if my pictures have different shapes?",
+      a: "The first picture sets the shape. The others are shown whole with white space around them, or fill the frame.",
+    },
+  ],
+  "favicon-generator": [
+    {
+      q: "Is my logo uploaded?",
+      a: "No. Every icon is drawn in your browser.",
+    },
+    {
+      q: "What do I get?",
+      a: "A ZIP with favicon.ico (16, 32 and 48 pixels), PNG icons at 16, 32, 192 and 512, a 180 pixel Apple touch icon, a web manifest, and a file with the HTML to paste. The .ico is also offered by itself.",
+    },
+    {
+      q: "What size should my logo be?",
+      a: "Square and at least 512 pixels, or an SVG. A logo that is not square is centered with empty space around it.",
+    },
+  ],
+  "delete-pages": [
+    {
+      q: "Is my PDF uploaded to delete pages?",
+      a: "No. The new PDF is made in your browser.",
+    },
+    {
+      q: "Can deleted pages be recovered from the new file?",
+      a: "No. The pages you keep are copied into a new PDF, so the deleted ones are not in it. Your original file is not changed.",
+    },
+    {
+      q: "Are bookmarks kept?",
+      a: "No. Links to web pages and the text on each page stay, but the bookmark list is not copied, and links from one page to another stop working.",
+    },
+  ],
+  "pdf-booklet": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. The booklet is arranged in your browser.",
+    },
+    {
+      q: "How do I print it?",
+      a: "Print on both sides and choose to flip on the short edge. Then stack the sheets, fold them in half and staple the fold.",
+    },
+    {
+      q: "Why are there blank pages?",
+      a: "Each sheet holds four pages. If your page count does not divide by four, blanks are added at the end.",
+    },
+    {
+      q: "Can I make a booklet that reads right to left?",
+      a: "Yes. Choose Opens from right for Urdu, Arabic, Hebrew or manga.",
+    },
+  ],
+  "pdf-margins": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. The margins are added in your browser.",
+    },
+    {
+      q: "Does the text stay selectable?",
+      a: "Yes. The page is moved, not turned into a picture, so text, links and form fields keep working.",
+    },
+    {
+      q: "Will it still print on A4?",
+      a: "Choose Keep page size, shrink content. The page stays the same size and its content gets smaller to make room.",
+    },
+    {
+      q: "What does swapping on even pages do?",
+      a: "In double-sided printing the spine is on the left of one page and the right of the next. Swapping keeps the wide margin at the spine.",
+    },
+  ],
+  "change-pdf-password": [
+    {
+      q: "Is my PDF or password uploaded?",
+      a: "No. The PDF is opened and locked again in your browser, and neither the file nor the passwords are sent anywhere.",
+    },
+    {
+      q: "Do I need the old password?",
+      a: "Yes, if the PDF asks for one to open. This tool does not guess or break passwords.",
+    },
+    {
+      q: "Are print and copy limits kept?",
+      a: "No. The new copy allows everything once it is open. Use Protect PDF to set limits.",
+    },
+    {
+      q: "How strong is the new lock?",
+      a: "It uses AES-256, the strongest encryption in the PDF standard. A long password matters most.",
+    },
+  ],
+  "extract-attachments": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. The attached files are read in your browser.",
+    },
+    {
+      q: "What counts as an attachment?",
+      a: "Files embedded in the PDF, including ones behind a paperclip icon on a page. E-invoices such as ZUGFeRD and Factur-X carry their XML this way.",
+    },
+    {
+      q: "Can I get the pictures on the pages?",
+      a: "Those are not attachments. Use Extract Images for them.",
+    },
+    {
+      q: "Are the files safe to open?",
+      a: "Treat them like email attachments. Open them only if you trust whoever sent the PDF.",
+    },
+  ],
+  "pdf-info": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. The report is written in your browser.",
+    },
+    {
+      q: "What does it show?",
+      a: "The PDF version, page count and sizes, fonts and whether they are embedded, encryption, scripts, forms, attachments, and details such as author and dates.",
+    },
+    {
+      q: "Can it check a locked PDF?",
+      a: "Not without opening it. Use Unlock PDF with the password first.",
+    },
+  ],
+  "pdf-to-webp": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. Each page is drawn and saved in your browser.",
+    },
+    {
+      q: "Why choose WebP?",
+      a: "The files are usually smaller than JPG at the same quality. Choose JPG if you need to send them to older apps.",
+    },
+    {
+      q: "Can I pick only some pages?",
+      a: "Yes. Type them like 1-3, 7. Leave the box empty for every page.",
+    },
+    {
+      q: "Why did it fail in my browser?",
+      a: "Some browsers, such as Safari, cannot write WebP. Chrome, Edge and Firefox can. PDF to JPG works everywhere.",
+    },
+  ],
+  "text-to-pdf": [
+    {
+      q: "Is my text file uploaded?",
+      a: "No. The PDF is made in your browser.",
+    },
+    {
+      q: "Are my line breaks and spaces kept?",
+      a: "Yes. Lines, blank lines and spaces stay as they are, and long lines wrap at the edge of the page.",
+    },
+    {
+      q: "Does it work with Hindi?",
+      a: "Yes. Hindi and other Indian scripts are drawn with a fitting font. Copying that text out of a PDF can still mix up some joined letters.",
+    },
+  ],
+  "create-zip": [
+    {
+      q: "Are my files uploaded to make the ZIP?",
+      a: "No. The ZIP is built in your browser.",
+    },
+    {
+      q: "How big can it be?",
+      a: "There is no fixed limit, but the files have to fit in your device's memory. A phone copes with less than a laptop.",
+    },
+    {
+      q: "Can I put a password on the ZIP?",
+      a: "Not here. Use Encrypt a File on the ZIP to lock it with AES-256.",
+    },
+  ],
+  "extract-zip": [
+    {
+      q: "Is my ZIP uploaded?",
+      a: "No. It is opened in your browser.",
+    },
+    {
+      q: "Can it open ZIPs with a password?",
+      a: "No. It tells you when a ZIP is locked. RAR and 7z files are not supported.",
+    },
+    {
+      q: "Are folders kept?",
+      a: "Folder names stay in each file's path, so they come back when you download all the files as one ZIP.",
+    },
+  ],
+  "encrypt-file": [
+    {
+      q: "Is my file or password uploaded?",
+      a: "No. The file is locked in your browser, and neither it nor the password is sent anywhere.",
+    },
+    {
+      q: "How do I open it again?",
+      a: "Use Decrypt a File on this site with the same password. The .enc format is our own, so other apps cannot open it.",
+    },
+    {
+      q: "What if I forget the password?",
+      a: "The file cannot be opened. There is no reset and no copy, so keep the password somewhere safe.",
+    },
+    {
+      q: "How is it locked?",
+      a: "With AES-256-GCM. The key is made from your password with 600,000 rounds of PBKDF2-SHA-256, which slows down guessing. The file name is locked inside too.",
+    },
+  ],
+  "decrypt-file": [
+    {
+      q: "Is my file or password uploaded?",
+      a: "No. The file is opened in your browser.",
+    },
+    {
+      q: "Which files can it open?",
+      a: "Only .enc files made with Encrypt a File here. Other tools use the same ending for different formats.",
+    },
+    {
+      q: "It says the password is wrong. What now?",
+      a: "Check capitals and spaces. The same message appears if the file was damaged or changed, because the lock also checks that every byte is intact.",
+    },
+  ],
+  "trim-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "What is the difference between exact and fast?",
+      a: "Exact starts and ends where you marked, and saves the picture again at high quality. Fast copies the video as it is, with no quality loss, but may start a few seconds early.",
+    },
+    {
+      q: "Which videos work?",
+      a: "MP4, MOV, WebM and MKV. Your browser must be able to open the video type, and Chrome, Edge and Safari open the most.",
+    },
+    {
+      q: "How long does it take?",
+      a: "Usually less time than the clip lasts. The fast cut takes a moment.",
+    },
+  ],
+  "compress-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "How much smaller will it get?",
+      a: "Balanced aims for about half the size and Smallest for about a quarter. A video that is already tightly packed shrinks less.",
+    },
+    {
+      q: "How do I make it even smaller?",
+      a: "Limit the size to 720p or 480p. That helps more than anything else.",
+    },
+    {
+      q: "Why is the result an MP4?",
+      a: "MP4 with H.264 plays on almost every phone, computer and website.",
+    },
+  ],
+  "convert-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Will I lose quality?",
+      a: "Not when the video already fits the new format, as with many MOV files. It is repacked without being changed. Otherwise it is saved again at good quality.",
+    },
+    {
+      q: "Which formats can I open?",
+      a: "MP4, MOV, WebM and MKV. AVI and WMV are not supported.",
+    },
+    {
+      q: "Should I pick MP4 or WebM?",
+      a: "MP4 plays everywhere. WebM is mainly for websites.",
+    },
+  ],
+  "mute-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Does the picture change?",
+      a: "No. The picture is copied exactly, and only the sound is left out.",
+    },
+    {
+      q: "What format do I get?",
+      a: "The same kind of file you added.",
+    },
+  ],
+  "crop-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Which shape do Reels and Shorts use?",
+      a: "9:16. Use 1:1 or 4:5 for posts and 16:9 for YouTube.",
+    },
+    {
+      q: "Can I choose which part stays?",
+      a: "Yes. Slide the frame across or up and down while you watch the video.",
+    },
+    {
+      q: "Does the sound stay?",
+      a: "Yes.",
+    },
+  ],
+  "resize-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "What does 720p mean?",
+      a: "The short side of the video becomes 720 pixels. It works the same for wide and upright videos.",
+    },
+    {
+      q: "Can I make a video bigger?",
+      a: "No. That would only make the file larger, not sharper.",
+    },
+  ],
+  "rotate-video": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Will I lose quality?",
+      a: "Not when you turn an MP4 or MOV. The video is told which way is up and the picture is copied as it is. Mirroring, or turning a WebM, saves the picture again.",
+    },
+    {
+      q: "Will it stay turned in every app?",
+      a: "Almost all players follow the turn. A few old programs ignore it.",
+    },
+  ],
+  "change-video-speed": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Will voices sound squeaky?",
+      a: "No. The speed changes but the pitch stays the same.",
+    },
+    {
+      q: "What speeds can I use?",
+      a: "From 0.25 to 4 times the normal speed.",
+    },
+    {
+      q: "Why is slow motion not smooth?",
+      a: "The video has only the pictures that were filmed, so they are each shown for longer.",
+    },
+  ],
+  "video-to-gif": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "How long can the GIF be?",
+      a: "Up to 30 seconds. Under 6 seconds is best, because GIF files grow fast.",
+    },
+    {
+      q: "How do I make the file smaller?",
+      a: "Use a smaller width, fewer pictures per second or a shorter clip.",
+    },
+    {
+      q: "Why do colours look a little different?",
+      a: "A GIF can hold 256 colours per frame, so videos lose some shades.",
+    },
+  ],
+  "video-to-images": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "How big are the pictures?",
+      a: "The same size as the video.",
+    },
+    {
+      q: "How many can I save?",
+      a: "Up to 200 at a time. You can download them together.",
+    },
+    {
+      q: "JPG or PNG?",
+      a: "JPG files are much smaller. PNG keeps every pixel exactly.",
+    },
+  ],
+  "video-to-mp3": [
+    {
+      q: "Is my video uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "MP3, M4A or WAV?",
+      a: "MP3 plays everywhere. M4A is usually copied straight from the video with no quality loss. WAV is big and meant for editing.",
+    },
+    {
+      q: "Which quality should I pick?",
+      a: "192 kbps suits almost everything. 96 is fine for speech.",
+    },
+    {
+      q: "Does the location in my video end up in the sound file?",
+      a: "No. Only song details such as the title and artist are copied.",
+    },
+  ],
+  "convert-audio": [
+    {
+      q: "Are my files uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Can I convert WhatsApp voice notes?",
+      a: "Yes. WhatsApp saves them as OPUS or OGG files, and both open here.",
+    },
+    {
+      q: "Which quality should I pick?",
+      a: "192 kbps suits almost everything. Use 320 for music you care about and 96 for speech.",
+    },
+    {
+      q: "Does converting to WAV make it sound better?",
+      a: "No. It keeps what is there and makes the file bigger. Use it when an editor asks for WAV.",
+    },
+  ],
+  "trim-audio": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "How do I mark the start and end?",
+      a: "Play the sound, pause, and press Start here or End here. You can also type the times.",
+    },
+    {
+      q: "What does a fade do?",
+      a: "It brings the sound in or out smoothly, so a cut does not click.",
+    },
+    {
+      q: "Can I trim the sound of a video?",
+      a: "Yes. Add the video and you get its sound as a separate file.",
+    },
+  ],
+  "join-audio": [
+    {
+      q: "Are my files uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Can I mix file types?",
+      a: "Yes. MP3, M4A, WAV and others can go into one file.",
+    },
+    {
+      q: "Can I add a pause between them?",
+      a: "Yes, up to 10 seconds.",
+    },
+    {
+      q: "Why do some parts sound quieter?",
+      a: "Each sound keeps its own level. Run them through Change Audio Volume first to make them even.",
+    },
+  ],
+  "change-audio-volume": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "What does Full level do?",
+      a: "It finds the loudest moment and raises the whole sound until that moment is just below the limit. Nothing is distorted.",
+    },
+    {
+      q: "Why does it not sound much louder?",
+      a: "One loud noise, such as a clap, can already be at the limit. Trim it out, or set the volume by hand.",
+    },
+    {
+      q: "What is a decibel?",
+      a: "A step in loudness. Plus 6 is clearly louder and minus 6 clearly quieter.",
+    },
+  ],
+  "change-audio-speed": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Will voices sound squeaky?",
+      a: "Not with Keep the pitch on. Turn it off if you want the tape effect.",
+    },
+    {
+      q: "What speeds can I use?",
+      a: "From 0.5 to 3 times the normal speed. Speech stays clear up to about 2.",
+    },
+  ],
+  "remove-silence": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Will words be cut off?",
+      a: "A short breath of quiet is left around every pause. If soft words go missing, choose a lower noise level.",
+    },
+    {
+      q: "Why were no pauses removed?",
+      a: "The background may be noisy. Choose a higher noise level and try again.",
+    },
+    {
+      q: "Can I use a video?",
+      a: "Yes, but you get only its sound.",
+    },
+  ],
+  "reverse-audio": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The work is done in your browser, on your own device, and there is no watermark.",
+    },
+    {
+      q: "Can I undo it?",
+      a: "Yes. Reverse the result again. Use WAV if you want it exactly as it was.",
+    },
+    {
+      q: "Can I reverse a video?",
+      a: "You get its sound backwards, not the picture.",
+    },
+  ],
 };

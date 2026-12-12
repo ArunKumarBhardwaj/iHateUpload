@@ -67,28 +67,70 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "rotate-image": ["crop-image", "compress-image", "image-to-pdf"],
   "compress-to-size": ["image-to-pdf", "resize-image"],
   "split-pdf": ["merge-pdf", "compress-pdf"],
+  "remove-photo-metadata": ["compress-image", "resize-image", "image-to-pdf"],
+  "redact-image": ["remove-photo-metadata", "compress-image", "image-to-pdf"],
+  "watermark-image": ["compress-image", "social-image", "image-to-pdf"],
+  "join-images": ["compress-image", "resize-image", "image-to-pdf"],
+  "split-image": ["compress-image", "make-gif"],
+  "remove-white-background": ["crop-image", "favicon-generator", "png-to-webp"],
+  "round-image": ["resize-image", "png-to-webp"],
+  "social-image": ["compress-image", "watermark-image"],
+  "convert-image": ["compress-image", "resize-image", "image-to-pdf"],
+  "webp-to-png": ["remove-white-background", "resize-image", "image-to-pdf"],
+  "png-to-webp": ["resize-image", "convert-image"],
+  "avif-to-jpg": ["compress-image", "resize-image", "image-to-pdf"],
+  "svg-to-png": ["favicon-generator", "png-to-webp", "image-to-pdf"],
+  "delete-pages": ["compress-pdf", "merge-pdf", "protect-pdf"],
+  "pdf-booklet": ["compress-pdf"],
+  "pdf-margins": ["page-numbers", "compress-pdf", "protect-pdf"],
+  "pdf-to-webp": ["resize-image", "convert-image"],
+  "text-to-pdf": ["merge-pdf", "compress-pdf", "protect-pdf"],
+  "extract-attachments": ["merge-pdf", "compress-pdf", "compress-image"],
+  "extract-zip": ["merge-pdf", "compress-pdf", "compress-image", "image-to-pdf"],
+  "decrypt-file": ["compress-pdf", "compress-image"],
+  "trim-video": ["compress-video", "video-to-gif", "mute-video", "video-to-mp3"],
+  "compress-video": ["trim-video", "mute-video"],
+  "convert-video": ["compress-video", "trim-video"],
+  "mute-video": ["trim-video", "compress-video", "video-to-gif"],
+  "crop-video": ["trim-video", "compress-video"],
+  "resize-video": ["trim-video", "mute-video"],
+  "rotate-video": ["trim-video", "compress-video"],
+  "change-video-speed": ["trim-video", "compress-video"],
+  "video-to-images": ["make-gif", "join-images", "image-to-pdf"],
+  "video-to-mp3": ["trim-audio", "change-audio-volume", "remove-silence"],
+  "convert-audio": ["trim-audio", "change-audio-volume", "join-audio"],
+  "trim-audio": ["change-audio-volume", "join-audio"],
+  "join-audio": ["change-audio-volume", "trim-audio"],
+  "change-audio-volume": ["trim-audio", "join-audio"],
+  "change-audio-speed": ["trim-audio", "change-audio-volume"],
+  "remove-silence": ["change-audio-volume", "change-audio-speed"],
+  "reverse-audio": ["trim-audio"],
 };
 
 export function resultKinds(results: { type: string }[]): {
   pdf: boolean;
   image: boolean;
+  media: boolean;
 } {
   let pdf = false;
   let image = false;
+  let media = false;
   for (const result of results) {
     if (result.type === "application/pdf") pdf = true;
     if (result.type.startsWith("image/")) image = true;
+    if (/^(video|audio)\//.test(result.type)) media = true;
   }
-  return { pdf, image };
+  return { pdf, image, media };
 }
 
 /** Whether a tool can take results of these kinds: the rule the "Continue with" panel and workflows share. */
 export function toolTakesKinds(
   tool: Pick<ToolDefinition, "kind">,
-  kinds: { pdf: boolean; image: boolean },
+  kinds: { pdf: boolean; image: boolean; media?: boolean },
 ): boolean {
   if (tool.kind === "pdf") return kinds.pdf;
   if (tool.kind === "image") return kinds.image;
+  if (tool.kind === "media") return Boolean(kinds.media);
   return false;
 }
 
@@ -97,10 +139,10 @@ export function continueToolsFor(
   results: { type: string }[],
 ): ToolDefinition[] {
   const ids = CONTINUE_MAP[from] ?? [];
-  const { pdf, image } = resultKinds(results);
+  const kinds = resultKinds(results);
 
   return ids
     .map((id) => getTool(id))
     .filter((tool): tool is ToolDefinition => tool !== undefined)
-    .filter((tool) => toolTakesKinds(tool, { pdf, image }));
+    .filter((tool) => toolTakesKinds(tool, kinds));
 }

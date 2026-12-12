@@ -1,7 +1,7 @@
 {
   "name": "iHateUpload",
   "short_name": "iHateUpload",
-  "description": "PDF and image tools that run in this tab. Files never upload.",
+  "description": "PDF, image, video and audio tools that run in this tab. Files never upload.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -68,7 +68,45 @@
             ".xlsb",
             "application/vnd.ms-excel.sheet.binary.macroenabled.12",
             ".ods",
-            "application/vnd.oasis.opendocument.spreadsheet"
+            "application/vnd.oasis.opendocument.spreadsheet",
+            "image/avif",
+            ".avif",
+            "image/gif",
+            ".gif",
+            "image/bmp",
+            ".bmp",
+            "image/svg+xml",
+            ".svg",
+            ".txt",
+            "application/zip",
+            ".zip",
+            "application/x-ihateupload-locked",
+            ".enc",
+            "video/mp4",
+            ".mp4",
+            ".m4v",
+            "video/quicktime",
+            ".mov",
+            "video/webm",
+            ".webm",
+            "video/x-matroska",
+            ".mkv",
+            "audio/mpeg",
+            ".mp3",
+            "audio/mp4",
+            ".m4a",
+            "audio/x-m4a",
+            "audio/aac",
+            ".aac",
+            "audio/wav",
+            ".wav",
+            "audio/x-wav",
+            "audio/ogg",
+            ".ogg",
+            ".oga",
+            ".opus",
+            "audio/flac",
+            ".flac"
           ]
         }
       ]
@@ -128,6 +166,66 @@
         ],
         "application/vnd.oasis.opendocument.spreadsheet": [
           ".ods"
+        ],
+        "image/avif": [
+          ".avif"
+        ],
+        "image/gif": [
+          ".gif"
+        ],
+        "image/bmp": [
+          ".bmp"
+        ],
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "text/plain": [
+          ".txt"
+        ],
+        "application/zip": [
+          ".zip"
+        ],
+        "application/x-ihateupload-locked": [
+          ".enc"
+        ],
+        "video/mp4": [
+          ".mp4",
+          ".m4v"
+        ],
+        "video/quicktime": [
+          ".mov"
+        ],
+        "video/webm": [
+          ".webm"
+        ],
+        "video/x-matroska": [
+          ".mkv"
+        ],
+        "audio/mpeg": [
+          ".mp3"
+        ],
+        "audio/mp4": [
+          ".m4a"
+        ],
+        "audio/x-m4a": [
+          ".m4a"
+        ],
+        "audio/aac": [
+          ".aac"
+        ],
+        "audio/wav": [
+          ".wav"
+        ],
+        "audio/x-wav": [
+          ".wav"
+        ],
+        "audio/ogg": [
+          ".ogg",
+          ".oga",
+          ".opus"
+        ],
+        "audio/flac": [
+          ".flac"
         ]
       },
       "launch_type": "single-client"

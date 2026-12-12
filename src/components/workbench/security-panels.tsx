@@ -64,7 +64,7 @@ export function PasswordField({
   );
 }
 
-function StrengthMeter({ password }: { password: string }) {
+export function StrengthMeter({ password }: { password: string }) {
   const { score, label } = passwordStrength(password);
   if (!password) return null;
   const tone =

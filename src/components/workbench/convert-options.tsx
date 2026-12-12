@@ -23,6 +23,8 @@ export function convertDocHint(o: Opts): string {
       return "Sort, search and hide columns in the preview, then print exactly that. The header row repeats on every page and the text stays selectable.";
     case "pptx":
       return "One page per slide at the slide size. Shapes, fills, pictures and backgrounds are drawn, and the text stays selectable.";
+    case "text":
+      return "Lines, blank lines and spaces stay as they are in the file. Long lines wrap. The text stays selectable.";
     case "html":
       return "Basic CSS is applied: colours, backgrounds, borders, fonts and alignment. Scripts do not run, and nothing is fetched.";
   }
@@ -201,7 +203,7 @@ export function ConvertOptions({
       />
         </>
       )}
-      {options.src === "markdown" ? (
+      {options.src === "markdown" || options.src === "text" ? (
         <>
           <Group<DocFont>
             label="Typeface"
@@ -239,6 +241,13 @@ export function ConvertOptions({
               ["2", "2.0"],
             ]}
           />
+        </>
+      ) : null}
+      {options.src === "text" ? (
+        <Check label="Page footer with file name and page numbers" checked={options.footer} disabled={disabled} onChange={(footer) => set({ footer })} />
+      ) : null}
+      {options.src === "markdown" ? (
+        <>
           <Check label="LaTeX math: draw $x^2$ and $$...$$ as formulas" checked={options.math} disabled={disabled} onChange={(math) => set({ math })} />
           <Check label="Table of contents with page numbers" checked={options.toc} disabled={disabled} onChange={(toc) => set({ toc })} />
           <Check label="Number the headings (1, 1.1, 1.2)" checked={options.numberHeadings} disabled={disabled} onChange={(numberHeadings) => set({ numberHeadings })} />

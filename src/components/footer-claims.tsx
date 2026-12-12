@@ -12,7 +12,7 @@ export function FooterClaims() {
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         {onAsk
           ? "On this page your PDFs stay in your browser, but their extracted text goes to Google Gemini."
-          : "PDF and image tools that run in your browser. Your files never leave your device."}
+          : "PDF, image, video and audio tools that run in your browser. Your files never leave your device."}
       </p>
       <ul className="mt-5 space-y-2 text-sm text-ink">
         <li className="flex items-center gap-2">

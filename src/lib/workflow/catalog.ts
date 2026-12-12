@@ -72,10 +72,13 @@ export const WORKFLOW_TOOLS: readonly WorkflowToolInfo[] = [
   pdf("invert-pdf"),
   pdf("n-up"),
   pdf("page-size"),
+  pdf("pdf-margins"),
+  pdf("pdf-booklet"),
   pdf("split-pdf", { fanOut: true }),
   // PDF to images
   pdf("pdf-to-jpg", { out: "image", fanOut: true }),
   pdf("pdf-to-png", { out: "image", fanOut: true }),
+  pdf("pdf-to-webp", { out: "image", fanOut: true }),
   pdf("extract-images", { out: "image", fanOut: true }),
   // Images
   img("compress-image"),
@@ -87,6 +90,18 @@ export const WORKFLOW_TOOLS: readonly WorkflowToolInfo[] = [
   img("jpg-to-webp"),
   img("webp-to-jpg"),
   img("heic-to-jpg"),
+  img("convert-image"),
+  img("webp-to-png"),
+  img("png-to-webp"),
+  img("avif-to-jpg"),
+  img("svg-to-png"),
+  img("remove-photo-metadata"),
+  img("watermark-image"),
+  img("social-image"),
+  img("round-image"),
+  img("remove-white-background"),
+  img("split-image", { fanOut: true }),
+  img("join-images", { scope: "together" }),
   // Images to PDF
   img("image-to-pdf", { out: "pdf", scope: "choice" }),
   img("png-to-pdf", { out: "pdf", scope: "choice" }),
@@ -98,6 +113,7 @@ export const WORKFLOW_TOOLS: readonly WorkflowToolInfo[] = [
   doc("markdown-to-pdf"),
   doc("csv-to-pdf"),
   doc("html-to-pdf"),
+  doc("text-to-pdf"),
 ];
 
 const BY_ID = new Map<string, WorkflowToolInfo>(

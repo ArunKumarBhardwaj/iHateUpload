@@ -25,6 +25,7 @@ test("every file type a tool takes can be shared to the app and opened with it",
   for (const tool of TOOLS) {
     for (const rule of tool.accept.split(",").map((r) => r.trim().toLowerCase()).filter(Boolean)) {
       if (rule === "text/plain") continue; // markdown and CSV also say text/plain; .md and .csv cover them for "Open with"
+      if (rule === "*/*") continue; // ZIP and Encrypt take anything; claiming every file on the device would be rude
       if (!shareable.has(rule)) missing.push(`${tool.id}: ${rule} (share)`);
       if (!handled.has(rule)) missing.push(`${tool.id}: ${rule} (open with)`);
     }

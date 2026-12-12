@@ -10,6 +10,7 @@ import { ToolWorkspace } from "@/components/tool-workspace";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
+import { TOOL_GROUPS } from "@/lib/tool-groups";
 import { getTool, TOOLS } from "@/lib/tools";
 
 type ToolPageProps = PageProps<"/tools/[slug]">;
@@ -49,9 +50,13 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const tool = getTool(slug);
   if (!tool) notFound();
 
-  const related = TOOLS.filter(
-    (t) => t.id !== tool.id && t.kind === tool.kind,
-  ).slice(0, 8);
+  // Same job first, then the rest of its kind.
+  const mates = TOOL_GROUPS.find((group) => group.tools.includes(tool.id))?.tools ?? [];
+  const others = TOOLS.filter((t) => t.id !== tool.id && t.kind === tool.kind);
+  const related = [
+    ...others.filter((t) => mates.includes(t.id)),
+    ...others.filter((t) => !mates.includes(t.id)),
+  ].slice(0, 8);
 
   const faq = TOOL_FAQ[tool.id];
 
@@ -150,7 +155,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="text-balance text-3xl font-semibold text-ink sm:text-4xl">
-            Related {tool.kind === "pdf" ? "PDF" : "image"} tools
+            Related {tool.kind === "pdf" ? "PDF" : tool.kind === "media" ? "video and audio" : tool.kind} tools
           </h2>
           <div className="mt-5">
             <ToolCardGrid tools={related} />

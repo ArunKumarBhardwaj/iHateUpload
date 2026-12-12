@@ -120,12 +120,17 @@ export function PagePicker({
   value,
   onChange,
   disabled,
+  prompt = "Click the pages you want",
+  allowAll = true,
 }: {
   file: File;
   pageCount: number;
   value: string;
   onChange: (next: string) => void;
   disabled: boolean;
+  prompt?: string;
+  /** Off where picking every page makes no sense, like deleting them. */
+  allowAll?: boolean;
 }) {
   const { session, pages: sizes, failed } = usePdfSession(file);
   const picked = useMemo(() => parsePageRange(value, pageCount), [value, pageCount]);
@@ -145,19 +150,21 @@ export function PagePicker({
       <div className="flex flex-wrap items-center gap-2">
         <p className="mr-auto text-sm font-medium text-ink" aria-live="polite">
           {picked.length === 0
-            ? "Click the pages you want"
+            ? prompt
             : `${picked.length} of ${pageCount} page${pageCount === 1 ? "" : "s"} selected`}
         </p>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          className="h-10 sm:h-7"
-          disabled={disabled || picked.length === pageCount}
-          onClick={() => onChange(`1-${pageCount}`)}
-        >
-          Select all
-        </Button>
+        {allowAll ? (
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="h-10 sm:h-7"
+            disabled={disabled || picked.length === pageCount}
+            onClick={() => onChange(`1-${pageCount}`)}
+          >
+            Select all
+          </Button>
+        ) : null}
         <Button
           type="button"
           size="sm"

@@ -30,6 +30,16 @@ test("iPhone HEIC files without a MIME type still find HEIC tools", () => {
   expect(toolsForFiles([heic])[0].id).toBe("heic-to-jpg");
 });
 
-test("unknown files match nothing", () => {
-  expect(toolsForFiles([{ name: "song.mp3", type: "audio/mpeg" }])).toEqual([]);
+test("files we have no format tool for can still be zipped or locked", () => {
+  const ids = toolsForFiles([{ name: "model.step", type: "" }]).map((t) => t.id);
+  expect(ids).toEqual(["create-zip", "encrypt-file"]);
+});
+
+test("a video is offered compressing first, a song converting", () => {
+  expect(toolsForFiles([{ name: "a.mov", type: "video/quicktime" }])[0].id).toBe("compress-video");
+  expect(toolsForFiles([{ name: "voice.opus", type: "" }])[0].id).toBe("convert-audio");
+});
+
+test("a ZIP is offered to be opened before it is zipped again", () => {
+  expect(toolsForFiles([{ name: "a.zip", type: "application/zip" }])[0].id).toBe("extract-zip");
 });

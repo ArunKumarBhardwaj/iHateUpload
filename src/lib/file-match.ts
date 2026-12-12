@@ -1,6 +1,6 @@
 import { TOOLS, type ToolDefinition, type ToolId } from "@/lib/tools";
 
-/** Same rules as an `<input accept>`: extensions, exact types, `type/*`. */
+// Same rules as an `<input accept>`: extensions, exact types, `type/*`; `*/*` takes anything.
 export function acceptsFile(
   accept: string,
   file: { name: string; type: string },
@@ -12,6 +12,7 @@ export function acceptsFile(
     .map((part) => part.trim().toLowerCase())
     .filter(Boolean)
     .some((rule) => {
+      if (rule === "*/*") return true;
       if (rule.startsWith(".")) return name.endsWith(rule);
       if (rule.endsWith("/*")) return type.startsWith(rule.slice(0, -1));
       return type === rule;
@@ -45,6 +46,14 @@ const FIRST_CHOICES: ToolId[] = [
   "word-to-pdf",
   "excel-to-pdf",
   "pptx-to-pdf",
+  "compress-video",
+  "trim-video",
+  "video-to-mp3",
+  "convert-video",
+  "convert-audio",
+  "trim-audio",
+  "extract-zip",
+  "decrypt-file",
 ];
 
 /** Tools that can take every one of these files, best guesses first. */

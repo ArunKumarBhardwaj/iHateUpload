@@ -4,8 +4,10 @@ import {
   ArrowDown,
   ArrowDownAZ,
   ArrowUp,
+  File,
   FileImage,
   FileText,
+  Film,
   Plus,
   X,
 } from "lucide-react";
@@ -62,7 +64,7 @@ export function FileList({
   onMove: (index: number, direction: -1 | 1) => void;
   onRemove: (id: string) => void;
 }) {
-  const Icon = tool.kind === "pdf" ? FileText : FileImage;
+  const Icon = tool.kind === "pdf" ? FileText : tool.kind === "file" ? File : tool.kind === "media" ? Film : FileImage;
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
 
   return (
@@ -109,7 +111,7 @@ export function FileList({
         {files.map((file, index) => {
           const preview =
             previews.get(file.id) ??
-            (index < FILE_THUMBNAIL_LIMIT
+            (index < FILE_THUMBNAIL_LIMIT && tool.kind !== "media"
               ? PENDING_PREVIEW
               : UNAVAILABLE_PREVIEW);
           const caption = [factsLabel(preview.facts), formatBytes(file.size)]
@@ -125,7 +127,7 @@ export function FileList({
               state={preview.thumbnail}
               alt={`Preview of ${file.name}`}
               icon={<Icon className="size-5" />}
-              className="h-36 w-full bg-muted/40 sm:h-40 lg:h-60"
+              className={cn("w-full bg-muted/40", tool.kind === "media" ? "h-16" : "h-36 sm:h-40 lg:h-60")}
             />
             <div className="min-w-0">
               <p

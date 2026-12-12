@@ -7,6 +7,7 @@ import {
 
 import type { PDFPageProxy } from "pdfjs-dist";
 
+import { copyPagesOnly } from "@/lib/page-tools/copy-pages";
 import type { ScanPdfPage } from "@/lib/scan/build-pdf";
 import type { FileItem, ResultItem } from "@/lib/job";
 import type { PiiCategory } from "@/lib/pii-detect";
@@ -367,7 +368,8 @@ async function redactOne(
     for (let index = 0; index < pageCount; index++) {
       const marks = boxed.get(index);
       if (!marks || marks.length === 0) {
-        const [copied] = await out.copyPages(source, [index]);
+        // A link to a redacted page must not carry the unredacted page along.
+        const [copied] = await copyPagesOnly(out, source, [index]);
         out.addPage(copied);
         if (options.removeHidden) stripInvisibleText(copied);
       } else {
@@ -1556,7 +1558,7 @@ export async function processDeleteBlank(
     throw new Error("No blank pages were found.");
   }
   const out = await PDFDocument.create();
-  const copied = await out.copyPages(source, keep);
+  const copied = await copyPagesOnly(out, source, keep);
   for (const page of copied) out.addPage(page);
   stripPdfMetadata(out);
   onProgress(1);

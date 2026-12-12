@@ -1,6 +1,8 @@
 import JSZip from "jszip";
 import { PDFDocument } from "@cantoo/pdf-lib";
 
+import { copyPagesOnly } from "./page-tools/copy-pages";
+
 export type ZipLevel = "store" | "fast" | "balanced" | "max";
 
 export type PdfZipSettings = {
@@ -133,7 +135,7 @@ export async function buildPdfZip(
     if (donor) {
       const part = await PDFDocument.create();
       const indices = Array.from({ length: entry.to - entry.from + 1 }, (_, k) => entry.from - 1 + k);
-      for (const page of await part.copyPages(donor, indices)) part.addPage(page);
+      for (const page of await copyPagesOnly(part, donor, indices)) part.addPage(page);
       data = await part.save({ useObjectStreams: true });
     }
     zip.file(entry.path, data, { createFolders: false });

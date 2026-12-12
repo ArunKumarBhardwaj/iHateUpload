@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Download, FileImage, FileText, Loader2, Lock, Upload } from "lucide-react";
+import { Download, File as FileIcon, FileImage, FileText, Loader2, Lock, Upload, Film } from "lucide-react";
 import JSZip from "jszip";
 
 import { AskChat } from "@/components/workbench/ask-chat";
@@ -16,6 +16,9 @@ import {
 } from "@/components/workbench/options-panel";
 import { CsvPreview } from "@/components/workbench/csv-preview";
 import { ExtractImagesGrid } from "@/components/workbench/extract-images-grid";
+import { ImageEffectPreview, hasImagePreview } from "@/components/workbench/image-effect-preview";
+import { MediaPreview } from "@/components/workbench/media-preview";
+import { ImageRedactCanvas } from "@/components/workbench/image-redact-canvas";
 import { ImageCropOverlay } from "@/components/workbench/image-crop-overlay";
 import { SignCanvas } from "@/components/workbench/sign-canvas";
 import { FillFormCanvas } from "@/components/workbench/fill-form-canvas";
@@ -58,10 +61,14 @@ function downloadLabel(results: ResultItem[]) {
   if (type.includes("pdf")) return "Download PDF";
   if (type.includes("png")) return "Download PNG";
   if (type.includes("jpeg") || type.includes("jpg")) return "Download JPG";
+  if (type.includes("webp")) return "Download WebP";
+  if (type.includes("gif")) return "Download GIF";
   if (type.includes("zip")) return "Download zip";
   if (type.includes("wordprocessingml")) return "Download Word file";
   if (type.includes("presentationml")) return "Download PowerPoint file";
   if (type.includes("html")) return "Download HTML page";
+  if (type.startsWith("video/")) return "Download video";
+  if (type.startsWith("audio/")) return "Download audio";
   if (type.includes("text")) return "Download text";
   return "Download file";
 }
@@ -72,6 +79,11 @@ const SHRINK_TOOLS = new Set<string>(
 );
 
 function dropLabel(tool: ToolDefinition) {
+  if (tool.id === "extract-zip") return "ZIP files";
+  if (tool.id === "decrypt-file") return ".enc files";
+  if (tool.kind === "file") return "files";
+  if (tool.kind === "media") return tool.accept.startsWith("audio") ? "sounds or videos" : tool.multiple ? "videos" : "a video";
+  if (tool.id === "text-to-pdf") return "text files";
   if (tool.accept.includes("docx")) return "Word files";
   if (tool.accept.includes("xlsx") || tool.accept.includes(".xls")) {
     return "spreadsheets";
@@ -147,7 +159,8 @@ export function ToolWorkspace({
     options.kind === "crop" ||
     options.kind === "redact" ||
     options.kind === "insert-blank" ||
-    options.kind === "ocr"
+    options.kind === "ocr" ||
+    options.kind === "delete-pages"
       ? files[0]
       : undefined;
   const pagedFacts = pagedFile ? previews.get(pagedFile.id)?.facts : undefined;
@@ -203,6 +216,17 @@ export function ToolWorkspace({
       separate: options.separate ?? false,
     });
   }
+  if (options.kind === "delete-pages" && orderedKey !== pageKey) {
+    setOrderedKey(pageKey);
+    setOptions({ kind: "delete-pages", range: "", pageCount });
+  }
+  const pictureKey = options.kind === "image-redact" ? (files[0]?.id ?? "") : "";
+  const [redactedKey, setRedactedKey] = useState(pictureKey);
+  if (options.kind === "image-redact" && redactedKey !== pictureKey) {
+    // Boxes belong to one picture; a new one starts clean.
+    setRedactedKey(pictureKey);
+    setOptions({ ...options, boxes: [] });
+  }
   const editFileId =
     options.kind === "edit" || options.kind === "sign" ? (pagedFile?.id ?? "") : "";
   const [editKey, setEditKey] = useState(editFileId);
@@ -248,7 +272,10 @@ export function ToolWorkspace({
   const needsPair =
     tool.id === "merge-pdf" ||
     tool.id === "compare-pdfs" ||
-    tool.id === "alternate-mix";
+    tool.id === "alternate-mix" ||
+    tool.id === "join-images" ||
+    tool.id === "join-audio" ||
+    tool.id === "make-gif";
   const enoughFiles = !needsPair || files.length >= 2;
   const canProcess =
     settled && enoughFiles && optionsReady(options, confirmPassword);
@@ -264,7 +291,11 @@ export function ToolWorkspace({
             ? "Add two PDFs to compare."
             : tool.id === "alternate-mix"
               ? "Add at least two PDFs to mix."
-              : "Add at least two PDF files to merge.",
+              : tool.kind === "image"
+                ? "Add at least two pictures."
+                : tool.kind === "media"
+                  ? "Add at least two sounds."
+                  : "Add at least two PDF files to merge.",
         files: current,
       });
       return;
@@ -291,7 +322,7 @@ export function ToolWorkspace({
           : "Something went wrong while processing.";
       setJob({ status: "error", message, files: current });
     }
-  }, [job, tool.id, options, needsPair]);
+  }, [job, tool.id, tool.kind, options, needsPair]);
 
   const reset = () => {
     setJob(idleJob());
@@ -323,7 +354,8 @@ export function ToolWorkspace({
   const optionsInCanvas = optionsNeedCanvas(options);
   /** Split and Extract show the pages beside their settings, as iLovePDF does. */
   const pagePreview =
-    (options.kind === "split" || options.kind === "extract") && Boolean(pagedFile);
+    (options.kind === "split" || options.kind === "extract" || options.kind === "delete-pages") &&
+    Boolean(pagedFile);
 
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
   const largeJob = shouldWarnLargeJob(totalBytes, pageCount);
@@ -355,7 +387,8 @@ export function ToolWorkspace({
     />
   );
 
-  const SourceIcon = tool.kind === "pdf" ? FileText : FileImage;
+  const SourceIcon =
+    tool.kind === "pdf" ? FileText : tool.kind === "file" ? FileIcon : tool.kind === "media" ? Film : FileImage;
   /** Files are in and not yet done: the card becomes a canvas and a sidebar. */
   const panes = (settled || busy) && options.kind !== "ask";
 
@@ -477,6 +510,18 @@ export function ToolWorkspace({
         {(settled || busy) && options.kind !== "ask" && (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-0 xl:grid-cols-[minmax(0,1fr)_24rem]">
             <div className="min-w-0 space-y-5 lg:min-h-[calc(100dvh-6rem)] lg:rounded-l-[1.75rem] lg:bg-secondary lg:p-8">
+              {tool.kind === "media" && files[0] ? (
+                <MediaPreview
+                  key={files[0].id}
+                  file={files[0].file}
+                  options={options}
+                  onOptions={setOptions}
+                  disabled={locked}
+                />
+              ) : null}
+              {hasImagePreview(options) ? (
+                <ImageEffectPreview files={files} options={options} />
+              ) : null}
               {options.kind === "scan" ? (
                 <ScanStudio
                   files={files}
@@ -486,7 +531,8 @@ export function ToolWorkspace({
                   onAddMore={() => inputRef.current?.click()}
                   disabled={locked}
                 />
-              ) : (optionsInCanvas || pagePreview) && !tool.multiple ? (
+              ) : (optionsInCanvas || pagePreview || options.kind === "image-redact" || tool.kind === "media") &&
+                !tool.multiple ? (
                 // One-file tools name their file; batch tools list them all above the preview.
                 <div className="flex items-center gap-3 rounded-xl border border-ink/10 bg-secondary px-3 py-2.5">
                   <SourceIcon className="size-4 shrink-0 text-signal" />
@@ -539,6 +585,25 @@ export function ToolWorkspace({
                   pageCount={pageCount}
                   value={options.range}
                   onChange={(range) => setOptions({ ...options, range })}
+                  disabled={locked}
+                />
+              ) : null}
+              {pagePreview && pagedFile && options.kind === "delete-pages" ? (
+                <PagePicker
+                  file={pagedFile.file}
+                  pageCount={pageCount}
+                  value={options.range}
+                  onChange={(range) => setOptions({ ...options, range })}
+                  disabled={locked}
+                  prompt="Click the pages to delete"
+                  allowAll={false}
+                />
+              ) : null}
+              {options.kind === "image-redact" && files[0] ? (
+                <ImageRedactCanvas
+                  file={files[0].file}
+                  options={options}
+                  onOptions={setOptions}
                   disabled={locked}
                 />
               ) : null}
@@ -644,10 +709,11 @@ export function ToolWorkspace({
                     {reorderable && files.length > 1 && (
                       <p>Output follows the order of the cards.</p>
                     )}
-                    {(tool.id === "merge-pdf" || tool.id === "alternate-mix") &&
-                      files.length < 2 && (
+                    {needsPair && tool.id !== "compare-pdfs" && files.length < 2 && (
                       <p className="font-medium text-ink">
-                        Add at least two PDFs to {tool.id === "merge-pdf" ? "merge" : "mix"}.
+                        {tool.kind === "image"
+                          ? "Add at least two pictures."
+                          : `Add at least two PDFs to ${tool.id === "merge-pdf" ? "merge" : "mix"}.`}
                       </p>
                     )}
                   </div>

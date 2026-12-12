@@ -4,11 +4,15 @@ Free browser tools that never upload your files.
 
 ## Tools
 
-- **HEIC → JPG** for iPhone photos
-- **Compress Image** for JPG, PNG, WebP
-- **Image → PDF** for combining photos into one document
+110 tools, listed in `src/lib/tools.ts`:
 
-Everything runs client-side with `heic2any`, `browser-image-compression`, and `pdf-lib`.
+- **PDF**: merge, split, compress, edit, sign, redact, OCR, protect, and convert to and from Word, Excel, PowerPoint, images and more
+- **Images**: convert, compress, resize, crop, join, watermark, hide private parts, strip metadata, make GIFs and favicons
+- **Video**: trim, compress, convert, crop, resize, rotate, mute, change speed, save as GIF, MP3 or pictures
+- **Audio**: convert, trim, join, change volume or speed, remove silence, reverse
+- **Files**: create and extract ZIPs, lock any file with a password
+
+Everything runs client-side. Ask, Translate and Summarize PDF send extracted text to Google Gemini; no tool uploads a file.
 
 ## Run locally
 
@@ -22,6 +26,8 @@ Open [http://127.0.0.1:43127](http://127.0.0.1:43127).
 ## Stack
 
 Next.js, TypeScript, Tailwind CSS, shadcn/ui. Package manager: Bun.
+
+Video and audio use [Mediabunny](https://mediabunny.dev) (MPL-2.0) and the browser's own WebCodecs. MP3 files are made with [LAME](https://lame.sourceforge.io) (LGPL), through `@mediabunny/mp3-encoder`.
 
 ## Domain
 

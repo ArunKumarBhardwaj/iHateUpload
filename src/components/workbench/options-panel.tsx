@@ -1,6 +1,17 @@
 "use client";
 
 
+import { ImageToolsPanel } from "@/components/workbench/image-tools-panel";
+import { MediaToolsPanel } from "@/components/workbench/media-tools-panel";
+import { isMediaToolOptions, mediaOptionsHint } from "@/lib/media-tools/settings";
+import {
+  BookletPanel,
+  CreateZipPanel,
+  DeletePagesPanel,
+  MarginsPanel,
+  NewPasswordFields,
+} from "@/components/workbench/pdf-extra-panels";
+import { PhotoMetadataPanel } from "@/components/workbench/photo-metadata-panel";
 import { ConvertOptions, convertDocHint } from "@/components/workbench/convert-options";
 import { BatesControls } from "@/components/workbench/bates-controls";
 import { CropPanel } from "@/components/workbench/page-tools/crop-panel";
@@ -22,6 +33,7 @@ import { HeaderFooterPanel } from "@/components/workbench/header-footer-panel";
 import {
   ExtractImagesPanel,
   ExtractTextPanel,
+  PasswordField,
   ProtectPanel,
   UnlockPanel,
 } from "@/components/workbench/security-panels";
@@ -29,6 +41,7 @@ import { WatermarkPreview } from "@/components/workbench/watermark-preview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { FileItem } from "@/lib/job";
+import { imageOptionsHint, isImageToolOptions } from "@/lib/image-tools/settings";
 import { JPEG_QUALITIES } from "@/lib/pdf-image";
 import {
   ANNOTATE_POSITIONS,
@@ -178,15 +191,17 @@ export function batchHint(options: ToolOptions, fileCount: number): string | nul
 
 /** One sentence telling the reader what the panel next to it is asking for. */
 export function optionsHint(options: ToolOptions, actionLabel: string): string {
+  if (isImageToolOptions(options)) return imageOptionsHint(options);
+  if (isMediaToolOptions(options)) return mediaOptionsHint(options);
   switch (options.kind) {
     case "convert-doc":
       return convertDocHint(options);
     case "none":
       return `Nothing to set up. Press ${actionLabel} and the work runs right here in this tab.`;
     case "password":
-      return "Type the password this PDF was locked with. It never leaves the tab.";
+      return "Type the password the file was locked with. It never leaves the tab.";
     case "password-confirm":
-      return "Choose a password. You will need it every time you open the PDF.";
+      return "Choose a password. To open the file again, come back to Decrypt a File here and type it. It cannot be recovered.";
     case "protect":
       return "Choose what readers may do once they open the file. Everything is allowed unless you untick it.";
     case "unlock":
@@ -315,6 +330,18 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Turn the photo or flip it. The file stays in this tab.";
     case "target-kb":
       return "Pick a KB cap. The result is a JPEG at or under that size.";
+    case "photo-metadata":
+      return "This is what each photo tells anyone who gets it. The clean copy keeps every pixel and drops the rest.";
+    case "delete-pages":
+      return "Click the pages to delete. What was on them is gone from the new file, not just hidden.";
+    case "booklet":
+      return "Pages are put in folding order, two on each side. Text stays selectable; links do not survive.";
+    case "margins":
+      return "Adds space around the page. Text, links and form fields keep working.";
+    case "change-password":
+      return "Type the current password, then the new one. Both stay in this tab.";
+    case "create-zip":
+      return "Everything goes into one ZIP. Names and contents stay as they are.";
   }
 }
 
@@ -348,6 +375,10 @@ export function OptionsPanel({
   /** Page count of each selected file, 0 while unknown. */
   filePages?: number[];
 }) {
+  if (isMediaToolOptions(options)) {
+    return <MediaToolsPanel options={options} onOptions={onOptions} disabled={disabled} />;
+  }
+
   switch (options.kind) {
     case "none":
       return null;
@@ -357,19 +388,74 @@ export function OptionsPanel({
 
     case "password":
       return (
-        <Field label="Password" htmlFor="pdf-password">
-          <Input
-            id="pdf-password"
-            type="password"
-            autoComplete="current-password"
-            value={options.password}
+        <PasswordField
+          id="file-password"
+          label="Password"
+          value={options.password}
+          onChange={(password) => onOptions({ kind: "password", password })}
+          disabled={disabled}
+          placeholder="The password it was locked with"
+          autoComplete="current-password"
+        />
+      );
+
+    case "photo-metadata":
+      return <PhotoMetadataPanel files={files ?? []} />;
+
+    case "image-redact":
+    case "image-watermark":
+    case "image-join":
+    case "image-split":
+    case "image-convert":
+    case "svg-png":
+    case "image-cutout":
+    case "image-round":
+    case "gif":
+    case "social":
+      return <ImageToolsPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "delete-pages":
+      return (
+        <DeletePagesPanel
+          options={options}
+          onOptions={onOptions}
+          disabled={disabled}
+          dropping={parsePageRange(options.range, options.pageCount).length}
+        />
+      );
+
+    case "booklet":
+      return (
+        <BookletPanel options={options} onOptions={onOptions} disabled={disabled} pageCount={filePages?.[0] ?? 0} />
+      );
+
+    case "margins":
+      return <MarginsPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "create-zip":
+      return <CreateZipPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "change-password":
+      return (
+        <div className="space-y-4">
+          <PasswordField
+            id="current-password"
+            label="Current password"
+            value={options.currentPassword}
+            onChange={(currentPassword) => onOptions({ ...options, currentPassword })}
             disabled={disabled}
-            onChange={(e) =>
-              onOptions({ kind: "password", password: e.target.value })
-            }
-            placeholder="PDF password"
+            placeholder="Leave empty if it opens without one"
+            autoComplete="current-password"
           />
-        </Field>
+          <NewPasswordFields
+            label="New password"
+            password={options.password}
+            onPassword={(password) => onOptions({ ...options, password })}
+            confirmPassword={confirmPassword}
+            onConfirmPassword={onConfirmPassword}
+            disabled={disabled}
+          />
+        </div>
       );
 
     case "protect":
@@ -411,47 +497,19 @@ export function OptionsPanel({
         />
       );
 
-    case "password-confirm": {
-      const mismatch =
-        options.password.length > 0 &&
-        confirmPassword.length > 0 &&
-        options.password !== confirmPassword;
+    case "password-confirm":
       return (
-        <div className="space-y-3">
-          <Field label="Password" htmlFor="pdf-password">
-            <Input
-              id="pdf-password"
-              type="password"
-              autoComplete="new-password"
-              value={options.password}
-              disabled={disabled}
-              onChange={(e) =>
-                onOptions({
-                  kind: "password-confirm",
-                  password: e.target.value,
-                })
-              }
-              placeholder="Choose a password"
-            />
-          </Field>
-          <Field label="Confirm password" htmlFor="pdf-password-confirm">
-            <Input
-              id="pdf-password-confirm"
-              type="password"
-              autoComplete="new-password"
-              value={confirmPassword}
-              disabled={disabled}
-              onChange={(e) => onConfirmPassword(e.target.value)}
-              placeholder="Repeat password"
-              aria-invalid={mismatch}
-            />
-          </Field>
-          {mismatch && (
-            <p className="text-sm text-destructive">Passwords do not match.</p>
-          )}
+        <div className="space-y-4">
+          <NewPasswordFields
+            label="Password"
+            password={options.password}
+            onPassword={(password) => onOptions({ kind: "password-confirm", password })}
+            confirmPassword={confirmPassword}
+            onConfirmPassword={onConfirmPassword}
+            disabled={disabled}
+          />
         </div>
       );
-    }
 
     case "rotate":
       return (
@@ -486,6 +544,7 @@ export function OptionsPanel({
                 [
                   ["jpg", "JPG"],
                   ["png", "PNG"],
+                  ["webp", "WebP"],
                 ] as const
               ).map(([format, title]) => (
                 <Button
@@ -526,7 +585,7 @@ export function OptionsPanel({
               </p>
             ) : null}
           </div>
-          {options.format === "jpg" ? (
+          {options.format !== "png" ? (
             <div className="space-y-2">
               <p className="text-sm font-medium text-ink">Quality</p>
               <div className="flex flex-wrap gap-2">

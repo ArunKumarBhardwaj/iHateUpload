@@ -14,6 +14,21 @@ import type { DocConvertOptions } from "@/lib/doc-render/options";
 import { defaultDocOptions } from "@/lib/doc-render/options";
 import type { ToolDefinition } from "@/lib/tools";
 import type { FieldValue } from "@/lib/fill-form";
+import type { ZipLevel } from "@/lib/file-tools/zip";
+import {
+  IMAGE_DEFAULTS,
+  imageOptionsReady,
+  type ImageToolOptions,
+} from "@/lib/image-tools/settings";
+import {
+  MEDIA_DEFAULTS,
+  isMediaToolOptions,
+  isMediaUi,
+  mediaOptionsReady,
+  type MediaToolOptions,
+} from "@/lib/media-tools/settings";
+import { DEFAULT_BOOKLET, type BookletSettings } from "@/lib/page-tools/booklet";
+import { DEFAULT_MARGINS, type MarginSettings } from "@/lib/page-tools/margins";
 
 export type CompressLevel = "light" | "medium" | "heavy";
 
@@ -97,7 +112,7 @@ export type SplitMode =
 
 export type PdfImageDpi = 72 | 150 | 300 | 600;
 
-export type PdfImageFormat = "jpg" | "png";
+export type PdfImageFormat = "jpg" | "png" | "webp";
 
 export type JpegQuality = "small" | "balanced" | "best";
 
@@ -396,7 +411,15 @@ export type ToolOptions =
       flipH: boolean;
       flipV: boolean;
     }
-  | { kind: "target-kb"; maxKb: number };
+  | { kind: "target-kb"; maxKb: number }
+  | { kind: "photo-metadata" }
+  | ImageToolOptions
+  | MediaToolOptions
+  | { kind: "delete-pages"; range: string; pageCount: number }
+  | ({ kind: "booklet" } & BookletSettings)
+  | ({ kind: "margins" } & MarginSettings)
+  | { kind: "change-password"; currentPassword: string; password: string }
+  | { kind: "create-zip"; name: string; level: ZipLevel };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -788,6 +811,7 @@ export const NUMBER_SIZES: { id: NumberSize; title: string; points: number }[] =
  * downstream switches on the options themselves and cannot drift from the tool.
  */
 export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
+  if (isMediaUi(ui)) return MEDIA_DEFAULTS[ui];
   switch (ui) {
     case "none":
       return { kind: "none" };
@@ -1041,6 +1065,39 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "image-turn", degrees: 90, flipH: false, flipV: false };
     case "target-kb":
       return { kind: "target-kb", maxKb: 200 };
+    case "pdf-webp":
+      return {
+        kind: "pdf-image",
+        dpi: 150,
+        range: "",
+        format: "webp",
+        quality: "balanced",
+      };
+    case "text-to-pdf":
+      return { kind: "convert-doc", ...defaultDocOptions("text") };
+    case "photo-metadata":
+      return { kind: "photo-metadata" };
+    case "image-redact":
+    case "image-watermark":
+    case "image-join":
+    case "image-split":
+    case "image-convert":
+    case "svg-png":
+    case "image-cutout":
+    case "image-round":
+    case "gif":
+    case "social":
+      return IMAGE_DEFAULTS[ui];
+    case "delete-pages":
+      return { kind: "delete-pages", range: "", pageCount: 0 };
+    case "booklet":
+      return { kind: "booklet", ...DEFAULT_BOOKLET };
+    case "margins":
+      return { kind: "margins", ...DEFAULT_MARGINS };
+    case "change-password":
+      return { kind: "change-password", currentPassword: "", password: "" };
+    case "create-zip":
+      return { kind: "create-zip", name: "archive", level: 6 };
   }
 }
 
@@ -1052,6 +1109,7 @@ export function optionsReady(
   options: ToolOptions,
   confirmPassword: string,
 ): boolean {
+  if (isMediaToolOptions(options)) return mediaOptionsReady(options);
   switch (options.kind) {
     case "compress":
       return (
@@ -1074,7 +1132,31 @@ export function optionsReady(
     case "pdf-to-html":
     case "pdf-to-markdown":
     case "pdf-to-pdfa":
+    case "photo-metadata":
+    case "booklet":
+    case "create-zip":
       return true;
+    case "image-redact":
+    case "image-watermark":
+    case "image-join":
+    case "image-split":
+    case "image-convert":
+    case "svg-png":
+    case "image-cutout":
+    case "image-round":
+    case "gif":
+    case "social":
+      return imageOptionsReady(options);
+    case "delete-pages": {
+      const drop = parsePageRange(options.range, options.pageCount).length;
+      return drop > 0 && drop < options.pageCount;
+    }
+    case "margins": {
+      const sides = [options.top, options.right, options.bottom, options.left];
+      return sides.every((mm) => mm >= 0 && mm <= 500) && sides.some((mm) => mm > 0);
+    }
+    case "change-password":
+      return options.password.length > 0 && options.password === confirmPassword;
     case "translate":
     case "summarize":
       return options.mode === "server" || options.key.trim().length > 20;

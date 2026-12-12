@@ -50,6 +50,10 @@ export async function convertDoc(
     blocks = doc.blocks;
     refine = doc.refine as typeof refine;
     footer = { pageNumbers: true };
+  } else if (o.src === "text") {
+    const { textToBlocks } = await import("./text");
+    blocks = textToBlocks(await data.text(), o);
+    footer = o.footer ? { text: name, pageNumbers: true } : undefined;
   } else if (o.src === "csv") {
     blocks = gridToBlocks(csvToGridView(await data.text(), { sort: o.csvSort, filter: o.csvFilter, hidden: o.csvHidden }), {
       fontSize: 9,

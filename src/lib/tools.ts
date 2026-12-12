@@ -1,3 +1,5 @@
+import type { MediaUi } from "@/lib/media-tools/settings";
+
 export type ToolId =
   | "image-to-pdf"
   | "merge-pdf"
@@ -63,7 +65,52 @@ export type ToolId =
   | "crop-image"
   | "rotate-image"
   | "compress-to-size"
-  | "exam-photo";
+  | "exam-photo"
+  | "remove-photo-metadata"
+  | "redact-image"
+  | "watermark-image"
+  | "join-images"
+  | "split-image"
+  | "remove-white-background"
+  | "round-image"
+  | "social-image"
+  | "convert-image"
+  | "webp-to-png"
+  | "png-to-webp"
+  | "avif-to-jpg"
+  | "svg-to-png"
+  | "make-gif"
+  | "favicon-generator"
+  | "delete-pages"
+  | "pdf-booklet"
+  | "pdf-margins"
+  | "change-pdf-password"
+  | "extract-attachments"
+  | "pdf-info"
+  | "pdf-to-webp"
+  | "text-to-pdf"
+  | "create-zip"
+  | "extract-zip"
+  | "encrypt-file"
+  | "decrypt-file"
+  | "trim-video"
+  | "compress-video"
+  | "convert-video"
+  | "mute-video"
+  | "crop-video"
+  | "resize-video"
+  | "rotate-video"
+  | "change-video-speed"
+  | "video-to-gif"
+  | "video-to-images"
+  | "video-to-mp3"
+  | "convert-audio"
+  | "trim-audio"
+  | "join-audio"
+  | "change-audio-volume"
+  | "change-audio-speed"
+  | "remove-silence"
+  | "reverse-audio";
 
 export type ToolDefinition = {
   id: ToolId;
@@ -82,8 +129,10 @@ export type ToolDefinition = {
   /** Crawlable how-to steps for the tool page. */
   seoHowTo: [string, string, string];
   showInNav: boolean;
-  kind: "image" | "pdf";
+  /** "file" tools take anything, so they never preview or chain by format. */
+  kind: "image" | "pdf" | "file" | "media";
   ui:
+    | MediaUi
     | "none"
     | "md-to-pdf"
     | "excel-to-pdf"
@@ -135,8 +184,37 @@ export type ToolDefinition = {
     | "scan"
     | "image-crop"
     | "image-turn"
-    | "target-kb";
+    | "target-kb"
+    | "photo-metadata"
+    | "image-redact"
+    | "image-watermark"
+    | "image-join"
+    | "image-split"
+    | "image-convert"
+    | "svg-png"
+    | "image-cutout"
+    | "image-round"
+    | "gif"
+    | "social"
+    | "delete-pages"
+    | "booklet"
+    | "margins"
+    | "change-password"
+    | "pdf-webp"
+    | "text-to-pdf"
+    | "create-zip";
 };
+
+/** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
+const ANY_PHOTO =
+  "image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.avif,.gif,.bmp,.heic,.heif";
+const ANY_IMAGE = `${ANY_PHOTO},image/svg+xml,.svg`;
+const VIDEO =
+  "video/mp4,video/quicktime,video/webm,video/x-matroska,.mp4,.m4v,.mov,.webm,.mkv";
+/** Sound tools also take a video and work on its sound. */
+const SOUND =
+  "audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav,audio/ogg,audio/flac,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac," +
+  VIDEO;
 
 export const TOOLS: ToolDefinition[] = [
   {
@@ -1636,6 +1714,1041 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "none",
+  },
+  {
+    id: "remove-photo-metadata",
+    slug: "remove-photo-metadata",
+    title: "Remove Photo Metadata",
+    shortTitle: "Clean photo info",
+    description:
+      "See the location, camera and dates hidden in a photo, then remove them without touching the picture.",
+    accept: "image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Remove hidden info",
+    seoTitle: "Remove EXIF and GPS From Photos Free — No Upload",
+    seoDescription:
+      "See and remove GPS location, camera details and dates from JPG, PNG, WebP and HEIC photos. The picture stays untouched. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your photos. What is hidden in each one is listed.",
+      "Click Remove hidden info.",
+      "Download the clean copies.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "photo-metadata",
+  },
+  {
+    id: "redact-image",
+    slug: "redact-image",
+    title: "Hide Parts of an Image",
+    shortTitle: "Blur or black out",
+    description:
+      "Black out, pixelate or blur names, faces and numbers in a screenshot or photo. The original pixels are gone from the saved file.",
+    accept: ANY_PHOTO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Hide and save",
+    seoTitle: "Blur or Black Out Part of an Image Free — No Upload",
+    seoDescription:
+      "Hide faces, names, card numbers and addresses in screenshots and photos. Black box, pixelate or blur, done on your device.",
+    seoHowTo: [
+      "Add a photo or screenshot.",
+      "Drag a box over each thing to hide, and pick black, pixelate or blur.",
+      "Click Hide and save, then download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-redact",
+  },
+  {
+    id: "watermark-image",
+    slug: "watermark-image",
+    title: "Watermark Images",
+    shortTitle: "Watermark photos",
+    description:
+      "Put your name or brand across photos, one spot or repeated over the whole picture. Works on a whole batch.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Add watermark",
+    seoTitle: "Add Watermark to Photos Free, in Bulk — No Upload",
+    seoDescription:
+      "Add a text watermark to one photo or a whole batch. Choose the place, size, colour and strength. Photos stay on your device.",
+    seoHowTo: [
+      "Add your photos.",
+      "Type your text and set its place, size and strength.",
+      "Click Add watermark and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-watermark",
+  },
+  {
+    id: "join-images",
+    slug: "join-images",
+    title: "Join Images",
+    shortTitle: "Join photos",
+    description:
+      "Put pictures side by side, stacked, or in a grid, and save them as one image.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: true,
+    actionLabel: "Join images",
+    seoTitle: "Join Images Into One Free — No Upload",
+    seoDescription:
+      "Combine photos or screenshots into one picture: stacked, side by side or in a grid. Set the gap and colour. No upload.",
+    seoHowTo: [
+      "Add two or more pictures and put them in order.",
+      "Choose stacked, side by side or grid.",
+      "Click Join images and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-join",
+  },
+  {
+    id: "split-image",
+    slug: "split-image",
+    title: "Split Image",
+    shortTitle: "Split photo",
+    description:
+      "Cut a picture into equal tiles, like a 3 × 3 grid for an Instagram profile.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Split image",
+    seoTitle: "Split Image Into Grid Tiles Free — No Upload",
+    seoDescription:
+      "Cut an image into rows and columns, such as a 3 x 3 Instagram grid or a long screenshot into parts. Runs in your browser.",
+    seoHowTo: [
+      "Add a picture.",
+      "Choose how many rows and columns.",
+      "Click Split image and download the tiles.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-split",
+  },
+  {
+    id: "remove-white-background",
+    slug: "remove-white-background",
+    title: "Remove White Background",
+    shortTitle: "White → clear",
+    description:
+      "Make a white or plain background see-through on a logo, signature or product shot.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Remove background",
+    seoTitle: "Remove White Background From Image Free — No Upload",
+    seoDescription:
+      "Turn a white or plain background transparent for logos, signatures and stamps. Adjust the tolerance, trim the edges, save a PNG. No upload.",
+    seoHowTo: [
+      "Add a logo, signature or product shot.",
+      "Adjust the tolerance until the background is gone in the preview.",
+      "Click Remove background and download the PNG.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-cutout",
+  },
+  {
+    id: "round-image",
+    slug: "round-image",
+    title: "Round Image Corners",
+    shortTitle: "Circle or rounded",
+    description:
+      "Crop a photo to a circle or round its corners, with a see-through background.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Round image",
+    seoTitle: "Circle Crop and Round Image Corners Free — No Upload",
+    seoDescription:
+      "Crop a photo to a circle for a profile picture, or round its corners. Saves a transparent PNG on your device.",
+    seoHowTo: [
+      "Add your pictures.",
+      "Choose a circle or rounded corners.",
+      "Click Round image and download the PNG.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-round",
+  },
+  {
+    id: "social-image",
+    slug: "social-image",
+    title: "Resize for Social Media",
+    shortTitle: "Social sizes",
+    description:
+      "Fit a photo to Instagram, YouTube, LinkedIn and X sizes, or to a link preview, with no part stretched.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Make image",
+    seoTitle: "Resize Image for Instagram, YouTube and LinkedIn — No Upload",
+    seoDescription:
+      "Make a photo the right size for Instagram posts and stories, YouTube thumbnails, LinkedIn, X and link previews. Crop or fit with a blurred border.",
+    seoHowTo: [
+      "Add your photos.",
+      "Pick where you will post them.",
+      "Choose fill or fit, then click Make image.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "social",
+  },
+  {
+    id: "convert-image",
+    slug: "convert-image",
+    title: "Image Converter",
+    shortTitle: "Convert images",
+    description:
+      "Open almost any picture, including HEIC, AVIF and SVG, and save it as JPG, PNG or WebP.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert images",
+    seoTitle: "Image Converter: HEIC, AVIF, WebP, SVG to JPG or PNG — No Upload",
+    seoDescription:
+      "Convert HEIC, AVIF, WebP, GIF, BMP, SVG, JPG and PNG images to JPG, PNG or WebP in bulk. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Add your pictures. Mixed formats are fine.",
+      "Pick JPG, PNG or WebP.",
+      "Click Convert images and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-convert",
+  },
+  {
+    id: "webp-to-png",
+    slug: "webp-to-png",
+    title: "WebP to PNG",
+    shortTitle: "WebP → PNG",
+    description:
+      "Turn WebP pictures into PNG. See-through areas stay see-through.",
+    accept: "image/webp,.webp",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to PNG",
+    seoTitle: "WebP to PNG Converter Free — No Upload",
+    seoDescription:
+      "Convert WebP to PNG in bulk and keep transparency. Runs in your browser, so no image is uploaded.",
+    seoHowTo: [
+      "Add WebP images.",
+      "Click Convert to PNG.",
+      "Download the PNGs.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
+  },
+  {
+    id: "png-to-webp",
+    slug: "png-to-webp",
+    title: "PNG to WebP",
+    shortTitle: "PNG → WebP",
+    description:
+      "Turn PNG pictures into much smaller WebP files for the web.",
+    accept: "image/png,.png",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to WebP",
+    seoTitle: "PNG to WebP Converter Free — No Upload",
+    seoDescription:
+      "Convert PNG to WebP in bulk and keep transparency. Smaller files for websites, made on your device.",
+    seoHowTo: [
+      "Add PNG images.",
+      "Click Convert to WebP.",
+      "Download the WebP files.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
+  },
+  {
+    id: "avif-to-jpg",
+    slug: "avif-to-jpg",
+    title: "AVIF to JPG",
+    shortTitle: "AVIF → JPG",
+    description:
+      "Turn AVIF pictures into JPGs that every app and form can open.",
+    accept: "image/avif,.avif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to JPG",
+    seoTitle: "AVIF to JPG Converter Free — No Upload",
+    seoDescription:
+      "Convert AVIF to JPG in bulk. Open AVIF images anywhere, with nothing uploaded.",
+    seoHowTo: [
+      "Add AVIF images.",
+      "Click Convert to JPG.",
+      "Download the JPGs.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
+  },
+  {
+    id: "svg-to-png",
+    slug: "svg-to-png",
+    title: "SVG to PNG",
+    shortTitle: "SVG → PNG",
+    description:
+      "Turn an SVG logo or icon into a sharp PNG at any size.",
+    accept: "image/svg+xml,.svg",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to PNG",
+    seoTitle: "SVG to PNG Converter, Any Size — No Upload",
+    seoDescription:
+      "Convert SVG to a sharp transparent PNG at 1x, 2x, 4x or an exact width. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Add SVG files.",
+      "Pick a scale or type a width.",
+      "Click Convert to PNG and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "svg-png",
+  },
+  {
+    id: "make-gif",
+    slug: "make-gif",
+    title: "Make a GIF",
+    shortTitle: "Images → GIF",
+    description:
+      "Turn a set of pictures into an animated GIF. Set the speed, size and loop.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: true,
+    actionLabel: "Make GIF",
+    seoTitle: "GIF Maker From Images Free — No Upload, No Watermark",
+    seoDescription:
+      "Make an animated GIF from photos or screenshots. Set the speed, width and looping. No watermark, nothing uploaded.",
+    seoHowTo: [
+      "Add your pictures and put them in order.",
+      "Set the time per picture and the width.",
+      "Click Make GIF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "gif",
+  },
+  {
+    id: "favicon-generator",
+    slug: "favicon-generator",
+    title: "Favicon Generator",
+    shortTitle: "Logo → favicon",
+    description:
+      "Turn a logo into favicon.ico and every icon size a website needs, with the HTML to paste.",
+    accept: "image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Make favicon",
+    seoTitle: "Favicon Generator: ICO, PNG and Apple Icon — No Upload",
+    seoDescription:
+      "Make favicon.ico, PNG icons, an Apple touch icon and a web manifest from one logo. Runs in your browser.",
+    seoHowTo: [
+      "Add a square logo, at least 512 pixels wide or an SVG.",
+      "Click Make favicon.",
+      "Download the ZIP and paste the HTML into your site.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
+  },
+  {
+    id: "delete-pages",
+    slug: "delete-pages",
+    title: "Delete PDF Pages",
+    shortTitle: "Delete pages",
+    description:
+      "Click the pages you do not want and save the PDF without them.",
+    accept: "application/pdf,.pdf",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Delete pages",
+    seoTitle: "Delete Pages From PDF Free — No Upload",
+    seoDescription:
+      "Remove pages from a PDF by clicking them. Deleted pages are really gone from the file. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose a PDF.",
+      "Click the pages to delete.",
+      "Click Delete pages and download.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "delete-pages",
+  },
+  {
+    id: "pdf-booklet",
+    slug: "pdf-booklet",
+    title: "PDF to Booklet",
+    shortTitle: "Booklet",
+    description:
+      "Put pages in booklet order, two to a side, ready to print on both sides, fold and staple.",
+    accept: "application/pdf,.pdf",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Make booklet",
+    seoTitle: "PDF Booklet Maker Free — No Upload",
+    seoDescription:
+      "Arrange PDF pages for booklet printing. Print on both sides, fold in half and staple. Set paper size, gutter and binding side.",
+    seoHowTo: [
+      "Choose a PDF.",
+      "Pick the paper size and the side it opens from.",
+      "Click Make booklet, print on both sides, then fold.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "booklet",
+  },
+  {
+    id: "pdf-margins",
+    slug: "pdf-margins",
+    title: "Add PDF Margins",
+    shortTitle: "Margins",
+    description:
+      "Add white space around PDF pages for printing, binding or notes.",
+    accept: "application/pdf,.pdf",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Add margins",
+    seoTitle: "Add Margins to PDF Free — No Upload",
+    seoDescription:
+      "Add space to any side of PDF pages, for binding, printing or notes. Make the page bigger or shrink the content. No upload.",
+    seoHowTo: [
+      "Choose your PDFs.",
+      "Set the space for each side.",
+      "Click Add margins and download.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "margins",
+  },
+  {
+    id: "change-pdf-password",
+    slug: "change-pdf-password",
+    title: "Change PDF Password",
+    shortTitle: "New password",
+    description:
+      "Swap the password on a PDF for a new one, in one step.",
+    accept: "application/pdf,.pdf",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Change password",
+    seoTitle: "Change PDF Password Free — No Upload",
+    seoDescription:
+      "Replace a PDF's password with a new one in one step. The file is locked again with AES-256 on your device.",
+    seoHowTo: [
+      "Choose the locked PDF.",
+      "Type the current password, then the new one twice.",
+      "Click Change password and download.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "change-password",
+  },
+  {
+    id: "extract-attachments",
+    slug: "extract-attachments",
+    title: "Extract PDF Attachments",
+    shortTitle: "Attachments",
+    description:
+      "Save the files that are attached inside a PDF, such as invoices' XML or spreadsheets.",
+    accept: "application/pdf,.pdf",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Get attachments",
+    seoTitle: "Extract Attachments From PDF Free — No Upload",
+    seoDescription:
+      "Save every file embedded in a PDF: spreadsheets, invoice XML, images and documents. Runs in your browser.",
+    seoHowTo: [
+      "Choose a PDF.",
+      "Click Get attachments.",
+      "Download the files one by one or as a ZIP.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "none",
+  },
+  {
+    id: "pdf-info",
+    slug: "pdf-info",
+    title: "PDF Inspector",
+    shortTitle: "Inspect",
+    description:
+      "See what is inside a PDF: page sizes, fonts, security, scripts, attachments and hidden details.",
+    accept: "application/pdf,.pdf",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Inspect PDF",
+    seoTitle: "PDF Inspector: Fonts, Page Size, Metadata — No Upload",
+    seoDescription:
+      "Check a PDF's version, page sizes, fonts, security, scripts, attachments and metadata. The file never leaves your device.",
+    seoHowTo: [
+      "Choose a PDF.",
+      "Click Inspect PDF.",
+      "Read the report, copy it or save it.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "none",
+  },
+  {
+    id: "pdf-to-webp",
+    slug: "pdf-to-webp",
+    title: "PDF to WebP",
+    shortTitle: "PDF → WebP",
+    description:
+      "Save PDF pages as WebP images, smaller than JPG at the same quality.",
+    accept: "application/pdf,.pdf",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Convert to WebP",
+    seoTitle: "PDF to WebP Converter Free — No Upload",
+    seoDescription:
+      "Turn PDF pages into WebP images. Pick the pages, resolution and quality. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose a PDF.",
+      "Pick the pages and resolution.",
+      "Click Convert to WebP and download.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "pdf-webp",
+  },
+  {
+    id: "text-to-pdf",
+    slug: "text-to-pdf",
+    title: "Text to PDF",
+    shortTitle: "TXT → PDF",
+    description:
+      "Turn a plain text file into a clean PDF. Line breaks and spacing stay as they are.",
+    accept: "text/plain,.txt",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Create PDF",
+    seoTitle: "TXT to PDF Converter Free — No Upload",
+    seoDescription:
+      "Convert plain text files to PDF. Choose the font, size and paper. Works with Hindi and other Indian languages, with no upload.",
+    seoHowTo: [
+      "Choose a .txt file.",
+      "Set the font, size and paper.",
+      "Click Create PDF and download.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "text-to-pdf",
+  },
+  {
+    id: "create-zip",
+    slug: "create-zip",
+    title: "Create ZIP",
+    shortTitle: "Files → ZIP",
+    description:
+      "Put any files into one ZIP, on your device.",
+    accept: "*/*",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Create ZIP",
+    seoTitle: "Create ZIP File Online Free — No Upload",
+    seoDescription:
+      "Put any files into one ZIP archive in your browser. No upload and no account.",
+    seoHowTo: [
+      "Add any files.",
+      "Name the ZIP and pick how hard to compress.",
+      "Click Create ZIP and download.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "create-zip",
+  },
+  {
+    id: "extract-zip",
+    slug: "extract-zip",
+    title: "Extract ZIP",
+    shortTitle: "Open ZIP",
+    description:
+      "Open a ZIP and save only the files you need.",
+    accept: "application/zip,.zip",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Open ZIP",
+    seoTitle: "Extract ZIP File Online Free — No Upload",
+    seoDescription:
+      "Open a ZIP file in your browser and download the files you need. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose a ZIP.",
+      "Click Open ZIP.",
+      "Download single files, or all of them.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "encrypt-file",
+    slug: "encrypt-file",
+    title: "Encrypt a File",
+    shortTitle: "Lock any file",
+    description:
+      "Lock any file with a password using AES-256, before you email it or store it in the cloud.",
+    accept: "*/*",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Lock file",
+    seoTitle: "Encrypt a File With a Password Free — No Upload",
+    seoDescription:
+      "Lock any file with a password using AES-256 in your browser. Open it again here with the same password. Nothing is uploaded.",
+    seoHowTo: [
+      "Add the files to lock.",
+      "Type a password twice.",
+      "Click Lock file and download.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "password-confirm",
+  },
+  {
+    id: "decrypt-file",
+    slug: "decrypt-file",
+    title: "Decrypt a File",
+    shortTitle: "Open .enc file",
+    description:
+      "Open a file that was locked with Encrypt a File.",
+    accept: ".enc",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Open file",
+    seoTitle: "Decrypt .enc File Locked Here — No Upload",
+    seoDescription:
+      "Open a .enc file you locked with iHateUpload. Type the password and get the original file back, on your device.",
+    seoHowTo: [
+      "Add the .enc file.",
+      "Type the password it was locked with.",
+      "Click Open file and download the original.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "password",
+  },
+  {
+    id: "trim-video",
+    slug: "trim-video",
+    title: "Trim Video",
+    shortTitle: "Cut a video",
+    description:
+      "Cut out the part of a video you want. Play it, mark the start and end, and save.",
+    accept: VIDEO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Trim video",
+    seoTitle: "Trim Video Online Free — No Upload, No Watermark",
+    seoDescription:
+      "Cut a video in your browser. Mark the start and end while it plays, or cut with no quality loss. No upload, no watermark.",
+    seoHowTo: [
+      "Choose a video.",
+      "Play it and mark the start and the end.",
+      "Click Trim video and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-trim",
+  },
+  {
+    id: "compress-video",
+    slug: "compress-video",
+    title: "Compress Video",
+    shortTitle: "Smaller video",
+    description:
+      "Make a video smaller for email, WhatsApp or a form.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Compress video",
+    seoTitle: "Compress Video Free — No Upload, No Watermark",
+    seoDescription:
+      "Make MP4 and MOV videos smaller in your browser. Pick how small, and limit the size to 1080p, 720p or 480p. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your videos.",
+      "Pick how small they should be.",
+      "Click Compress video and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-compress",
+  },
+  {
+    id: "convert-video",
+    slug: "convert-video",
+    title: "Convert Video",
+    shortTitle: "MOV, MKV, WebM → MP4",
+    description:
+      "Turn MOV, MKV and WebM videos into MP4 that plays everywhere, or make a WebM.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert video",
+    seoTitle: "MOV to MP4 Converter Free — No Upload",
+    seoDescription:
+      "Convert MOV, MKV and WebM to MP4, or MP4 to WebM, in your browser. Videos that already fit are repacked with no quality loss.",
+    seoHowTo: [
+      "Add your videos.",
+      "Choose MP4 or WebM.",
+      "Click Convert video and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-convert",
+  },
+  {
+    id: "mute-video",
+    slug: "mute-video",
+    title: "Remove Sound From Video",
+    shortTitle: "Mute a video",
+    description:
+      "Save a silent copy of a video. The picture is not touched.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Remove sound",
+    seoTitle: "Remove Audio From Video Free — No Upload",
+    seoDescription:
+      "Mute a video in your browser. Only the sound is taken out, so the picture keeps its full quality. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your videos.",
+      "Click Remove sound.",
+      "Download the silent copy.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "none",
+  },
+  {
+    id: "crop-video",
+    slug: "crop-video",
+    title: "Crop Video",
+    shortTitle: "Square, 9:16, 16:9",
+    description:
+      "Crop a video to a square, upright or wide shape for Reels, Shorts and posts.",
+    accept: VIDEO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Crop video",
+    seoTitle: "Crop Video Online Free — 9:16, 1:1, 16:9, No Upload",
+    seoDescription:
+      "Crop a video to 9:16, 1:1, 4:5, 4:3 or 16:9 and choose the part to keep. Runs in your browser with no watermark.",
+    seoHowTo: [
+      "Choose a video.",
+      "Pick a shape and slide the frame.",
+      "Click Crop video and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-crop",
+  },
+  {
+    id: "resize-video",
+    slug: "resize-video",
+    title: "Resize Video",
+    shortTitle: "1080p, 720p, 480p",
+    description:
+      "Scale a video down to 1080p, 720p, 480p or 360p.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Resize video",
+    seoTitle: "Resize Video to 720p or 480p Free — No Upload",
+    seoDescription:
+      "Scale videos down to 1080p, 720p, 480p or 360p in your browser. No upload and no watermark.",
+    seoHowTo: [
+      "Add your videos.",
+      "Pick the new size.",
+      "Click Resize video and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-resize",
+  },
+  {
+    id: "rotate-video",
+    slug: "rotate-video",
+    title: "Rotate Video",
+    shortTitle: "Turn or mirror",
+    description:
+      "Turn a sideways video upright with no quality loss, or mirror it.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Rotate video",
+    seoTitle: "Rotate Video Free — No Upload, No Quality Loss",
+    seoDescription:
+      "Turn a sideways or upside-down video the right way up, or mirror it. Turning keeps every bit of quality. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your videos.",
+      "Pick how far to turn, or mirror.",
+      "Click Rotate video and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-rotate",
+  },
+  {
+    id: "change-video-speed",
+    slug: "change-video-speed",
+    title: "Change Video Speed",
+    shortTitle: "Faster or slower",
+    description:
+      "Speed up or slow down a video. Voices keep their normal pitch.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Change speed",
+    seoTitle: "Change Video Speed Free — Keeps Voice Pitch, No Upload",
+    seoDescription:
+      "Play a video from 0.25x to 4x and save it that way. Voices keep their pitch. Runs in your browser.",
+    seoHowTo: [
+      "Add your videos.",
+      "Pick the speed.",
+      "Click Change speed and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-speed",
+  },
+  {
+    id: "video-to-gif",
+    slug: "video-to-gif",
+    title: "Video to GIF",
+    shortTitle: "MP4 → GIF",
+    description:
+      "Turn a few seconds of a video into an animated GIF.",
+    accept: VIDEO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Make GIF",
+    seoTitle: "Video to GIF Converter Free — No Upload, No Watermark",
+    seoDescription:
+      "Turn part of an MP4, MOV or WebM video into an animated GIF. Set the start, length, width and smoothness. No watermark.",
+    seoHowTo: [
+      "Choose a video.",
+      "Pick where the GIF starts and how long it is.",
+      "Click Make GIF and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-gif",
+  },
+  {
+    id: "video-to-images",
+    slug: "video-to-images",
+    title: "Video to Images",
+    shortTitle: "Video → JPG, PNG",
+    description:
+      "Save still pictures from a video, evenly spread or every few seconds.",
+    accept: VIDEO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Save pictures",
+    seoTitle: "Extract Frames From Video Free — No Upload",
+    seoDescription:
+      "Save frames from a video as JPG or PNG at full size. Evenly spread, or one every few seconds. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose a video.",
+      "Pick how many pictures, or the time between them.",
+      "Click Save pictures and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "video-frames",
+  },
+  {
+    id: "video-to-mp3",
+    slug: "video-to-mp3",
+    title: "Video to MP3",
+    shortTitle: "MP4 → MP3",
+    description:
+      "Save the sound of a video as MP3, M4A or WAV.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Save sound",
+    seoTitle: "MP4 to MP3 Converter Free — No Upload",
+    seoDescription:
+      "Take the sound out of MP4, MOV and WebM videos and save it as MP3, M4A or WAV. Runs in your browser, nothing is uploaded.",
+    seoHowTo: [
+      "Add your videos.",
+      "Choose MP3, M4A or WAV.",
+      "Click Save sound and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-convert",
+  },
+  {
+    id: "convert-audio",
+    slug: "convert-audio",
+    title: "Convert Audio",
+    shortTitle: "M4A, WAV, OPUS → MP3",
+    description:
+      "Turn M4A, WAV, FLAC, OGG and WhatsApp voice notes into MP3, or save as M4A or WAV.",
+    accept: SOUND,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert audio",
+    seoTitle: "M4A, WAV and OPUS to MP3 Converter Free — No Upload",
+    seoDescription:
+      "Convert M4A, WAV, FLAC, OGG and WhatsApp OPUS voice notes to MP3, M4A or WAV in your browser. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your sounds.",
+      "Choose MP3, M4A or WAV.",
+      "Click Convert audio and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-convert",
+  },
+  {
+    id: "trim-audio",
+    slug: "trim-audio",
+    title: "Trim Audio",
+    shortTitle: "Cut a song or recording",
+    description:
+      "Cut out part of a song or recording, with smooth fades.",
+    accept: SOUND,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Trim audio",
+    seoTitle: "Trim Audio Online Free — MP3 Cutter, No Upload",
+    seoDescription:
+      "Cut an MP3, M4A or WAV in your browser. Mark the start and end while it plays, add fades, and save as MP3. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose a sound.",
+      "Play it and mark the start and the end.",
+      "Click Trim audio and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-trim",
+  },
+  {
+    id: "join-audio",
+    slug: "join-audio",
+    title: "Join Audio",
+    shortTitle: "Sounds → one file",
+    description:
+      "Join songs or recordings into one file, in the order you want.",
+    accept: SOUND,
+    multiple: true,
+    ordered: true,
+    actionLabel: "Join audio",
+    seoTitle: "Join Audio Files Free — MP3 Merger, No Upload",
+    seoDescription:
+      "Merge MP3, M4A, WAV and other sounds into one file. Set the order and add a pause between them. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your sounds and put them in order.",
+      "Add a pause between them if you like.",
+      "Click Join audio and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-join",
+  },
+  {
+    id: "change-audio-volume",
+    slug: "change-audio-volume",
+    title: "Change Audio Volume",
+    shortTitle: "Louder or quieter",
+    description:
+      "Make a quiet recording louder without distortion, or set the volume yourself.",
+    accept: SOUND,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Change volume",
+    seoTitle: "Make Audio Louder Free — No Upload",
+    seoDescription:
+      "Raise a quiet recording to full level without distortion, or turn it up or down by hand, with fades. Runs in your browser.",
+    seoHowTo: [
+      "Add your sounds.",
+      "Pick full level, or set the volume.",
+      "Click Change volume and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-volume",
+  },
+  {
+    id: "change-audio-speed",
+    slug: "change-audio-speed",
+    title: "Change Audio Speed",
+    shortTitle: "Faster or slower",
+    description:
+      "Speed up or slow down a recording. The pitch stays the same unless you want it to change.",
+    accept: SOUND,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Change speed",
+    seoTitle: "Change Audio Speed Without Changing Pitch Free",
+    seoDescription:
+      "Speed up a lecture or slow down a song from 0.5x to 3x and keep the pitch. Runs in your browser, nothing is uploaded.",
+    seoHowTo: [
+      "Add your sounds.",
+      "Pick the speed.",
+      "Click Change speed and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-speed",
+  },
+  {
+    id: "remove-silence",
+    slug: "remove-silence",
+    title: "Remove Silence",
+    shortTitle: "Cut long pauses",
+    description:
+      "Cut the long pauses out of a recording, and the quiet start and end.",
+    accept: SOUND,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Remove silence",
+    seoTitle: "Remove Silence From Audio Free — No Upload",
+    seoDescription:
+      "Shorten long pauses in podcasts, lectures and voice notes automatically. Runs in your browser, nothing is uploaded.",
+    seoHowTo: [
+      "Add your recordings.",
+      "Pick how long a pause may be.",
+      "Click Remove silence and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-silence",
+  },
+  {
+    id: "reverse-audio",
+    slug: "reverse-audio",
+    title: "Reverse Audio",
+    shortTitle: "Play it backwards",
+    description:
+      "Play a song or recording backwards and save it.",
+    accept: SOUND,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Reverse audio",
+    seoTitle: "Reverse Audio Online Free — No Upload",
+    seoDescription:
+      "Turn an MP3, M4A or WAV backwards in your browser and save it as MP3, M4A or WAV. Nothing is uploaded.",
+    seoHowTo: [
+      "Add your sounds.",
+      "Choose the file type.",
+      "Click Reverse audio and download.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "audio-reverse",
   },
 ];
 

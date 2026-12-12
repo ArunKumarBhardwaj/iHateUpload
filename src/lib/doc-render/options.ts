@@ -1,5 +1,5 @@
 /** Options shared by the Markdown, Excel, CSV and HTML to PDF converters. */
-export type DocSource = "markdown" | "excel" | "csv" | "html" | "pptx";
+export type DocSource = "markdown" | "excel" | "csv" | "html" | "pptx" | "text";
 export type DocPaper = "a4" | "letter" | "legal" | "a3";
 export type DocMargin = "narrow" | "normal" | "wide";
 export interface CsvSort {
@@ -13,7 +13,7 @@ export interface DocConvertOptions {
   paper: DocPaper;
   landscape: boolean;
   margin: DocMargin;
-  /** Markdown only */
+  /** Markdown and plain text */
   font: DocFont;
   fontSize: number;
   toc: boolean;

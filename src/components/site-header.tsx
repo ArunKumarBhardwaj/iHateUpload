@@ -17,8 +17,10 @@ import { ToolIcon } from "@/components/tool-icon";
 import { TOOLS, type ToolDefinition } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
+type SectionId = "images" | "pdf" | "files";
+
 const SECTIONS: {
-  id: "pdf" | "images";
+  id: SectionId;
   label: string;
   href: string;
   tools: ToolDefinition[];
@@ -34,6 +36,12 @@ const SECTIONS: {
     label: "PDF",
     href: "/#all-tools",
     tools: TOOLS.filter((tool) => tool.kind === "pdf"),
+  },
+  {
+    id: "files",
+    label: "More",
+    href: "/#video",
+    tools: ["media", "file"].flatMap((kind) => TOOLS.filter((tool) => tool.kind === kind)),
   },
 ];
 
@@ -51,7 +59,7 @@ const POPULAR_SEARCH = [
   "compress-pdf",
 ] as const;
 
-type OpenSection = "pdf" | "images" | null;
+type OpenSection = SectionId | null;
 
 function useFineHover() {
   const [enabled, setEnabled] = useState(false);
@@ -195,7 +203,7 @@ export function SiteHeader({ className }: { className?: string }) {
           open={open}
           panelId={panelId}
           className="flex w-full"
-          itemClassName="flex-1 justify-center"
+          itemClassName="flex-1 justify-center gap-0.5 px-1.5 text-sm min-[400px]:text-[15px]"
           onToggle={(id) =>
             setOpen((current) => (current === id ? null : id))
           }
@@ -229,7 +237,7 @@ export function SiteHeader({ className }: { className?: string }) {
           <div className="max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain p-3 sm:p-4">
             <div className="mb-2 flex items-baseline justify-between gap-2 px-2 pt-1">
               <p className="font-display text-xl font-semibold tracking-[-0.02em] text-ink">
-                {active.label} tools
+                {{ images: "Image", pdf: "PDF", files: "Video, audio and file" }[active.id]} tools
                 <span className="ml-2 font-sans text-sm font-medium text-ink/40 tabular-nums">
                   {active.tools.length}
                 </span>
@@ -256,7 +264,7 @@ export function SiteHeader({ className }: { className?: string }) {
                     className="size-7 rounded-md"
                     iconClassName="size-3.5"
                   />
-                  <span className="truncate font-sans text-sm font-medium tracking-tight text-ink">
+                  <span className="line-clamp-2 min-w-0 font-sans text-sm leading-tight font-medium tracking-tight text-ink">
                     {tool.title}
                   </span>
                 </Link>
@@ -269,7 +277,7 @@ export function SiteHeader({ className }: { className?: string }) {
   );
 }
 
-type NavKey = "images" | "pdf" | "workflow";
+type NavKey = SectionId | "workflow";
 
 /**
  * Images · PDF · Workflow as one segmented control: a single white thumb
@@ -294,7 +302,7 @@ function SegmentedNav({
   onLeave?: () => void;
   /** Fine pointers only: hovering a section opens it; Workflow closes it. */
   onHover?: (id: OpenSection) => void;
-  onToggle: (id: "pdf" | "images") => void;
+  onToggle: (id: SectionId) => void;
 }) {
   const items = useRef(new Map<NavKey, HTMLElement>());
   const thumbRef = useRef<HTMLSpanElement>(null);
@@ -546,7 +554,7 @@ function ToolSearch({ onOpen }: { onOpen: () => void }) {
                     className="size-7 rounded-md"
                     iconClassName="size-3.5"
                   />
-                  <span className="truncate font-sans text-sm font-medium tracking-tight text-ink">
+                  <span className="line-clamp-2 min-w-0 font-sans text-sm leading-tight font-medium tracking-tight text-ink">
                     {tool.title}
                   </span>
                 </Link>

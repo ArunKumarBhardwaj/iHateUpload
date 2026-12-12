@@ -4,6 +4,13 @@ import type { NextConfig } from "next";
 const immutable = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    resolveAlias: {
+      // Production builds merge Mediabunny's modules in a way that breaks its class checks, so every
+      // video and audio tool fails there while `next dev` works. Its single-file build avoids the merge.
+      mediabunny: "./node_modules/mediabunny/dist/bundles/mediabunny.min.mjs",
+    },
+  },
   transpilePackages: ["heic2any"],
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   async headers() {

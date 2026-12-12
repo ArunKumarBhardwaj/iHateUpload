@@ -1,5 +1,6 @@
 import { PDFDocument, degrees } from "@cantoo/pdf-lib";
 
+import { copyPagesOnly } from "./copy-pages";
 import { normaliseTurn } from "./geometry";
 import type { OrganizeEntry } from "./types";
 
@@ -30,7 +31,7 @@ export async function buildOrganized(
     if (entry.src < 0) {
       out.addPage(last ?? fallback);
     } else {
-      const [page] = await out.copyPages(donor, [entry.src]);
+      const [page] = await copyPagesOnly(out, donor, [entry.src]);
       if (entry.turn) {
         page.setRotation(
           degrees(normaliseTurn(page.getRotation().angle + entry.turn)),

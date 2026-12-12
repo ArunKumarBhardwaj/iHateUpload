@@ -1,0 +1,40 @@
+# iHateUpload vs jellykit.site
+
+A new browser-only rival, first checked 2026-12-12. Same promise as ours: no upload, no account. Much wider, not deeper: it lists 551 tool pages, most of them calculators, text helpers and developer utilities.
+
+Marks follow [vs-ihatepdf.md](vs-ihatepdf.md). Nothing here was benchmarked head to head yet, so shared tools are ❔.
+
+## What they have (tool pages by section, 2026-12-12)
+
+Developer 134, Images 100, Utilities 91, Text 69, PDF 64, Design 45, Media 41, Data 38, Security 36, Social 33, Business 32, Files 17. They also have favourites and recent files, and they show sponsors.
+
+## File tools they had and we did not
+
+Shipped 2026-12-12, 45 tools (18 of them video and audio). Their defaults were read on their site first and matched unless noted.
+
+| Tool | Ours | Where we differ from them | Verdict |
+|---|---|---|---|
+| Remove Photo Metadata | Lossless for JPG, PNG, WebP; HEIC becomes JPG | Lists what was found before cleaning | ❔ |
+| Hide Parts of an Image | Black, pixelate, blur | Coarse cells, because a boxed number stayed readable at 8 cells a side | ❔ |
+| Watermark Images | Text, 5 spots or tiled, batch | Live preview | ❔ |
+| Join, Split, Round, Social sizes | Yes | Blurred border option for social sizes | ❔ |
+| Remove White Background | Everywhere or only around the outside | | ❔ |
+| Image Converter, WebP to PNG, PNG to WebP, AVIF to JPG, SVG to PNG | JPG, PNG, WebP out | They also write AVIF; we do not | ❔ |
+| Make a GIF | 500 ms, 480 px, loop | | ❔ |
+| Favicon Generator | ICO, PNGs, Apple icon, manifest, HTML | | ❔ |
+| Delete Pages, Booklet, Margins, Change Password | Yes | Deleted pages are out of the file even when a kept page links to them or shares a form (src/lib/page-tools/copy-pages.test.ts); booklets print filled form fields | ❔ |
+| Extract Attachments, PDF Inspector, PDF to WebP, Text to PDF | Yes | | ❔ |
+| Create ZIP, Extract ZIP, Encrypt, Decrypt | AES-256-GCM, PBKDF2-SHA-256, 600,000 rounds | The original file name is locked inside too | ❔ |
+| Trim, Crop, Resize, Rotate, Mute, Speed, Convert, Compress Video | MP4 out; trim, turn and mute can copy the picture untouched | Theirs re-encodes in real time through MediaRecorder, mostly to WebM. Ours took about 1 s for a 6 s 1080p clip in Chrome on this Mac; theirs was not timed | ❔ |
+| Video to GIF, Video to Images, Video to MP3 | Yes | GIF capped at 30 s, pictures at 200 | ❔ |
+| Convert, Trim, Join, Volume, Speed, Remove Silence, Reverse Audio | MP3, M4A, WAV out | Theirs saves WAV only. A 30 minute WAV had its silence removed in 2.5 s | ❔ |
+
+## Gaps left
+
+| Gap | Note |
+|---|---|
+| Recorders, tone and noise makers, spectrogram and waveform viewers | Skipped on purpose: they take no file or give none back |
+| Media tools in Safari, Firefox and on phones | Not tested yet. Firefox has no AAC encoder, so MP4 sound is saved as Opus there |
+| Favourites and recent files | ihatepdf.cv has these too |
+| AVIF output | No browser writes AVIF from a canvas in every engine |
+| Calculators, text and developer utilities | Skipped on purpose: they take no files, so "no upload" means nothing there |

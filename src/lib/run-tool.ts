@@ -45,6 +45,7 @@ import {
   processOrganizePdf,
   processPdfToJpg,
   processPdfToPng,
+  processPdfToWebp,
   processPngToJpg,
   processProtectPdf,
   processResizeImage,
@@ -207,5 +208,79 @@ export async function runTool(
       return processEditMetadata(files, onProgress, options);
     case "ask-pdf":
       return processAskPdf(files, onProgress, options);
+    case "pdf-to-webp":
+      return processPdfToWebp(files, onProgress, options);
+    case "text-to-pdf":
+      return import("@/lib/doc-render/process").then((m) => m.processDocToPdf(files, onProgress, options));
+    case "remove-photo-metadata":
+      return import("@/lib/image-tools/process").then((m) => m.processPhotoMetadata(files, onProgress));
+    case "redact-image":
+      return import("@/lib/image-tools/process").then((m) => m.processRedactImage(files, onProgress, options));
+    case "watermark-image":
+      return import("@/lib/image-tools/process").then((m) => m.processWatermarkImage(files, onProgress, options));
+    case "join-images":
+      return import("@/lib/image-tools/process").then((m) => m.processJoinImages(files, onProgress, options));
+    case "split-image":
+      return import("@/lib/image-tools/process").then((m) => m.processSplitImage(files, onProgress, options));
+    case "remove-white-background":
+      return import("@/lib/image-tools/process").then((m) => m.processCutout(files, onProgress, options));
+    case "round-image":
+      return import("@/lib/image-tools/process").then((m) => m.processRoundImage(files, onProgress, options));
+    case "social-image":
+      return import("@/lib/image-tools/process").then((m) => m.processSocialImage(files, onProgress, options));
+    case "convert-image":
+      return import("@/lib/image-tools/process").then((m) => m.processConvertImage(files, onProgress, options));
+    case "webp-to-png":
+      return import("@/lib/image-tools/process").then((m) => m.processConvertTo("png")(files, onProgress));
+    case "png-to-webp":
+      return import("@/lib/image-tools/process").then((m) => m.processConvertTo("webp")(files, onProgress));
+    case "avif-to-jpg":
+      return import("@/lib/image-tools/process").then((m) => m.processConvertTo("jpg")(files, onProgress));
+    case "svg-to-png":
+      return import("@/lib/image-tools/process").then((m) => m.processSvgToPng(files, onProgress, options));
+    case "make-gif":
+      return import("@/lib/image-tools/process").then((m) => m.processGif(files, onProgress, options));
+    case "favicon-generator":
+      return import("@/lib/image-tools/process").then((m) => m.processFavicon(files, onProgress));
+    case "delete-pages":
+      return import("@/lib/pdf-extra").then((m) => m.processDeletePages(files, onProgress, options));
+    case "pdf-booklet":
+      return import("@/lib/pdf-extra").then((m) => m.processBooklet(files, onProgress, options));
+    case "pdf-margins":
+      return import("@/lib/pdf-extra").then((m) => m.processMargins(files, onProgress, options));
+    case "change-pdf-password":
+      return import("@/lib/pdf-extra").then((m) => m.processChangePassword(files, onProgress, options));
+    case "extract-attachments":
+      return import("@/lib/pdf-extra").then((m) => m.processExtractAttachments(files, onProgress));
+    case "pdf-info":
+      return import("@/lib/pdf-extra").then((m) => m.processInspectPdf(files, onProgress));
+    case "create-zip":
+      return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
+    case "extract-zip":
+      return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
+    case "encrypt-file":
+      return import("@/lib/file-tools/process").then((m) => m.processEncryptFile(files, onProgress, options));
+    case "mute-video":
+      return import("@/lib/media-tools/process").then((m) => m.processMuteVideo(files, onProgress));
+    case "trim-video":
+    case "compress-video":
+    case "convert-video":
+    case "crop-video":
+    case "resize-video":
+    case "rotate-video":
+    case "change-video-speed":
+    case "video-to-gif":
+    case "video-to-images":
+    case "video-to-mp3":
+    case "convert-audio":
+    case "trim-audio":
+    case "join-audio":
+    case "change-audio-volume":
+    case "change-audio-speed":
+    case "remove-silence":
+    case "reverse-audio":
+      return import("@/lib/media-tools/process").then((m) => m.processMedia(files, onProgress, options));
+    case "decrypt-file":
+      return import("@/lib/file-tools/process").then((m) => m.processDecryptFile(files, onProgress, options));
   }
 }
