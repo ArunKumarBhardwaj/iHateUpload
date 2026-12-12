@@ -63,8 +63,8 @@
   --color-lagoon: var(--lagoon);
   --color-chrome: var(--chrome);
   --color-brand: var(--brand);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-funnel), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-geist-extra), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-funnel-extra), var(--font-funnel), var(--font-geist), ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

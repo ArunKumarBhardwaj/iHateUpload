@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Funnel_Display, Geist } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -10,16 +10,50 @@ import { ServiceWorkerRegister } from "@/lib/sw-register";
 
 import "./globals.css";
 
-const sans = Geist({
+// The fonts live in the repo. Fetching them from Google at build time once broke
+// a deployment. Each has a small extra file for accented letters and the rupee
+// sign, which the browser only loads when a page needs it.
+const sans = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist",
-  subsets: ["latin"],
+  weight: "100 900",
+});
+
+const sansExtra = localFont({
+  src: "./fonts/geist-latin-ext.woff2",
+  variable: "--font-geist-extra",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
 });
 
 // Headings only: a display face with more character than the body sans.
-const display = Funnel_Display({
+const display = localFont({
+  src: "./fonts/funnel-display-latin.woff2",
   variable: "--font-funnel",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "300 800",
+});
+
+const displayExtra = localFont({
+  src: "./fonts/funnel-display-latin-ext.woff2",
+  variable: "--font-funnel-extra",
+  weight: "300 800",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF",
+    },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -59,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${display.variable} ${sans.className} h-full`}
+      className={`${sans.variable} ${sansExtra.variable} ${display.variable} ${displayExtra.variable} h-full`}
     >
       <body className="relative flex min-h-full flex-col font-sans">
         <SiteHeader />
