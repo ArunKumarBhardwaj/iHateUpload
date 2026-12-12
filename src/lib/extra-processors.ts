@@ -408,7 +408,8 @@ async function redactOne(
         canvas.height = 0;
         page.cleanup();
         const image = await out.embedJpg(new Uint8Array(await jpeg.arrayBuffer()));
-        const size = source.getPage(index).getSize();
+        // pdf.js draws the page already turned, so the new page takes the turned size.
+        const size = page.getViewport({ scale: 1 });
         const pdfPage = out.addPage([size.width, size.height]);
         pdfPage.drawImage(image, {
           x: 0,

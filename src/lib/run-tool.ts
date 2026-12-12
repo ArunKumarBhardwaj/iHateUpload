@@ -252,6 +252,8 @@ export async function runTool(
       return import("@/lib/pdf-extra").then((m) => m.processChangePassword(files, onProgress, options));
     case "extract-attachments":
       return import("@/lib/pdf-extra").then((m) => m.processExtractAttachments(files, onProgress));
+    case "pdf-privacy-check":
+      return import("@/lib/privacy-check/process").then((m) => m.processPrivacyCheck(files, onProgress));
     case "pdf-info":
       return import("@/lib/pdf-extra").then((m) => m.processInspectPdf(files, onProgress));
     case "create-zip":

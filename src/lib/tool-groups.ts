@@ -137,6 +137,7 @@ export const TOOL_GROUPS: {
       "unlock-pdf",
       "change-pdf-password",
       "redact-pdf",
+      "pdf-privacy-check",
       "strip-metadata",
       "edit-metadata",
       "flatten-pdf",

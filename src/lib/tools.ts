@@ -87,6 +87,7 @@ export type ToolId =
   | "change-pdf-password"
   | "extract-attachments"
   | "pdf-info"
+  | "pdf-privacy-check"
   | "pdf-to-webp"
   | "text-to-pdf"
   | "create-zip"
@@ -2170,6 +2171,29 @@ export const TOOLS: ToolDefinition[] = [
       "Choose a PDF.",
       "Click Get attachments.",
       "Download the files one by one or as a ZIP.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "none",
+  },
+  {
+    id: "pdf-privacy-check",
+    slug: "pdf-privacy-check",
+    title: "PDF Privacy Check",
+    shortTitle: "Privacy check",
+    description:
+      "See what a PDF still gives away before you send it, such as text under black boxes, and get a cleaned copy.",
+    accept: "application/pdf,.pdf",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Check PDF",
+    seoTitle: "PDF Redaction & Privacy Checker Free — No Upload",
+    seoDescription:
+      "Find text still readable under black boxes, older versions, comments, photo locations and author names in a PDF. Get a clean copy. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose the PDF you are about to share.",
+      "Click Check PDF and read what was found.",
+      "Download the cleaned copy and share that one.",
     ],
     showInNav: true,
     kind: "pdf",

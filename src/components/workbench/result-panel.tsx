@@ -74,7 +74,9 @@ export function ResultPanel({
         <p className="flex items-center gap-2 text-base font-semibold text-ink">
           <Check className="size-4 text-signal" />
           {answer
-            ? "Text is ready"
+            ? texts.length < results.length
+              ? "Your results are ready"
+              : "Text is ready"
             : results.length === 1
               ? "1 file is ready"
               : `${results.length} files are ready`}

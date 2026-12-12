@@ -1418,6 +1418,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Treat them like email attachments. Open them only if you trust whoever sent the PDF.",
     },
   ],
+  "pdf-privacy-check": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. The check and the cleaned copy are both made in your browser.",
+    },
+    {
+      q: "What does it look for?",
+      a: "Text that can still be copied from under a box or a white patch, redaction marks that were never applied, text left in older saves, switched-off layers, comments, attached files, photo locations, author and software details, and scripts. It also counts personal details on the pages, such as Aadhaar, PAN and card numbers.",
+    },
+    {
+      q: "What changes in the cleaned copy?",
+      a: "Hidden details, comments, attachments, scripts and older versions are taken out. Pages with hidden text become pictures, so nothing can be copied from them. Other pages keep their text, links and form fields.",
+    },
+    {
+      q: "What can it miss?",
+      a: "It does not read words inside pictures, or text covered by a patterned picture. Look through scans and photos yourself.",
+    },
+  ],
   "pdf-info": [
     {
       q: "Is my PDF uploaded?",

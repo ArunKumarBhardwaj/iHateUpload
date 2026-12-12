@@ -28,9 +28,9 @@ ihatepdf.cv is the rival that matters most: like us it processes files in the br
 | ✅ We are better (measured) | 37 rows |
 | 🟰 Equal (measured) | 22 rows |
 | ⚠️ They are better | 0 rows |
-| ❔ Shared, not compared yet | 4 rows |
+| ❔ Shared, not compared yet | 5 rows |
 | ➕ Only we have | 63 tools (section 3) |
-| ❌ Only they have | 12 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
+| ❌ Only they have | 11 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
 
 Biggest wins: Compress PDF, PDF to Word (editable), page speed, accessibility, privacy hygiene, all image tools.
 Biggest gaps: on-device AI, blog content (113 posts vs none).
@@ -115,6 +115,7 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | Ask / chat with PDF | Multi-turn chat, up to 10 PDFs, page-marked text, our server (no key) or own Gemini key from the browser (key stored only if ticked); honest copy | BYO Gemini key, multi-turn, up to 10 PDFs | 🟰 | Feature parity; ours adds a no-key path. Network mocked in tests, no live side-by-side (no key). internal/benchmarks/ask, 2026-10-19 |
 | Delete PDF Pages | /tools/delete-pages: click or type pages, kept pages copied to a new file | /delete-pdf-pages | ❔ | Their sitemap, 2026-12-12; not compared |
 | Text to PDF | /tools/text-to-pdf: line breaks kept, font, size, paper, Hindi | /txt-to-pdf | ❔ | Their sitemap, 2026-12-12; not compared |
+| PDF Privacy Check | /tools/pdf-privacy-check: one tool; finds text by looking at the drawn page, so white patches, white text, off-page text and hidden layers count too; gives a cleaned copy and checks it again. No false alarm on 67 synthetic clean PDFs | /redaction-checker and /privacy-scanner: dark boxes found from drawing commands; the checker only reads, the scanner strips metadata | ❔ | Their public pages read 2026-12-12; not run side by side |
 | PDF Inspector | /tools/pdf-info: version, sizes, fonts, security, scripts, attachments, what takes the space | /pdf-size-analyzer | ❔ | Their sitemap, 2026-12-12; not compared |
 
 ## 3. Only we have
@@ -151,7 +152,6 @@ Priority is our guess at value for a privacy-first PDF site; "skip" means off-br
 |---|---|---|
 | Recent files / starred | Low | Local-only storage |
 | PDF to TIFF, TIFF to PDF, PDF to CSV, SVG / GIF / BMP to PDF | Medium | New pages in their sitemap, pulled 2026-12-12; CSV is covered by our PDF to Excel |
-| Redaction checker, Privacy scanner | Medium | In their sitemap, 2026-12-12 |
 | PDF to EPUB, eBook to PDF | Low | |
 | Create PDF (blank editor) | Low | |
 | Summarize PDF (on-device) | Low | transformers.js |
