@@ -11,7 +11,11 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "Which image types can I use?",
-      a: "JPG, PNG and WebP. Each image becomes one page sized to the image.",
+      a: "JPG, PNG, WebP, HEIC, AVIF, GIF, BMP, SVG and TIFF, mixed in any order. Every page of a multi-page TIFF is kept.",
+    },
+    {
+      q: "Can I choose the page size?",
+      a: "Yes. Keep each page the size of its picture, or put every picture on A4 or Letter, with a margin if you want one.",
     },
     {
       q: "Can I choose the page order?",
@@ -29,7 +33,7 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "Is each page the size of its image?",
-      a: "Yes. Each page is created at the pixel size of its PNG, with the image filling the page.",
+      a: "Yes, unless you choose A4 or Letter. You can also add a margin.",
     },
   ],
   "merge-pdf": [
@@ -1448,6 +1452,104 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     {
       q: "Can it check a locked PDF?",
       a: "Not without opening it. Use Unlock PDF with the password first.",
+    },
+  ],
+  "pdf-to-tiff": [
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. Every page is drawn and saved in your browser.",
+    },
+    {
+      q: "Do I get one file or many?",
+      a: "One TIFF with every page in order, which is what fax and document systems expect. You can also save one TIFF per page.",
+    },
+    {
+      q: "Which resolution should I pick?",
+      a: "200 DPI suits most documents. Use 300 DPI for printing or text recognition, and 600 DPI for fine detail.",
+    },
+    {
+      q: "Can I fax the result?",
+      a: "Yes. Pick Fax. The pages become black and white, 1728 dots wide, with Group 4 compression, which online fax services accept.",
+    },
+    {
+      q: "Is any quality lost?",
+      a: "Colour and grey pages are stored without loss at the resolution you pick. Black and white pages keep only pure black and white, so photos turn into dots.",
+    },
+  ],
+  "tiff-to-pdf": [
+    {
+      q: "Is my TIFF uploaded?",
+      a: "No. It is read and converted in your browser.",
+    },
+    {
+      q: "Are all the pages of a multi-page TIFF kept?",
+      a: "Yes. Each page of the TIFF becomes a page of the PDF, in the same order and at its real paper size when the file states one.",
+    },
+    {
+      q: "Does it open fax files?",
+      a: "Yes. It reads fax Group 3 and Group 4, LZW, Deflate, PackBits, JPEG and uncompressed TIFFs.",
+    },
+    {
+      q: "Is quality lost?",
+      a: "No. The pixels are stored exactly, except that 16-bit and CMYK files are brought down to normal screen colours.",
+    },
+    {
+      q: "Can I search the text afterwards?",
+      a: "A scan is a picture of text. Continue with OCR PDF to make it searchable.",
+    },
+  ],
+  "svg-to-pdf": [
+    {
+      q: "Is my SVG uploaded?",
+      a: "No. It is read and converted in your browser.",
+    },
+    {
+      q: "Does the drawing stay sharp?",
+      a: "Yes. Shapes, lines and plain gradients become real PDF shapes, so they stay sharp at any zoom and in print.",
+    },
+    {
+      q: "Is everything kept as shapes?",
+      a: "Not always. A drawing that uses text, embedded pictures, shadows, masks or other effects is saved as a picture 4096 pixels on its longest side. The result tells you when that happens.",
+    },
+    {
+      q: "How do I keep the text sharp too?",
+      a: "Convert the text to outlines in your design app first. The whole drawing can then stay as shapes.",
+    },
+  ],
+  "gif-to-pdf": [
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. The PDF is made in your browser.",
+    },
+    {
+      q: "What happens to an animated GIF?",
+      a: "A PDF page cannot move, so the first frame is used.",
+    },
+    {
+      q: "Is quality lost?",
+      a: "No. Every pixel is stored exactly. See-through areas show as white paper.",
+    },
+    {
+      q: "Can I choose the page size?",
+      a: "Yes. Keep each page the size of its picture, or put every picture on A4 or Letter, with a margin if you want one.",
+    },
+  ],
+  "bmp-to-pdf": [
+    {
+      q: "Are my BMP files uploaded?",
+      a: "No. The PDF is made in your browser.",
+    },
+    {
+      q: "Will the PDF be smaller?",
+      a: "Usually much smaller. A BMP is not compressed, and the PDF stores the same pixels compressed without loss.",
+    },
+    {
+      q: "Is quality lost?",
+      a: "No. Every pixel is stored exactly.",
+    },
+    {
+      q: "Can I choose the page size?",
+      a: "Yes. Keep each page the size of its picture, or put every picture on A4 or Letter, with a margin if you want one.",
     },
   ],
   "pdf-to-webp": [

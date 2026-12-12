@@ -25,12 +25,12 @@ ihatepdf.cv is the rival that matters most: like us it processes files in the br
 
 | | Count |
 |---|---|
-| ✅ We are better (measured) | 37 rows |
+| ✅ We are better (measured) | 38 rows |
 | 🟰 Equal (measured) | 22 rows |
 | ⚠️ They are better | 0 rows |
-| ❔ Shared, not compared yet | 5 rows |
+| ❔ Shared, not compared yet | 7 rows |
 | ➕ Only we have | 63 tools (section 3) |
-| ❌ Only they have | 11 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
+| ❌ Only they have | 10 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
 
 Biggest wins: Compress PDF, PDF to Word (editable), page speed, accessibility, privacy hygiene, all image tools.
 Biggest gaps: on-device AI, blog content (113 posts vs none).
@@ -79,7 +79,10 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | Merge PDF | Yes | Yes | 🟰 | Same pages, order and links; both drop bookmarks; ours 0.10 s vs 0.20 s. head-to-head, synthetic files, head-to-head notes 2026-10-17, 2026-10-17 |
 | Split PDF | Pages, ranges, in half, by size, by bookmarks (depth, per-bookmark toggles, front matter) and by text (regex, match case, whole word, named by match); parts preview before running | By bookmarks (toggles, preview) and by text (case, whole word) | ✅ | Same parts on synthetic files; ours has more options; text split 255 ms vs 1184 ms on 300 pages (tiny files: ours ~150 ms vs ~60 ms). internal/benchmarks/pdf-tools/h2h.mjs, 2026-10-17 |
 | PDF to JPG / PNG | 72 / 150 / 300 / 600 DPI (true 600 on desktop: Letter = 5100×6600), JPG quality Smaller/Balanced/Best, JPG or PNG, page ranges, ZIP; many PDFs at once (2026-10-24, live proof internal/benchmarks/batch) | Up to 600 DPI, quality slider, PNG toggle | 🟰 | Same options; ours 600 DPI page in ~0.6 s, 1.36 MB. head-to-head notes 2026-10-17 + lead check, 2026-10-17 |
-| Images to PDF (JPG, PNG, HEIC) | Image to PDF, PNG to PDF, HEIC to PDF | Images to PDF (no HEIC) | 🟰 | Same page sizing and size (841 vs 840 KB); neither has options. head-to-head, synthetic files, head-to-head notes 2026-10-17, 2026-10-17 |
+| Images to PDF (JPG, PNG, WebP, HEIC, AVIF, GIF, BMP, SVG, TIFF) | Image to PDF takes all nine, mixed; same as picture, A4 or Letter with three margins; sideways phone photos come out upright | Images to PDF plus one page per format, fit / A4 / Letter with margins (no HEIC when last tested) | 🟰 | Theirs from their public pages, 2026-12-12; ours run in Chrome on synthetic files the same day |
+| SVG to PDF | Shapes, strokes, crops and gradients stay vector, checked against the browser's own drawing; text and effects fall back to a 4096 px picture and the result says so | Raster only, up to 2400 px (their own FAQ) | ✅ | Their page read 2026-12-12; ours run on 8 synthetic SVGs the same day |
+| TIFF to PDF, GIF to PDF, BMP to PDF | Every TIFF page, G3 / G4 / LZW / Deflate / PackBits / JPEG, tiles, BigTIFF; real paper size from the file; stored without loss | Same formats, lossless | ❔ | Reader matched libtiff byte for byte on about 1,700 synthetic variants, 2026-12-12; theirs read from their pages, not run |
+| PDF to TIFF | Colour, grey, black and white (G4), 150 to 600 DPI, fax size, one file or one per page, many PDFs at once | Same, plus a choice of compression, a threshold slider and a live preview | ❔ | Output opened by libtiff and macOS, 2026-12-12; theirs read from their page, not run |
 | Protect PDF | AES-256, all allowed by default (/P -4), permission checkboxes (print, copy, edit, annotate/forms), separate owner password, restrict-only mode, show/hide, strength meter | AES-256, all allowed, strength meter, show password; no permission choices | ✅ | branch wave2-a, browser-proved on synthetic files (internal/benchmarks/wave2-a); rival features from head-to-head notes, wave 2, 2026-10-17 |
 | Unlock PDF | Full rewrite (zero /Encrypt bytes left), detects owner-only PDFs and lifts restrictions in one click, show/hide | Lifts owner-only restrictions without a password | 🟰 | branch wave2-a, browser-proved on synthetic files (internal/benchmarks/wave2-a); rival features from head-to-head notes, wave 2, 2026-10-17 |
 | Rotate / flip PDF | Thumbnail grid: per-page left/right/180, select-and-turn, rotate all, reset; page range; mirror | Same grid actions; no page range, no mirror | ✅ | Synthetic six.pdf (mixed sizes/rotations) driven in our page, renders checked; rival run same file. internal/benchmarks/page-tools (drive.mjs, steps/rotate.mjs), 2026-10-19 |
@@ -151,7 +154,6 @@ Priority is our guess at value for a privacy-first PDF site; "skip" means off-br
 | Tool | Priority | Notes |
 |---|---|---|
 | Recent files / starred | Low | Local-only storage |
-| PDF to TIFF, TIFF to PDF, PDF to CSV, SVG / GIF / BMP to PDF | Medium | New pages in their sitemap, pulled 2026-12-12; CSV is covered by our PDF to Excel |
 | PDF to EPUB, eBook to PDF | Low | |
 | Create PDF (blank editor) | Low | |
 | Summarize PDF (on-device) | Low | transformers.js |

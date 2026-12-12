@@ -77,6 +77,22 @@ function decodeImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
+/** First page of a TIFF, which only Safari can show by itself. */
+async function tiffPreview(file: Blob): Promise<FilePreview | null> {
+  const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  if (a !== b || (a !== 0x49 && a !== 0x4d)) return null;
+  try {
+    const { tiffThumbnail } = await import("@/lib/tiff/browser");
+    const { canvas, width, height } = await tiffThumbnail(file, thumbnailBox);
+    return {
+      thumbnail: { status: "ready", url: await canvasToThumbnailUrl(canvas) },
+      facts: { kind: "image", width, height },
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Decoding goes through an `<img>` rather than `createImageBitmap` so Safari's
  * native HEIC support produces a real preview on iPhones, where a third of our
@@ -96,7 +112,7 @@ export async function imagePreview(file: Blob): Promise<FilePreview> {
       facts: { kind: "image", width, height },
     };
   } catch {
-    return UNAVAILABLE_PREVIEW;
+    return (await tiffPreview(file)) ?? UNAVAILABLE_PREVIEW;
   } finally {
     URL.revokeObjectURL(sourceUrl);
   }

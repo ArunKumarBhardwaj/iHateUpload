@@ -1,3 +1,4 @@
+import { TIFF_DEFAULTS, type TiffOptions } from "@/lib/tiff/settings";
 import { batesReady } from "@/lib/bates";
 import type { ScanFilter, ScanPageEdit, ScanPageSize } from "@/lib/scan/types";
 import type { SummaryLength } from "@/lib/summarize/summary";
@@ -206,6 +207,7 @@ export type ToolOptions =
       /** Empty or "all" converts every page. */
       range: string;
     }
+  | TiffOptions
   | { kind: "pdf-to-word"; mode: PdfToWordMode; language: string; embedFonts: boolean }
   | {
       kind: "pdf-to-pptx";
@@ -1073,6 +1075,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
         format: "webp",
         quality: "balanced",
       };
+    case "pdf-tiff":
+      return TIFF_DEFAULTS;
     case "text-to-pdf":
       return { kind: "convert-doc", ...defaultDocOptions("text") };
     case "photo-metadata":
@@ -1083,6 +1087,7 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
     case "image-split":
     case "image-convert":
     case "svg-png":
+    case "image-pdf":
     case "image-cutout":
     case "image-round":
     case "gif":
@@ -1126,6 +1131,7 @@ export function optionsReady(
     case "page-size":
     case "scan":
     case "pdf-image":
+    case "pdf-tiff":
     case "pdf-to-word":
     case "pdf-to-excel":
     case "pdf-to-pptx":
@@ -1142,6 +1148,7 @@ export function optionsReady(
     case "image-split":
     case "image-convert":
     case "svg-png":
+    case "image-pdf":
     case "image-cutout":
     case "image-round":
     case "gif":

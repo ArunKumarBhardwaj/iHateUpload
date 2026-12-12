@@ -106,6 +106,10 @@ export const WORKFLOW_TOOLS: readonly WorkflowToolInfo[] = [
   img("image-to-pdf", { out: "pdf", scope: "choice" }),
   img("png-to-pdf", { out: "pdf", scope: "choice" }),
   img("heic-to-pdf", { out: "pdf", scope: "choice" }),
+  img("svg-to-pdf", { out: "pdf", scope: "choice" }),
+  img("gif-to-pdf", { out: "pdf", scope: "choice" }),
+  img("bmp-to-pdf", { out: "pdf", scope: "choice" }),
+  img("tiff-to-pdf", { out: "pdf", scope: "choice" }),
   // Documents to PDF
   doc("word-to-pdf"),
   doc("excel-to-pdf"),

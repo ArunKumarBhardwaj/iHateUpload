@@ -249,24 +249,6 @@ export async function heicFileToJpegBlob(file: File, quality = 0.92): Promise<Bl
   }
 }
 
-async function embedImageInPdf(
-  pdf: PDFDocument,
-  bytes: Uint8Array,
-  file: File,
-) {
-  const name = file.name.toLowerCase();
-  const isPng = file.type === "image/png" || name.endsWith(".png");
-  const isWebp = file.type === "image/webp" || name.endsWith(".webp");
-
-  if (isWebp) {
-    const jpeg = await imageFileToJpegBlob(file);
-    const jpegBytes = new Uint8Array(await jpeg.arrayBuffer());
-    return pdf.embedJpg(jpegBytes);
-  }
-
-  return isPng ? pdf.embedPng(bytes) : pdf.embedJpg(bytes);
-}
-
 export async function processHeicToJpg(
   files: FileItem[],
   onProgress: ProgressFn,
@@ -287,44 +269,6 @@ export async function processHeicToJpg(
   }
 
   return results;
-}
-
-export async function processHeicToPdf(
-  files: FileItem[],
-  onProgress: ProgressFn,
-): Promise<ResultItem[]> {
-  const pdf = await PDFDocument.create();
-
-  for (let i = 0; i < files.length; i++) {
-    const item = files[i];
-    const jpeg = await heicFileToJpegBlob(item.file, 0.92);
-    const jpegBytes = new Uint8Array(await jpeg.arrayBuffer());
-    const image = await pdf.embedJpg(jpegBytes);
-    const page = pdf.addPage([image.width, image.height]);
-    page.drawImage(image, {
-      x: 0,
-      y: 0,
-      width: image.width,
-      height: image.height,
-    });
-    onProgress((i + 1) / (files.length + 1));
-  }
-
-  const pdfBytes = await pdf.save();
-  const blob = new Blob([pdfBytes.buffer as ArrayBuffer], {
-    type: "application/pdf",
-  });
-  onProgress(1);
-
-  return [
-    {
-      id: crypto.randomUUID(),
-      name: files.length === 1 ? replaceExt(files[0].name, "pdf") : "heic.pdf",
-      size: blob.size,
-      blob,
-      originalSize: files.reduce((sum, f) => sum + f.size, 0),
-    },
-  ];
 }
 
 export async function processCompressImage(
@@ -657,43 +601,6 @@ export async function processResizeImage(
   }
 
   return results;
-}
-
-export async function processImageToPdf(
-  files: FileItem[],
-  onProgress: ProgressFn,
-): Promise<ResultItem[]> {
-  const pdf = await PDFDocument.create();
-
-  for (let i = 0; i < files.length; i++) {
-    const item = files[i];
-    const bytes = new Uint8Array(await item.file.arrayBuffer());
-    const image = await embedImageInPdf(pdf, bytes, item.file);
-    const page = pdf.addPage([image.width, image.height]);
-    page.drawImage(image, {
-      x: 0,
-      y: 0,
-      width: image.width,
-      height: image.height,
-    });
-    onProgress((i + 1) / (files.length + 1));
-  }
-
-  const pdfBytes = await pdf.save();
-  const blob = new Blob([pdfBytes.buffer as ArrayBuffer], {
-    type: "application/pdf",
-  });
-  onProgress(1);
-
-  return [
-    {
-      id: crypto.randomUUID(),
-      name: files.length === 1 ? replaceExt(files[0].name, "pdf") : "images.pdf",
-      size: blob.size,
-      blob,
-      originalSize: files.reduce((sum, f) => sum + f.size, 0),
-    },
-  ];
 }
 
 export async function processMergePdf(

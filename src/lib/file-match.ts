@@ -40,6 +40,7 @@ const FIRST_CHOICES: ToolId[] = [
   "heic-to-pdf",
   "compress-image",
   "image-to-pdf",
+  "tiff-to-pdf",
   "compress-to-size",
   "resize-image",
   "crop-image",

@@ -40,7 +40,7 @@ export async function svgSource(file: File): Promise<{ text: string; width: numb
 }
 
 /** Through an `<img>`, which runs no scripts and loads nothing from the network. */
-async function drawSvg(file: File, sizeFor: (width: number, height: number) => [number, number]) {
+export async function drawSvg(file: File, sizeFor: (width: number, height: number) => [number, number]) {
   const svg = await svgSource(file);
   const [w, h] = sizeFor(svg.width, svg.height);
   const box = clampCanvasSize(w, h, currentCanvasLimits());

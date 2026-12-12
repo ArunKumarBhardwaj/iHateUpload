@@ -102,6 +102,9 @@ export const FORMAT = {
   zip: { color: "#7a5c3e", Icon: FileArchive },
   avif: { color: "#c2417c", Icon: Image },
   svg: { color: "#d97706", Icon: Shapes },
+  tiff: { color: "#0e7490", Icon: FileImage },
+  gif: { color: "#be185d", Icon: Image },
+  bmp: { color: "#4d7c0f", Icon: Image },
   text: { color: "#52606d", Icon: FileText },
 } satisfies Record<string, { color: string; Icon: LucideIcon }>;
 
@@ -151,6 +154,11 @@ const CONVERT: Partial<Record<ToolId, [Format, Format]>> = {
   "avif-to-jpg": ["avif", "jpg"],
   "svg-to-png": ["svg", "png"],
   "pdf-to-webp": ["pdf", "webp"],
+  "pdf-to-tiff": ["pdf", "tiff"],
+  "tiff-to-pdf": ["tiff", "pdf"],
+  "svg-to-pdf": ["svg", "pdf"],
+  "gif-to-pdf": ["gif", "pdf"],
+  "bmp-to-pdf": ["bmp", "pdf"],
   "text-to-pdf": ["text", "pdf"],
 };
 

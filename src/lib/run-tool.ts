@@ -9,7 +9,6 @@ import {
   processScanToPdf,
   processFlattenPdf,
   processOcrPdf,
-  processPngToPdf,
   processComparePdfs,
   processDeleteBlank,
   processExtractImages,
@@ -35,8 +34,6 @@ import {
   processCompressPdf,
   processExtractPages,
   processHeicToJpg,
-  processHeicToPdf,
-  processImageToPdf,
   processCompressToSize,
   processCropImage,
   processJpgToPng,
@@ -66,8 +63,6 @@ export async function runTool(
   switch (id) {
     case "heic-to-jpg":
       return processHeicToJpg(files, onProgress);
-    case "heic-to-pdf":
-      return processHeicToPdf(files, onProgress);
     case "compress-image":
       return processCompressImage(files, onProgress);
     case "resize-image":
@@ -89,7 +84,15 @@ export async function runTool(
     case "exam-photo":
       throw new Error("Exam Photo runs in its own studio, not as a step.");
     case "image-to-pdf":
-      return processImageToPdf(files, onProgress);
+    case "png-to-pdf":
+    case "heic-to-pdf":
+    case "tiff-to-pdf":
+    case "svg-to-pdf":
+    case "gif-to-pdf":
+    case "bmp-to-pdf":
+      return import("@/lib/image-pdf/process").then((m) => m.processPicturesToPdf(files, onProgress, options));
+    case "pdf-to-tiff":
+      return import("@/lib/tiff/process").then((m) => m.processPdfToTiff(files, onProgress, options));
     case "merge-pdf":
       return processMergePdf(files, onProgress);
     case "split-pdf":
@@ -184,8 +187,6 @@ export async function runTool(
       return processAnnotatePdf(files, onProgress, options);
     case "flatten-pdf":
       return processFlattenPdf(files, onProgress, options);
-    case "png-to-pdf":
-      return processPngToPdf(files, onProgress);
     case "ocr-pdf":
       return processOcrPdf(files, onProgress, options);
     case "word-to-pdf":

@@ -89,6 +89,11 @@ export type ToolId =
   | "pdf-info"
   | "pdf-privacy-check"
   | "pdf-to-webp"
+  | "pdf-to-tiff"
+  | "tiff-to-pdf"
+  | "svg-to-pdf"
+  | "gif-to-pdf"
+  | "bmp-to-pdf"
   | "text-to-pdf"
   | "create-zip"
   | "extract-zip"
@@ -202,6 +207,8 @@ export type ToolDefinition = {
     | "margins"
     | "change-password"
     | "pdf-webp"
+    | "pdf-tiff"
+    | "image-pdf"
     | "text-to-pdf"
     | "create-zip";
 };
@@ -224,22 +231,22 @@ export const TOOLS: ToolDefinition[] = [
     title: "Image to PDF",
     shortTitle: "JPG → PDF",
     description:
-      "Turn JPG or PNG photos into a single PDF. Runs entirely on your device.",
-    accept: "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp",
+      "Turn JPG, PNG and other pictures into a single PDF. Runs entirely on your device.",
+    accept: `${ANY_IMAGE},image/tiff,.tif,.tiff`,
     multiple: true,
     ordered: true,
     actionLabel: "Create PDF",
     seoTitle: "JPG to PDF Converter Free — No Upload",
     seoDescription:
-      "Convert JPG, PNG, or WebP to PDF online free. No upload, no signup, no watermark — files stay in your browser.",
+      "Convert JPG, PNG, WebP, HEIC, TIFF and more to PDF online free. No upload, no signup, no watermark — files stay in your browser.",
     seoHowTo: [
-      "Choose one or more JPG, PNG, or WebP images.",
+      "Choose one or more pictures: JPG, PNG, WebP, HEIC, GIF, BMP, SVG or TIFF.",
       "Click Create PDF to build the document on this device.",
       "Download your PDF — nothing was uploaded.",
     ],
     showInNav: true,
     kind: "image",
-    ui: "none",
+    ui: "image-pdf",
   },
   {
     id: "png-to-pdf",
@@ -262,7 +269,7 @@ export const TOOLS: ToolDefinition[] = [
     ],
     showInNav: true,
     kind: "image",
-    ui: "none",
+    ui: "image-pdf",
   },
   {
     id: "merge-pdf",
@@ -1484,7 +1491,7 @@ export const TOOLS: ToolDefinition[] = [
     ],
     showInNav: true,
     kind: "image",
-    ui: "none",
+    ui: "image-pdf",
   },
   {
     id: "compress-image",
@@ -2175,6 +2182,121 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "pdf",
     ui: "none",
+  },
+  {
+    id: "pdf-to-tiff",
+    slug: "pdf-to-tiff",
+    title: "PDF to TIFF",
+    shortTitle: "PDF → TIFF",
+    description:
+      "Turn a PDF into one TIFF with every page inside, for archives, fax and document systems.",
+    accept: "application/pdf,.pdf",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to TIFF",
+    seoTitle: "PDF to TIFF Converter, Multi-Page — No Upload",
+    seoDescription:
+      "Convert PDF to a multi-page TIFF in colour, grey, or black and white, up to 600 DPI or fax size. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Drop one PDF or many into the workspace.",
+      "Pick the colours and resolution, then click Convert to TIFF.",
+      "Download one TIFF with every page, or one per page.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "pdf-tiff",
+  },
+  {
+    id: "tiff-to-pdf",
+    slug: "tiff-to-pdf",
+    title: "TIFF to PDF",
+    shortTitle: "TIFF → PDF",
+    description:
+      "Turn scans and faxes into a PDF. Every page of a multi-page TIFF is kept.",
+    accept: "image/tiff,.tif,.tiff",
+    multiple: true,
+    ordered: true,
+    actionLabel: "Create PDF",
+    seoTitle: "TIFF to PDF Converter, All Pages — No Upload",
+    seoDescription:
+      "Convert multi-page TIFF, scan and fax files to PDF without losing quality. Every page is kept. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Add one or more TIFF files.",
+      "Put them in order and pick a page size if you want one.",
+      "Click Create PDF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-pdf",
+  },
+  {
+    id: "svg-to-pdf",
+    slug: "svg-to-pdf",
+    title: "SVG to PDF",
+    shortTitle: "SVG → PDF",
+    description:
+      "Turn SVG logos, icons and drawings into a PDF that stays sharp at any size.",
+    accept: "image/svg+xml,.svg",
+    multiple: true,
+    ordered: true,
+    actionLabel: "Create PDF",
+    seoTitle: "SVG to PDF Converter, Sharp Vector — No Upload",
+    seoDescription:
+      "Convert SVG to a vector PDF that prints sharp at any size. Combine several drawings into one PDF. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Add one or more SVG files.",
+      "Put them in order and pick a page size if you want one.",
+      "Click Create PDF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-pdf",
+  },
+  {
+    id: "gif-to-pdf",
+    slug: "gif-to-pdf",
+    title: "GIF to PDF",
+    shortTitle: "GIF → PDF",
+    description:
+      "Put GIF pictures on PDF pages without losing a pixel.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: true,
+    actionLabel: "Create PDF",
+    seoTitle: "GIF to PDF Converter Free — No Upload",
+    seoDescription:
+      "Convert GIF images to PDF without losing quality. Combine several GIFs into one PDF. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Add one or more GIF files.",
+      "Put them in order and pick a page size if you want one.",
+      "Click Create PDF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-pdf",
+  },
+  {
+    id: "bmp-to-pdf",
+    slug: "bmp-to-pdf",
+    title: "BMP to PDF",
+    shortTitle: "BMP → PDF",
+    description:
+      "Turn large BMP bitmaps into a much smaller PDF without losing a pixel.",
+    accept: "image/bmp,.bmp,.dib",
+    multiple: true,
+    ordered: true,
+    actionLabel: "Create PDF",
+    seoTitle: "BMP to PDF Converter, Smaller Files — No Upload",
+    seoDescription:
+      "Convert BMP bitmaps to PDF without losing quality, usually in a much smaller file. Runs in your browser, no upload.",
+    seoHowTo: [
+      "Add one or more BMP files.",
+      "Put them in order and pick a page size if you want one.",
+      "Click Create PDF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-pdf",
   },
   {
     id: "pdf-privacy-check",

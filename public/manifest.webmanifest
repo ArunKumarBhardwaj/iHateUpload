@@ -73,7 +73,11 @@
             ".avif",
             "image/gif",
             ".gif",
+            "image/tiff",
             "image/bmp",
+            ".tif",
+            ".tiff",
+            ".dib",
             ".bmp",
             "image/svg+xml",
             ".svg",
@@ -173,7 +177,12 @@
         "image/gif": [
           ".gif"
         ],
+        "image/tiff": [
+          ".tif",
+          ".tiff"
+        ],
         "image/bmp": [
+          ".dib",
           ".bmp"
         ],
         "image/svg+xml": [

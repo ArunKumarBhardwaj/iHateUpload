@@ -197,7 +197,8 @@ function exifBody(b: Uint8Array): Uint8Array | null {
   }
 }
 
-function orientationOf(b: Uint8Array): number {
+/** EXIF orientation, 1 to 8; 1 is upright. */
+export function orientationOf(b: Uint8Array): number {
   const body = exifBody(b);
   const value = body ? readExif(body).get("0:112") : undefined;
   const turn = Array.isArray(value) ? value[0] : 1;

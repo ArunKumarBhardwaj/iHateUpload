@@ -201,6 +201,34 @@ export function ImageToolsPanel({
         </div>
       );
 
+    case "image-pdf":
+      return (
+        <div className="space-y-4">
+          <Choice
+            label="Page size"
+            value={o.page}
+            items={[
+              ["fit", "Same as picture"],
+              ["a4", "A4"],
+              ["letter", "Letter"],
+            ]}
+            disabled={disabled}
+            onPick={(page) => onOptions({ ...o, page })}
+          />
+          <Choice
+            label="Margin"
+            value={o.margin}
+            items={[
+              ["none", "None"],
+              ["small", "Small"],
+              ["big", "Big"],
+            ]}
+            disabled={disabled}
+            onPick={(margin) => onOptions({ ...o, margin })}
+          />
+        </div>
+      );
+
     case "svg-png":
       return (
         <div className="space-y-4">

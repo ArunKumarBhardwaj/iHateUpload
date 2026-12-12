@@ -38,6 +38,7 @@ import {
   UnlockPanel,
 } from "@/components/workbench/security-panels";
 import { WatermarkPreview } from "@/components/workbench/watermark-preview";
+import { Choice } from "@/components/workbench/controls";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { FileItem } from "@/lib/job";
@@ -183,6 +184,7 @@ export function batchHint(options: ToolOptions, fileCount: number): string | nul
       return `The grid shows the first file. The size filter applies to ${rest} too; every image that passes it is kept.`;
     case "ocr":
     case "pdf-image":
+    case "pdf-tiff":
       return `All ${fileCount} files use these settings, one after another.`;
     default:
       return null;
@@ -230,6 +232,12 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Every property the PDF carries, ready to edit or clear. Nothing leaves this tab.";
     case "pdf-image":
       return "Higher DPI is sharper and bigger. Leave the pages box empty for every page.";
+    case "pdf-tiff":
+      return options.size === "fax"
+        ? "Black and white, 1728 dots wide, the way fax machines and online fax services expect it."
+        : options.look === "bw"
+          ? "One dot is either black or white, so text pages get very small. Photos become patterns of dots."
+          : "Nothing is lost to compression. 200 DPI suits documents, 300 print and text recognition.";
     case "pdf-to-excel":
       return options.layout === "tables"
         ? "Press Convert to Excel. Nothing to set up: scanned pages are read with OCR, all in this tab."
@@ -408,6 +416,7 @@ export function OptionsPanel({
     case "image-split":
     case "image-convert":
     case "svg-png":
+    case "image-pdf":
     case "image-cutout":
     case "image-round":
     case "gif":
@@ -532,6 +541,59 @@ export function OptionsPanel({
           pageCount={pageCount}
           disabled={disabled}
         />
+      );
+
+    case "pdf-tiff":
+      return (
+        <div className="space-y-4">
+          <Choice
+            label="Colours"
+            value={options.size === "fax" ? "bw" : options.look}
+            items={[
+              ["color", "Colour"],
+              ["gray", "Grey"],
+              ["bw", "Black & white"],
+            ]}
+            disabled={disabled}
+            onPick={(look) =>
+              onOptions({ ...options, look, size: look !== "bw" && options.size === "fax" ? 200 : options.size })
+            }
+          />
+          <Choice
+            label="Resolution"
+            value={options.size}
+            items={[
+              [150, "150 DPI"],
+              [200, "200 DPI"],
+              [300, "300 DPI"],
+              [600, "600 DPI"],
+              ["fax", "Fax"],
+            ]}
+            disabled={disabled}
+            onPick={(size) => onOptions({ ...options, size })}
+          />
+          <Choice
+            label="Save as"
+            value={options.output}
+            items={[
+              ["one", "One TIFF with every page"],
+              ["each", "One TIFF per page"],
+            ]}
+            disabled={disabled}
+            onPick={(output) => onOptions({ ...options, output })}
+          />
+          <Field label="Pages" htmlFor="pdf-tiff-range">
+            <Input
+              id="pdf-tiff-range"
+              value={options.range}
+              disabled={disabled}
+              onChange={(e) => onOptions({ ...options, range: e.target.value })}
+              placeholder="All pages, or e.g. 1-3, 7"
+              inputMode="text"
+              autoComplete="off"
+            />
+          </Field>
+        </div>
       );
 
     case "pdf-image":

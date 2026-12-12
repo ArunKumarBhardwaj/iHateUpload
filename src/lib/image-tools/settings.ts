@@ -1,4 +1,5 @@
 import type { JoinSettings, SocialSizeId } from "./layout";
+import type { PageSetup } from "@/lib/image-pdf/layout";
 import type { RatioBox } from "@/lib/tool-options";
 
 export type HideStyle = "black" | "pixelate" | "blur";
@@ -21,6 +22,7 @@ export type ImageToolOptions =
     }
   | ({ kind: "image-join" } & JoinSettings)
   | { kind: "image-split"; rows: number; cols: number }
+  | ({ kind: "image-pdf" } & PageSetup)
   | {
       kind: "image-convert";
       format: PhotoFormat;
@@ -87,6 +89,7 @@ export const IMAGE_DEFAULTS: { [K in Kind]: Extract<ImageToolOptions, { kind: K 
     match: true,
   },
   "image-split": { kind: "image-split", rows: 3, cols: 3 },
+  "image-pdf": { kind: "image-pdf", page: "fit", margin: "none" },
   "image-convert": { kind: "image-convert", format: "jpg", quality: 90, background: "#ffffff" },
   "svg-png": { kind: "svg-png", mode: "scale", scale: 2, width: 1024 },
   "image-cutout": {
@@ -131,6 +134,7 @@ export function imageOptionsReady(o: ImageToolOptions): boolean {
       return within(o.radius, 0, 50);
     case "gif":
       return within(o.delayMs, 20, 60000) && whole(o.width, 16, 1920);
+    case "image-pdf":
     case "social":
       return true;
   }
@@ -146,6 +150,8 @@ export function imageOptionsHint(o: ImageToolOptions): string {
       return "Pictures join in list order. Nothing is scaled up, so the result stays sharp.";
     case "image-split":
       return "Choose rows and columns. Each tile is saved as its own picture, numbered left to right.";
+    case "image-pdf":
+      return "Pictures become pages in list order. A multi-page TIFF keeps all its pages.";
     case "image-convert":
       return "Opens JPG, PNG, WebP, AVIF, GIF, BMP, SVG and HEIC. An animated file gives its first frame.";
     case "svg-png":

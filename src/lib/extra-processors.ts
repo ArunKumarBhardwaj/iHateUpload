@@ -34,7 +34,6 @@ import {
   type StampContext,
 } from "@/lib/header-footer";
 import {
-  processImageToPdf,
   pdfBlob,
   stripPdfMetadata,
 } from "@/lib/processors";
@@ -112,13 +111,6 @@ function failReason(name: string, error: unknown) {
 
 async function loadPdf(file: File) {
   return PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
-}
-
-export async function processPngToPdf(
-  files: FileItem[],
-  onProgress: ProgressFn,
-): Promise<ResultItem[]> {
-  return processImageToPdf(files, onProgress);
 }
 
 export async function processRepairPdf(
@@ -1156,7 +1148,9 @@ export async function processScanToPdf(
   onProgress: ProgressFn,
   options: ToolOptions,
 ): Promise<ResultItem[]> {
-  if (options.kind !== "scan") return processImageToPdf(files, onProgress);
+  if (options.kind !== "scan") {
+    return (await import("@/lib/image-pdf/process")).processPicturesToPdf(files, onProgress, options);
+  }
   const { createScanClient } = await import("@/lib/scan/client");
   const { buildScanPdf } = await import("@/lib/scan/build-pdf");
   const client = createScanClient();
