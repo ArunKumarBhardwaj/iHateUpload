@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { OfflineNeeds } from "@/components/offline-needs";
 import { FaqSection } from "@/components/seo/faq-section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ToolIcon } from "@/components/tool-icon";
@@ -90,6 +91,7 @@ export default async function CompressTargetPage({
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:py-10">
+      <OfflineNeeds tool={tool} />
       <JsonLd data={appLd} />
       <JsonLd data={howToLd} />
       <JsonLd data={faqPageLd(page.faq)} />

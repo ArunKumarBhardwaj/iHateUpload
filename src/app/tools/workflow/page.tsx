@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 
+import { OfflineNeeds } from "@/components/offline-needs";
 import { FaqSection } from "@/components/seo/faq-section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WorkflowBuilder } from "@/components/workflow/workflow-builder";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import type { FaqItem } from "@/lib/tool-faq";
+import { getTool } from "@/lib/tools";
 
 const TITLE = "PDF Workflow Builder, Batch Many Files — No Upload";
 const DESCRIPTION =
@@ -83,6 +85,8 @@ export default function WorkflowPage() {
       </div>
 
       <div className="mx-auto max-w-5xl">
+        {/* Most steps work on PDFs, and compressing is the one with files of its own. */}
+        <OfflineNeeds tool={getTool("compress-pdf")!} />
         <WorkflowBuilder />
       </div>
 

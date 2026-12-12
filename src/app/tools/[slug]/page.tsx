@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { OfflineNeeds } from "@/components/offline-needs";
 import { FaqSection } from "@/components/seo/faq-section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ToolCardGrid } from "@/components/tool-card";
@@ -95,6 +96,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:py-10">
+      <OfflineNeeds tool={tool} />
       <JsonLd data={jsonLd} />
       <JsonLd data={howToLd} />
       <JsonLd data={faqPageLd(faq)} />

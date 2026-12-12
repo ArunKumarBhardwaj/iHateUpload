@@ -71,11 +71,11 @@ export const COMPARE_ROWS: CompareRow[] = [
   },
   {
     feature: "Works offline",
-    ours: "Yes, a service worker caches the code and codecs",
+    ours: "Yes, every tool you open is saved with all it needs; only the AI tools need internet",
     theirs: "Yes, a service worker",
     verdict: "equal",
-    evidence: "Both service workers read.",
-    checked: "2026-10-12",
+    evidence: "All 116 of our tools opened offline after one visit; their service worker read.",
+    checked: "2026-12-13",
   },
   // Tools
   {

@@ -81,6 +81,10 @@ test("cache-first for fonts, images, and the manifest", () => {
   ).toBe("network-first");
 });
 
+test("network-first for the document fonts", () => {
+  expect(cachePolicy({ method: "GET", mode: "cors", url: `${origin}/fonts/Carlito-Regular.ttf`, origin })).toBe("network-first");
+});
+
 test("leaves HTML tool routes uncached", () => {
   expect(
     cachePolicy({
