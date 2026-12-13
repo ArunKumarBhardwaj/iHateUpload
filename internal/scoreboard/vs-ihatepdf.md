@@ -121,6 +121,8 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | Text to PDF | /tools/text-to-pdf: line breaks kept, font, size, paper, Hindi | /txt-to-pdf | ❔ | Their sitemap, 2026-12-12; not compared |
 | PDF Privacy Check | /tools/pdf-privacy-check: one tool; finds text by looking at the drawn page, so white patches, white text, off-page text and hidden layers count too; gives a cleaned copy and checks it again. No false alarm on 67 synthetic clean PDFs | /redaction-checker and /privacy-scanner: dark boxes found from drawing commands; the checker only reads, the scanner strips metadata | ❔ | Their public pages read 2026-12-12; not run side by side |
 | PDF Inspector | /tools/pdf-info: version, sizes, fonts, security, scripts, attachments, what takes the space | /pdf-size-analyzer | ❔ | Their sitemap, 2026-12-12; not compared |
+| Create PDF | /tools/create-pdf: blank page editor with headings, lists, tables, pictures, links, colours, page numbers, paper sizes and margins | Has one | ❔ | Built 2026-12-13; production run in Chrome on desktop and phone, and offline. Theirs not compared |
+| Annotate PDF | /tools/annotate-pdf: highlight, underline, strikeout, pen, arrow, shapes, text and comments, saved as real PDF comments or fixed on the page | Not checked | ❔ | Built 2026-12-13; production run in Chrome on desktop and phone, turned pages included |
 | PDF to EPUB | /tools/pdf-to-epub: chapters cut at the headings, nested contents, cover from page 1, title and author, OCR for scans, links between chapters | Has one | ❔ | Synthetic files: every page strict XML, every link resolves; epubcheck and a real e-reader not tried. Theirs not compared, 2026-12-13 |
 | EPUB to PDF | /tools/epub-to-pdf: book styles, pictures, contents as bookmarks, inner links, A4/Letter/Legal/A5, typeface, size, spacing; says when a book has DRM. EPUB only; inline SVG drawings left out | "eBook to PDF" | ❔ | Synthetic books, real Chrome, also offline; theirs not compared, 2026-12-13 |
 
@@ -156,7 +158,6 @@ Priority is our guess at value for a privacy-first PDF site; "skip" means off-br
 
 | Tool | Priority | Notes |
 |---|---|---|
-| Create PDF (blank editor) | Low | |
 | Summarize PDF (on-device) | Low | transformers.js |
 | PDF to audio, Audio to PDF | Low | Kokoro TTS / Whisper on-device |
 | Fingerprint PDF, Thumbmark | Skip | |

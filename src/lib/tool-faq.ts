@@ -376,6 +376,42 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. At least one page must remain before you can save.",
     },
   ],
+  "annotate-pdf": [
+    {
+      q: "Can other people see and edit my comments?",
+      a: "Yes. Highlights, drawings and notes are saved as standard PDF comments, so Acrobat, Preview, Edge and other readers can show them, change them and reply.",
+    },
+    {
+      q: "Can I make the marks permanent instead?",
+      a: "Yes. Pick Fixed on the page before saving. The marks become part of the page and nobody can click them away. Note texts are not kept then, only their icons.",
+    },
+    {
+      q: "Does it work on scanned pages?",
+      a: "Yes. On a scan there are no words to follow, so dragging with the highlighter marks a box. The pen, shapes and notes work the same everywhere.",
+    },
+    {
+      q: "Is my PDF uploaded?",
+      a: "No. The PDF is opened, marked and saved in your browser tab.",
+    },
+  ],
+  "create-pdf": [
+    {
+      q: "Is what I write saved or sent anywhere?",
+      a: "No. Your words stay in this page until you close it. Save the PDF first, because nothing is kept after that.",
+    },
+    {
+      q: "What can I put in the document?",
+      a: "Titles, headings, bold, italic, coloured text, lists, quotes, links, tables and pictures, with page breaks and page numbers if you want them.",
+    },
+    {
+      q: "Can I write in Hindi or other languages?",
+      a: "Yes. Hindi, Bengali, Tamil, Urdu and other Indian scripts are drawn with their joined letters. Some readers, such as Preview on a Mac, can lose a joined letter when you copy the text out. Chinese, Japanese and Korean are not supported yet.",
+    },
+    {
+      q: "Can I paste from Word or a website?",
+      a: "Yes. Headings, lists, tables and bold text are kept. Pictures from a website are left out, because loading them would contact that site. Add those from your device instead.",
+    },
+  ],
   "sign-pdf": [
     {
       q: "Is my signature or document uploaded?",

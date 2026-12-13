@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { HomePage } from "@/components/home/home-page";
-import { TOOL_GROUPS } from "@/lib/tool-groups";
 import { TOOLS } from "@/lib/tools";
 
 export const metadata: Metadata = {
@@ -18,15 +17,11 @@ export const metadata: Metadata = {
   },
 };
 
-const GROUPS = TOOL_GROUPS.map((group) => ({
-  id: group.id,
-  title: group.title,
-  description: group.description,
-  tools: group.tools
-    .map((id) => TOOLS.find((tool) => tool.id === id))
-    .filter((tool): tool is NonNullable<typeof tool> => tool !== undefined),
-}));
-
 export default function Home() {
-  return <HomePage groups={GROUPS} toolCount={TOOLS.length} />;
+  return (
+    // The page sits beside the sidebar, so it measures its own room and not the window.
+    <div className="@container">
+      <HomePage toolCount={TOOLS.length} />
+    </div>
+  );
 }

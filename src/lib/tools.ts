@@ -12,6 +12,8 @@ export type ToolId =
   | "rotate-pdf"
   | "organize-pdf"
   | "sign-pdf"
+  | "annotate-pdf"
+  | "create-pdf"
   | "fill-pdf-form"
   | "edit-pdf"
   | "crop-pdf"
@@ -165,6 +167,8 @@ export type ToolDefinition = {
     | "compress"
     | "extract"
     | "sign"
+    | "markup"
+    | "create"
     | "fill-form"
     | "edit"
     | "crop"
@@ -665,6 +669,53 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "pdf",
     ui: "sign",
+  },
+  {
+    id: "annotate-pdf",
+    slug: "annotate-pdf",
+    title: "Annotate PDF",
+    shortTitle: "Annotate PDF",
+    description:
+      "Highlight, underline, draw, add shapes and leave notes. Saved as real comments other PDF apps can open, edit and reply to.",
+    accept: "application/pdf,.pdf",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Save PDF",
+    seoTitle: "Annotate PDF Online Free — Highlight & Comment, No Upload",
+    seoDescription:
+      "Highlight, underline, draw on and comment on a PDF online free. Saved as real PDF comments, made in your browser with no upload.",
+    seoHowTo: [
+      "Choose the PDF you want to mark up.",
+      "Pick a tool and drag over words, draw, or click to leave a note.",
+      "Save the PDF with comments others can edit, or as fixed marks.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "markup",
+  },
+  {
+    id: "create-pdf",
+    slug: "create-pdf",
+    title: "Create PDF",
+    shortTitle: "Create PDF",
+    description:
+      "Write a letter, notice or report from a blank page and save it as a PDF. Headings, lists, tables, pictures and page numbers.",
+    // Starts from nothing, so no file ever opens it.
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Create PDF",
+    seoTitle: "Create PDF Online Free — Write and Save, No Upload",
+    seoDescription:
+      "Write a document in your browser and save it as a PDF free. Headings, lists, tables and pictures. Nothing you type is sent anywhere.",
+    seoHowTo: [
+      "Type or paste your text on the page.",
+      "Add headings, lists, tables or pictures, and pick the paper and font.",
+      "Click Create PDF to save it on this device.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "create",
   },
   {
     id: "fill-pdf-form",

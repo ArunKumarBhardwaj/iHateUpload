@@ -116,9 +116,9 @@ export function SegmentedTabs<K extends string>({
               if (event.key === "ArrowLeft") move(item.key, -1);
             }}
             className={cn(
-              "relative z-10 shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-offset-0",
+              "relative z-10 shrink-0 rounded-full px-4 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-offset-0",
               stretch && "xl:flex-1 xl:px-2",
-              selected ? "text-ink" : "text-ink/60 hover:text-ink",
+              selected ? "text-ink" : "text-ink/65 hover:text-ink",
             )}
           >
             {item.label}

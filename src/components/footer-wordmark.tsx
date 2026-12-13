@@ -39,7 +39,7 @@ export function FooterWordmark() {
       data-state={state}
       className="footer-mark mx-auto max-w-[90rem] overflow-hidden px-6 select-none"
     >
-      <p className="font-display flex pt-[0.06em] text-[max(3rem,calc((min(100vw,90rem)-4rem)/5.4))] leading-[0.8] font-semibold tracking-[-0.055em] whitespace-nowrap">
+      <p className="font-display flex pt-[0.06em] text-[max(3rem,calc((min(100cqw,90rem)-4rem)/5.4))] leading-[0.8] font-bold tracking-[-0.035em] whitespace-nowrap">
         {LETTERS.map((ch, i) => (
           <span
             key={i}

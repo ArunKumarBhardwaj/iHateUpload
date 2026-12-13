@@ -39,6 +39,7 @@ import {
 } from "@/components/workbench/security-panels";
 import { WatermarkPreview } from "@/components/workbench/watermark-preview";
 import { Choice } from "@/components/workbench/controls";
+import { MarkupPanel } from "@/components/workbench/markup-panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { FileItem } from "@/lib/job";
@@ -284,6 +285,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Click the pages you want, or type them. They keep their order from the original PDF.";
     case "sign":
       return "Draw, type, or stamp a signature, then drag it onto the page.";
+    case "markup":
+      return "Mark the page on the left. Select a mark to move it, change it or add a comment.";
     case "fill-form":
       return options.fieldCount === null
         ? "Reading the form fields…"
@@ -1472,6 +1475,9 @@ export function OptionsPanel({
 
     case "sign":
       return null;
+
+    case "markup":
+      return <MarkupPanel options={options} onOptions={onOptions} disabled={disabled} />;
 
     case "fill-form":
       return <FillFormPanel options={options} onOptions={onOptions} disabled={disabled} />;

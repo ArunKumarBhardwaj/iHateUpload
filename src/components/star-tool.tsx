@@ -26,7 +26,7 @@ export function StarTool({
     <button
       type="button"
       aria-pressed={on}
-      aria-label={icon ? `Star ${tool.title}` : undefined}
+      aria-label={`Star ${tool.title}`}
       onClick={() => change((mine) => withStar(mine, tool.id))}
       className={cn(
         "pressable inline-flex items-center justify-center rounded-full",
@@ -37,7 +37,8 @@ export function StarTool({
       )}
     >
       <Star className={cn("size-4", on && "fill-[#e5a50a] text-[#b98208]")} aria-hidden />
-      {icon ? null : on ? "Starred" : "Star this tool"}
+      {/* On a phone the star alone has to do; there is no room beside the title. */}
+      {icon ? null : <span className="max-sm:hidden">{on ? "Starred" : "Star"}</span>}
     </button>
   );
 }

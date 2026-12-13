@@ -4,7 +4,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteNav } from "@/components/site-nav";
+import { SiteSidebar } from "@/components/site-sidebar";
+import { IconDefs } from "@/components/tool-icon";
 import { SITE_ORIGIN } from "@/lib/site";
 import { ServiceWorkerRegister } from "@/lib/sw-register";
 
@@ -34,17 +36,17 @@ const sansExtra = localFont({
   ],
 });
 
-// Headings only: a display face with more character than the body sans.
+// Headings only: sturdy and rounded, to match the drawn icons.
 const display = localFont({
-  src: "./fonts/funnel-display-latin.woff2",
-  variable: "--font-funnel",
-  weight: "300 800",
+  src: "./fonts/gabarito-latin.woff2",
+  variable: "--font-gabarito",
+  weight: "400 900",
 });
 
 const displayExtra = localFont({
-  src: "./fonts/funnel-display-latin-ext.woff2",
-  variable: "--font-funnel-extra",
-  weight: "300 800",
+  src: "./fonts/gabarito-latin-ext.woff2",
+  variable: "--font-gabarito-extra",
+  weight: "400 900",
   preload: false,
   adjustFontFallback: false,
   declarations: [
@@ -96,9 +98,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${sansExtra.variable} ${display.variable} ${displayExtra.variable} h-full`}
     >
       <body className="relative flex min-h-full flex-col font-sans">
-        <SiteHeader />
-        <main className="relative z-10 flex-1">{children}</main>
-        <SiteFooter />
+        <IconDefs />
+        <SiteNav />
+        <div className="group/shell flex flex-1">
+          <SiteSidebar />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <main className="relative z-10 flex-1">{children}</main>
+            <SiteFooter />
+          </div>
+        </div>
         <ServiceWorkerRegister />
         <Analytics />
         <SpeedInsights />

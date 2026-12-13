@@ -7,12 +7,13 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { StarTool } from "@/components/star-tool";
 import { ToolCardGrid } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
+import { CreatePdfEditor } from "@/components/create-pdf-editor";
 import { ExamPhotoStudio } from "@/components/exam-photo/exam-photo-studio";
 import { ToolWorkspace } from "@/components/tool-workspace";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
-import { TOOL_GROUPS } from "@/lib/tool-groups";
+import { relatedTools } from "@/lib/tool-areas";
 import { getTool, TOOLS } from "@/lib/tools";
 
 type ToolPageProps = PageProps<"/tools/[slug]">;
@@ -53,12 +54,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   if (!tool) notFound();
 
   // Same job first, then the rest of its kind.
-  const mates = TOOL_GROUPS.find((group) => group.tools.includes(tool.id))?.tools ?? [];
-  const others = TOOLS.filter((t) => t.id !== tool.id && t.kind === tool.kind);
-  const related = [
-    ...others.filter((t) => mates.includes(t.id)),
-    ...others.filter((t) => !mates.includes(t.id)),
-  ].slice(0, 8);
+  const related = relatedTools(tool, 8);
 
   const faq = TOOL_FAQ[tool.id];
 
@@ -96,7 +92,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-[90rem] px-6 py-8 sm:py-10">
+    <div className="group/tool mx-auto max-w-[84rem] px-5 py-4 sm:px-8 sm:py-6">
       <OfflineNeeds tool={tool} />
       <JsonLd data={jsonLd} />
       <JsonLd data={howToLd} />
@@ -109,38 +105,45 @@ export default async function ToolPage({ params }: ToolPageProps) {
         ])}
       />
 
-      <div className="mx-auto mb-10 flex max-w-3xl flex-col items-center text-center sm:mb-12">
-        <ToolIcon id={tool.id} className="size-14" />
-        <h1 className="mt-5 text-balance text-5xl leading-[0.95] font-semibold tracking-[-0.04em] text-ink sm:text-7xl">
-          {tool.title}
-        </h1>
-        <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {tool.description}
-        </p>
-        <StarTool tool={{ id: tool.id, title: tool.title }} className="mt-5" />
+      {/* Small enough that the drop area, the reason people came, is on the first screen. Once a file
+          is open on a wide screen, the settings card carries the name and this makes room. */}
+      <div className="mb-5 flex items-start gap-3 sm:mb-6 sm:items-center sm:gap-4 lg:group-has-data-panes/tool:hidden">
+        {/* The drop area draws the tool large; these two have no drop area. */}
+        {tool.id === "exam-photo" || tool.id === "create-pdf" ? <ToolIcon id={tool.id} className="size-13 sm:size-20" /> : null}
+        <div className="min-w-0 flex-1">
+          <h1 className="text-balance text-[1.9rem] leading-none font-bold text-ink sm:text-5xl">
+            {tool.title}
+          </h1>
+          <p className="mt-1.5 max-w-3xl text-[15px] leading-snug text-muted-foreground sm:mt-2 sm:text-base">
+            {tool.description}
+          </p>
+        </div>
+        <StarTool tool={{ id: tool.id, title: tool.title }} className="shrink-0 max-sm:size-10 max-sm:px-0" />
       </div>
 
       {/* Keyed so navigating between tools starts from a clean workspace. */}
       {tool.id === "exam-photo" ? (
         <ExamPhotoStudio />
+      ) : tool.id === "create-pdf" ? (
+        <CreatePdfEditor />
       ) : (
         <ToolWorkspace key={tool.id} tool={tool} />
       )}
 
       <section className="mt-20">
-        <h2 className="text-balance text-3xl font-semibold text-ink sm:text-4xl">
+        <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">
           How to use {tool.title}
         </h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
           {tool.seoHowTo.map((step, index) => (
             <li
               key={step}
-              className="rounded-[1.5rem] bg-card p-5 ring-1 ring-ink/6"
+              className="float rounded-[1.5rem] p-6"
             >
-              <p className="font-display text-3xl font-semibold text-ink/25 tabular-nums">
+              <p className="font-display text-4xl leading-none font-bold text-signal tabular-nums">
                 {index + 1}
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-ink">{step}</p>
+              <p className="mt-3 leading-relaxed text-ink">{step}</p>
             </li>
           ))}
         </ol>
@@ -158,7 +161,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
       {related.length > 0 && (
         <section className="mt-20">
-          <h2 className="text-balance text-3xl font-semibold text-ink sm:text-4xl">
+          <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">
             Related {tool.kind === "pdf" ? "PDF" : tool.kind === "media" ? "video and audio" : tool.kind} tools
           </h2>
           <div className="mt-5">

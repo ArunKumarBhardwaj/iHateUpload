@@ -5,36 +5,31 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f7f7f8;
-  --foreground: #111214;
+  --background: #f2f4f7;
+  --foreground: #171b22;
   --card: #ffffff;
-  --card-foreground: #111214;
+  --card-foreground: #171b22;
   --popover: #ffffff;
-  --popover-foreground: #111214;
-  --primary: #111214;
+  --popover-foreground: #171b22;
+  --primary: #1f64ea;
   --primary-foreground: #ffffff;
-  --secondary: #eeeef0;
-  --secondary-foreground: #111214;
-  --muted: #eeeef0;
-  --muted-foreground: #5b5c63;
-  --accent: #0f766e;
+  --secondary: #eceff4;
+  --secondary-foreground: #171b22;
+  --muted: #eceff4;
+  --muted-foreground: #4a5361;
+  --accent: #1f64ea;
   --accent-foreground: #ffffff;
   --destructive: #be123c;
-  --border: #e4e4e7;
-  --input: #d4d4d8;
-  --ring: #0f766e;
+  --border: #dfe4ec;
+  --input: #ccd3de;
+  --ring: #1f64ea;
   --radius: 1rem;
-  --ink: #111214;
-  /* A slightly deeper neutral for bands and wells under white cards. */
-  --surface: #efeff1;
-  /* The one interaction accent (selection, drag, active step). Brand red
-     stays on the logo only. */
-  --signal: #0f766e;
-  --signal-ink: #0b5e58;
-  /* Logo red, used nowhere else. */
-  --brand: #d61f3a;
-  --lagoon: #0f766e;
-  --chrome: #111214;
+  --ink: #171b22;
+  /* The well a document lies in, a step darker than the page. */
+  --surface: #e6eaf1;
+  /* The one interaction colour: main buttons, selection, drag, active step. */
+  --signal: #1f64ea;
+  --signal-ink: #1a55c9;
 }
 
 @theme inline {
@@ -60,11 +55,8 @@
   --color-surface: var(--surface);
   --color-signal: var(--signal);
   --color-signal-ink: var(--signal-ink);
-  --color-lagoon: var(--lagoon);
-  --color-chrome: var(--chrome);
-  --color-brand: var(--brand);
   --font-sans: var(--font-geist-extra), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-funnel-extra), var(--font-funnel), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-display: var(--font-gabarito-extra), var(--font-gabarito), var(--font-geist), ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -99,7 +91,7 @@
   }
 
   ::selection {
-    background-color: rgb(15 118 110 / 0.2);
+    background-color: rgb(31 100 234 / 0.18);
     color: var(--ink);
   }
 
@@ -107,6 +99,29 @@
     outline: 2px solid var(--signal-ink);
     outline-offset: 2px;
     border-radius: 0.5rem;
+  }
+}
+
+/* White cards sit just above the page. */
+@utility float {
+  background-color: var(--card);
+  box-shadow:
+    0 1px 2px rgb(27 42 68 / 0.07),
+    0 14px 32px -18px rgb(27 42 68 / 0.2);
+}
+
+/* The main button: lit from above, with a little of its own colour under it. */
+@utility glossy {
+  background-image: linear-gradient(#2f72f2, #1a59dc);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 6px 16px -6px rgb(31 100 234 / 0.6);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-image: linear-gradient(#2868e6, #164fc7);
+    }
   }
 }
 
@@ -156,44 +171,6 @@
     .lift:active {
       transform: none;
     }
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* Headline verb: letters roll up out of a clipped line, the next word's
-   letters roll in behind them. Transform and opacity only, so it stays on
-   the compositor. --c is the letter's index for the stagger. */
-.char-in {
-  display: inline-block;
-  animation: char-in 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--c) * 28ms + 120ms);
-}
-
-.char-out {
-  display: inline-block;
-  animation: char-out 380ms cubic-bezier(0.55, 0, 1, 0.45) both;
-  animation-delay: calc(var(--c) * 18ms);
-}
-
-@keyframes char-in {
-  from {
-    opacity: 0;
-    transform: translateY(135%);
-  }
-}
-
-@keyframes char-out {
-  to {
-    opacity: 0;
-    transform: translateY(-135%);
   }
 }
 
@@ -256,32 +233,86 @@
   background-size: 100% 1px;
 }
 
-/* Footer ticker: two copies of the list slide left by one copy's width, so it
-   loops without a seam. Pauses under the pointer so a name can be clicked. */
-.ticker {
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+/* Create PDF: the sheet looks the way the PDF will. The width query sizes its margins. */
+.pdf-writer {
+  overflow-wrap: anywhere;
 }
 
-.ticker-track {
-  animation: ticker 60s linear infinite;
+.pdf-writer :is(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.2;
+  margin: 0.7em 0 0.35em;
 }
 
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
+.pdf-writer h1 {
+  font-size: 2em;
 }
 
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
+.pdf-writer h2 {
+  font-size: 1.5em;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
+.pdf-writer h3 {
+  font-size: 1.17em;
+}
 
-  .ticker {
-    overflow-x: auto;
-  }
+.pdf-writer > :first-child {
+  margin-top: 0;
+}
+
+.pdf-writer p {
+  margin: 0 0 0.9em;
+}
+
+.pdf-writer ul {
+  list-style: disc;
+}
+
+.pdf-writer ol {
+  list-style: decimal;
+}
+
+.pdf-writer :is(ul, ol) {
+  margin: 0 0 0.9em;
+  padding-left: 2em;
+}
+
+.pdf-writer blockquote {
+  margin: 0 0 0.9em;
+  border-left: 3px solid #c9ccd3;
+  padding-left: 1em;
+}
+
+.pdf-writer a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.pdf-writer table {
+  width: 100%;
+  margin: 0 0 0.9em;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.pdf-writer :is(td, th) {
+  border: 1px solid #9aa0ab;
+  padding: 0.3em 0.5em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.pdf-writer img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pdf-writer hr.page-break {
+  height: 0;
+  margin: 1.6em 0;
+  border: 0;
+  border-top: 2px dashed #9aa0ab;
 }

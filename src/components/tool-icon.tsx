@@ -1,122 +1,63 @@
+import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowDownUp,
-  Camera,
-  Columns2,
-  Contrast,
-  Crop,
-  Eraser,
-  FileImage,
-  FileOutput,
-  FilePlus,
-  FileCode,
-  FileSpreadsheet,
-  FileType,
-  FileX,
-  Hash,
-  Highlighter,
-  FileText,
-  Image,
-  ImageDown,
-  Layers,
-  ListOrdered,
-  Layers2,
-  Languages,
-  ListChecks,
   Archive,
-  LayoutGrid,
-  Lock,
-  MessageCircleQuestionMark,
-  Minimize2,
-  PanelTop,
-  PenLine,
+  ArrowDownUp,
+  ArrowUpRight,
+  AudioLines,
+  BookOpen,
+  Check,
+  Code,
+  Eraser,
+  EyeOff,
+  Gauge,
+  Info,
+  KeyRound,
+  Languages,
+  Layers,
+  ListChecks,
+  MapPinOff,
+  Minus,
+  Music,
+  Paperclip,
+  Plus,
   Proportions,
+  RefreshCw,
+  Rewind,
   RotateCw,
   Scaling,
   ScanEye,
-  SquareUser,
+  ScanLine,
   ScanText,
   Scissors,
-  Smartphone,
+  Share2,
+  Shuffle,
   Stamp,
   Table,
   Tags,
-  Type,
-  Unlock,
   TextCursorInput,
-  Wrench,
-  FileArchive,
-  Shuffle,
-  AppWindow,
-  BookOpen,
-  CircleDashed,
-  Clapperboard,
-  EyeOff,
-  FileLock2,
-  FileMinus2,
-  FileSearch,
-  Frame,
-  Grid3x3,
-  Images,
-  KeyRound,
-  LockOpen,
-  MapPinOff,
-  PackageOpen,
-  Paperclip,
-  Share2,
-  Shapes,
-  WandSparkles,
-  RefreshCw,
-  VolumeX,
-  Gauge,
-  Film,
-  GalleryHorizontal,
-  Music,
-  FileMusic,
-  ListMusic,
   Volume2,
-  AudioLines,
-  Rewind,
+  VolumeX,
+  WandSparkles,
+  Wrench,
+  X,
 } from "lucide-react";
 
-import { TOOL_GROUPS } from "@/lib/tool-groups";
 import type { ToolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 /**
- * File formats keep the colours people already know from their apps, so a
- * Word → PDF tile reads before its label does.
+ * Every tool is a small drawn object on a 96 by 96 board: a page being squeezed, a film strip with
+ * scissors, a folder with a padlock. They share a handful of parts, so a new tool is usually one line
+ * in ART: an object plus a badge saying what happens to it.
  */
-export const FORMAT = {
-  pdf: { color: "#e5322d", Icon: FileText },
-  word: { color: "#2b5797", Icon: FileType },
-  excel: { color: "#1f7244", Icon: Table },
-  ppt: { color: "#d24726", Icon: LayoutGrid },
-  jpg: { color: "#f2a516", Icon: Image },
-  png: { color: "#0f9b8e", Icon: FileImage },
-  webp: { color: "#5b5bd6", Icon: Image },
-  heic: { color: "#8b45d9", Icon: Smartphone },
-  markdown: { color: "#3c4657", Icon: FileCode },
-  csv: { color: "#2f9d55", Icon: FileSpreadsheet },
-  html: { color: "#e8692c", Icon: FileCode },
-  epub: { color: "#7c6a0a", Icon: BookOpen },
-  zip: { color: "#7a5c3e", Icon: FileArchive },
-  avif: { color: "#c2417c", Icon: Image },
-  svg: { color: "#d97706", Icon: Shapes },
-  tiff: { color: "#0e7490", Icon: FileImage },
-  gif: { color: "#be185d", Icon: Image },
-  bmp: { color: "#4d7c0f", Icon: Image },
-  text: { color: "#52606d", Icon: FileText },
-} satisfies Record<string, { color: string; Icon: LucideIcon }>;
 
-export type Format = keyof typeof FORMAT;
-
-/** Each job group owns one colour; action tools wear their group's colour. */
+/** Each job group owns one colour; dots in the footer wear it. */
 export const GROUP_COLOR: Record<string, string> = {
   compress: "#18975a",
   "to-pdf": "#e5322d",
   "from-pdf": "#f2a516",
-  image: "#e59a0b",
+  image: "#d9488f",
   organize: "#ee6b2f",
   edit: "#7c4ddb",
   security: "#2563eb",
@@ -127,211 +68,473 @@ export const GROUP_COLOR: Record<string, string> = {
   audio: "#a21caf",
 };
 
-const CONVERT: Partial<Record<ToolId, [Format, Format]>> = {
-  "image-to-pdf": ["jpg", "pdf"],
-  "png-to-pdf": ["png", "pdf"],
-  "heic-to-pdf": ["heic", "pdf"],
-  "word-to-pdf": ["word", "pdf"],
-  "excel-to-pdf": ["excel", "pdf"],
-  "pptx-to-pdf": ["ppt", "pdf"],
-  "markdown-to-pdf": ["markdown", "pdf"],
-  "csv-to-pdf": ["csv", "pdf"],
-  "html-to-pdf": ["html", "pdf"],
-  "epub-to-pdf": ["epub", "pdf"],
-  "pdf-to-jpg": ["pdf", "jpg"],
-  "pdf-to-png": ["pdf", "png"],
-  "pdf-to-word": ["pdf", "word"],
-  "pdf-to-pptx": ["pdf", "ppt"],
-  "pdf-to-html": ["pdf", "html"],
-  "pdf-to-markdown": ["pdf", "markdown"],
-  "pdf-to-epub": ["pdf", "epub"],
-  "pdf-to-excel": ["pdf", "excel"],
-  "pdf-to-zip": ["pdf", "zip"],
-  "heic-to-jpg": ["heic", "jpg"],
-  "webp-to-jpg": ["webp", "jpg"],
-  "png-to-jpg": ["png", "jpg"],
-  "jpg-to-png": ["jpg", "png"],
-  "jpg-to-webp": ["jpg", "webp"],
-  "webp-to-png": ["webp", "png"],
-  "png-to-webp": ["png", "webp"],
-  "avif-to-jpg": ["avif", "jpg"],
-  "svg-to-png": ["svg", "png"],
-  "pdf-to-webp": ["pdf", "webp"],
-  "pdf-to-tiff": ["pdf", "tiff"],
-  "tiff-to-pdf": ["tiff", "pdf"],
-  "svg-to-pdf": ["svg", "pdf"],
-  "gif-to-pdf": ["gif", "pdf"],
-  "bmp-to-pdf": ["bmp", "pdf"],
-  "text-to-pdf": ["text", "pdf"],
-};
+const TONES = {
+  red: ["#ff6f61", "#df2f2c"],
+  blue: ["#5aa2ff", "#1f5fe0"],
+  green: ["#3fc98c", "#0f8a5b"],
+  yellow: ["#ffd866", "#f5ab17"],
+  violet: ["#a98bff", "#6a45e0"],
+  dark: ["#59616e", "#272c35"],
+  orange: ["#ff9d4a", "#e8650c"],
+  pink: ["#ff8abb", "#d93f86"],
+  teal: ["#3fc4c4", "#0c8389"],
+  paper: ["#ffffff", "#e9edf3"],
+} as const;
+type Tone = keyof typeof TONES;
+const paint = (tone: Tone) => `url(#tone-${tone})`;
 
-const ACTION: Partial<Record<ToolId, LucideIcon>> = {
-  "compress-pdf": Minimize2,
-  "compress-image": Minimize2,
-  "compress-to-size": Scaling,
-  "exam-photo": SquareUser,
-  "resize-image": Scaling,
-  "crop-image": Crop,
-  "rotate-image": RotateCw,
-  "scan-to-pdf": Camera,
-  "extract-images": ImageDown,
-  "merge-pdf": Layers,
-  "split-pdf": Scissors,
-  "extract-pages": FileOutput,
-  "organize-pdf": Layers2,
-  "rotate-pdf": RotateCw,
-  "reverse-pages": ArrowDownUp,
-  "alternate-mix": Shuffle,
-  "delete-blank": FileX,
-  "insert-blank": FilePlus,
-  "crop-pdf": Crop,
-  "page-size": Proportions,
-  "n-up": LayoutGrid,
-  "invert-pdf": Contrast,
-  "sign-pdf": PenLine,
-  "fill-pdf-form": TextCursorInput,
-  "repair-pdf": Wrench,
-  "edit-pdf": Type,
-  "watermark-pdf": Stamp,
-  "page-numbers": Hash,
-  "header-footer": PanelTop,
-  "flatten-pdf": Layers2,
-  "pdf-to-pdfa": Archive,
-  "protect-pdf": Lock,
-  "unlock-pdf": Unlock,
-  "redact-pdf": Highlighter,
-  "strip-metadata": Eraser,
-  "edit-metadata": Tags,
-  "bates-numbering": ListOrdered,
-  "ocr-pdf": ScanText,
-  "extract-text": FileType,
-  "compare-pdfs": Columns2,
-  "ask-pdf": MessageCircleQuestionMark,
-  "translate-pdf": Languages,
-  "summarize-pdf": ListChecks,
-  "remove-photo-metadata": MapPinOff,
-  "redact-image": EyeOff,
-  "watermark-image": Stamp,
-  "join-images": Images,
-  "split-image": Grid3x3,
-  "remove-white-background": WandSparkles,
-  "round-image": CircleDashed,
-  "social-image": Share2,
-  "convert-image": Shuffle,
-  "make-gif": Clapperboard,
-  "favicon-generator": AppWindow,
-  "delete-pages": FileMinus2,
-  "pdf-booklet": BookOpen,
-  "pdf-margins": Frame,
-  "change-pdf-password": KeyRound,
-  "extract-attachments": Paperclip,
-  "pdf-info": FileSearch,
-  "pdf-privacy-check": ScanEye,
-  "create-zip": FileArchive,
-  "extract-zip": PackageOpen,
-  "encrypt-file": FileLock2,
-  "decrypt-file": LockOpen,
-  "trim-video": Scissors,
-  "compress-video": Minimize2,
-  "convert-video": RefreshCw,
-  "mute-video": VolumeX,
-  "crop-video": Crop,
-  "resize-video": Scaling,
-  "rotate-video": RotateCw,
-  "change-video-speed": Gauge,
-  "video-to-gif": Film,
-  "video-to-images": GalleryHorizontal,
-  "video-to-mp3": Music,
-  "convert-audio": FileMusic,
-  "trim-audio": Scissors,
-  "join-audio": ListMusic,
-  "change-audio-volume": Volume2,
-  "change-audio-speed": Gauge,
-  "remove-silence": AudioLines,
-  "reverse-audio": Rewind,
-};
-
-export function groupOf(id: ToolId) {
-  return TOOL_GROUPS.find((group) => group.tools.includes(id));
-}
-
-/**
- * One icon family: a soft tile tinted with its colour and a 2px glyph in a
- * deeper shade of it, so every tool reads alike and the colour still carries
- * the job or format. "solid" is the filled variant for small badges.
- */
-function Tile({
-  color,
-  Icon,
-  solid = false,
-  className,
-  iconClassName,
-}: {
-  color: string;
-  Icon: LucideIcon;
-  solid?: boolean;
-  className?: string;
-  iconClassName?: string;
-}) {
+/** The colours every icon paints with. Rendered once, in the layout. */
+export function IconDefs() {
   return (
-    <span
-      className={cn("flex items-center justify-center rounded-[28%]", className)}
-      style={
-        solid
-          ? { backgroundColor: color, color: "#fff" }
-          : {
-              backgroundColor: `color-mix(in oklab, ${color} 13%, white)`,
-              color: `color-mix(in oklab, ${color} 82%, black)`,
-              boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color} 16%, transparent)`,
-            }
-      }
-    >
-      <Icon className={cn("size-[52%]", iconClassName)} strokeWidth={2} />
-    </span>
+    <svg width="0" height="0" className="absolute" aria-hidden>
+      <defs>
+        {Object.entries(TONES).map(([tone, [from, to]]) => (
+          <linearGradient key={tone} id={`tone-${tone}`} x2="0" y2="1">
+            <stop stopColor={from} />
+            <stop offset="1" stopColor={to} />
+          </linearGradient>
+        ))}
+      </defs>
+    </svg>
   );
 }
 
-/**
- * A converter is its source tile with the target stamped on the corner;
- * every other tool is one tile in its job's colour. Size comes from className.
- */
-export function ToolIcon({
-  id,
-  className,
-}: {
-  id: ToolId;
-  className?: string;
-  /** Kept for callers; the glyph now scales with the tile. */
-  iconClassName?: string;
-}) {
-  const pair = CONVERT[id];
-  if (pair) {
-    const [from, to] = pair;
-    return (
-      <span
-        className={cn("relative inline-block size-10 shrink-0", className, "rounded-none bg-transparent")}
-        aria-hidden
-      >
-        <Tile
-          color={FORMAT[from].color}
-          Icon={FORMAT[from].Icon}
-          className="size-full"
-        />
-        <Tile
-          color={FORMAT[to].color}
-          Icon={FORMAT[to].Icon}
-          solid
-          className="absolute -right-[10%] -bottom-[10%] size-[50%] ring-2 ring-card"
-          iconClassName="size-[60%]"
-        />
-      </span>
-    );
-  }
-  const Icon = ACTION[id] ?? FileText;
-  const color = GROUP_COLOR[groupOf(id)?.id ?? "to-pdf"];
+/** A soft shadow from two offset copies. A blur filter on 120 icons would make scrolling heavy. */
+function Solid({ d, fill, edge = false }: { d: string; fill: string; edge?: boolean }) {
   return (
-    <span className={cn("inline-block size-10 shrink-0", className)} aria-hidden>
-      <Tile color={color} Icon={Icon} className="size-full" />
-    </span>
+    <>
+      <path d={d} transform="translate(0 3.2)" fill="#1b2a44" stroke="#1b2a44" strokeWidth="3" opacity=".06" />
+      <path d={d} transform="translate(0 1.6)" fill="#1b2a44" stroke="#1b2a44" strokeWidth=".8" opacity=".14" />
+      <path d={d} fill={fill} stroke={edge ? "#1b2a44" : undefined} strokeOpacity=".1" strokeWidth=".8" />
+    </>
+  );
+}
+
+const box = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${x + r} ${y}H${x + w - r}a${r} ${r} 0 0 1 ${r} ${r}V${y + h - r}a${r} ${r} 0 0 1 ${-r} ${r}H${x + r}a${r} ${r} 0 0 1 ${-r} ${-r}V${y + r}a${r} ${r} 0 0 1 ${r} ${-r}Z`;
+const disc = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+
+type Place = { x: number; y: number; w: number; h: number; turn?: number };
+const turned = ({ x, y, w, h, turn }: Place) => (turn ? `rotate(${turn} ${x + w / 2} ${y + h / 2})` : undefined);
+
+function Text({ x, y, size, children, fill = "#fff" }: { x: number; y: number; size: number; children: string; fill?: string }) {
+  return (
+    <text x={x} y={y} fontSize={size} fill={fill} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}>
+      {children}
+    </text>
+  );
+}
+
+/** A sheet of paper with a folded corner. */
+function Page({ x = 17, y = 12, w = 50, h = 66, turn, tone = "paper", lines = 4, children }: Partial<Place> & { tone?: Tone; lines?: number; children?: ReactNode }) {
+  const white = tone === "paper";
+  const fold = Math.min(13, w * 0.28);
+  return (
+    <g transform={turned({ x, y, w, h, turn })}>
+      <Solid edge={white} fill={paint(tone)} d={`M${x + 5} ${y}H${x + w - fold}L${x + w} ${y + fold}V${y + h - 5}a5 5 0 0 1-5 5H${x + 5}a5 5 0 0 1-5-5V${y + 5}a5 5 0 0 1 5-5Z`} />
+      <path d={`M${x + w - fold} ${y}V${y + fold - 4}a4 4 0 0 0 4 4H${x + w}Z`} fill={white ? "#c5d0de" : "#fff"} opacity={white ? 1 : 0.45} />
+      {[1, 0.82, 1, 0.55].slice(0, lines).map((part, i) => (
+        <rect key={i} x={x + 8} y={y + 21 + i * 8} width={(w - 16) * part} height="3.4" rx="1.7" fill={white ? "#b6c1d0" : "#fff"} opacity={white ? 1 : 0.7} />
+      ))}
+      {children}
+    </g>
+  );
+}
+
+/** A printed photo; `label` names its format along the top, clear of the badge. */
+function Picture({ x = 15, y = 22, w = 62, h = 48, turn, label, tone = "blue" }: Partial<Place> & { label?: string; tone?: Tone }) {
+  const [l, t, r] = [x + 4, y + (label ? 17 : 4), x + w - 4];
+  const b = y + h - 4;
+  const at = (px: number, py: number) => `${l + (r - l) * px} ${t + (b - t) * py}`;
+  return (
+    <g transform={turned({ x, y, w, h, turn })}>
+      <Solid edge fill="#fff" d={box(x, y, w, h, 7)} />
+      <path d={box(l, t, r - l, b - t, 4)} fill="#9fd0f5" />
+      <circle cx={l + (r - l) * 0.74} cy={t + (b - t) * 0.28} r={w * 0.08} fill="#fff1bd" />
+      <path d={`M${at(0, 0.78)}L${at(0.34, 0.36)}L${at(0.6, 0.72)}L${at(0.75, 0.54)}L${at(1, 0.84)}V${b - 4}a4 4 0 0 1-4 4H${l + 4}a4 4 0 0 1-4-4Z`} fill="#2f9e78" />
+      {label ? <Text x={x + w / 2} y={y + 10} size={13} fill={TONES[tone][1]}>{label}</Text> : null}
+    </g>
+  );
+}
+
+/** The rounded square on the corner: what the tool does, or what comes out. */
+function Badge({ tone, Icon, label, x = 43, y = 43, s = 41 }: { tone: Tone; Icon?: LucideIcon; label?: string; x?: number; y?: number; s?: number }) {
+  const ink = tone === "yellow" ? "#5c3b00" : "#fff";
+  return (
+    <>
+      <path d={box(x - 2.5, y - 2.5, s + 5, s + 5, 11.5)} fill="#fff" opacity=".9" />
+      <Solid fill={paint(tone)} d={box(x, y, s, s, 9.5)} />
+      {Icon ? <Icon x={x + s * 0.2} y={y + s * 0.2} width={s * 0.6} height={s * 0.6} color={ink} strokeWidth={2.5} /> : null}
+      {label ? <Text x={x + s / 2} y={y + s / 2 + 0.5} size={s * ({ 1: 0.64, 2: 0.5, 3: 0.4 }[label.length] ?? 0.31)} fill={ink}>{label}</Text> : null}
+    </>
+  );
+}
+
+/** Two green bars pressing together around whatever is between them. */
+function Press({ children }: { children: ReactNode }) {
+  return (
+    <>
+      {children}
+      <Solid fill={paint("green")} d={box(13, 9, 70, 13, 6.5)} />
+      <Solid fill={paint("green")} d={box(13, 73, 70, 13, 6.5)} />
+    </>
+  );
+}
+
+function Corners() {
+  return <path d="M12 33V15H30M66 81H84V63" fill="none" stroke={TONES.dark[1]} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />;
+}
+
+/** `play` is how far along the button sits; a badge needs it out of the way. */
+function FilmStrip({ x = 11, y = 22, w = 72, h = 52, play = 0.5 }: Partial<Place> & { play?: number }) {
+  const step = (w - 12) / 5;
+  const [cx, cy] = [x + w * play, y + h / 2];
+  return (
+    <>
+      <Solid fill={paint("dark")} d={box(x, y, w, h, 10)} />
+      {[0, 1, 2, 3, 4].map((i) =>
+        [y + 5, y + h - 10].map((top) => <rect key={`${i}${top}`} x={x + 8.5 + i * step} y={top} width={step * 0.55} height="5" rx="1.5" fill="#fff" opacity=".55" />),
+      )}
+      <circle cx={cx} cy={cy} r={h * 0.25} fill={paint("orange")} />
+      <path d={`M${cx - 3.5} ${cy - 6}l9.5 6l-9.5 6Z`} fill="#fff" />
+    </>
+  );
+}
+
+function Disc({ x = 43, y = 45, r = 33 }: { x?: number; y?: number; r?: number }) {
+  return (
+    <>
+      <Solid fill={paint("dark")} d={disc(x, y, r)} />
+      {[0.78, 0.6].map((part) => <circle key={part} cx={x} cy={y} r={r * part} fill="none" stroke="#fff" strokeOpacity=".16" />)}
+      <circle cx={x} cy={y} r={r * 0.37} fill={paint("violet")} />
+      <circle cx={x} cy={y} r={r * 0.09} fill="#fff" />
+    </>
+  );
+}
+
+function Folder({ zip = false, children }: { zip?: boolean; children?: ReactNode }) {
+  return (
+    <>
+      <Solid fill={paint("blue")} d="M11 27a6 6 0 0 1 6-6H37l7 8H79a6 6 0 0 1 6 6V74a6 6 0 0 1-6 6H17a6 6 0 0 1-6-6Z" />
+      {children}
+      <path d="M11 42a3 3 0 0 1 3-3H82a3 3 0 0 1 3 3V74a6 6 0 0 1-6 6H17a6 6 0 0 1-6-6Z" fill="#7db6ff" />
+      {zip ? (
+        <>
+          {[0, 1, 2, 3].map((i) => <rect key={i} x={i % 2 ? 48 : 42} y={40 + i * 5.5} width="6" height="3.6" fill="#1b4fb8" />)}
+          <rect x="43" y="62" width="10" height="11" rx="3" fill="#fff" />
+        </>
+      ) : null}
+    </>
+  );
+}
+
+function Padlock({ open = false }: { open?: boolean }) {
+  return (
+    <>
+      <path d={open ? "M53 59V46a11 11 0 0 1 21-4" : "M53 59V51a11 11 0 0 1 22 0V59"} fill="none" stroke="#8792a3" strokeWidth="5.5" strokeLinecap="round" />
+      <Solid fill={paint(open ? "green" : "yellow")} d={box(45, 57, 38, 28, 7)} />
+      <circle cx="64" cy="69" r="3.6" fill={open ? "#fff" : "#7a4d00"} />
+      <rect x="62.5" y="70" width="3" height="7" rx="1.5" fill={open ? "#fff" : "#7a4d00"} />
+    </>
+  );
+}
+
+function Pencil() {
+  return (
+    <g transform="rotate(38 66 56)">
+      <Solid fill={paint("yellow")} d="M60 28H73V69L66.5 82L60 69Z" />
+      <path d="M60 23a3 3 0 0 1 3-3H70a3 3 0 0 1 3 3V29H60Z" fill="#ef7d7d" />
+      <path d="M60 69H73L66.5 82Z" fill="#f6dcb6" />
+      <path d="M64 77H69L66.5 82Z" fill="#272c35" />
+    </g>
+  );
+}
+
+function Marker() {
+  return (
+    <g transform="rotate(35 70 58)">
+      <Solid fill={paint("dark")} d={box(62, 28, 17, 38, 4)} />
+      <path d="M64 66H77L74 75H67Z" fill="#dfe4ea" />
+      <path d="M67 75H74V81L67 84Z" fill="#ffcf2e" />
+    </g>
+  );
+}
+
+function Phone() {
+  return (
+    <>
+      <Solid fill={paint("dark")} d={box(15, 10, 40, 74, 9)} />
+      <path d={box(19, 17, 32, 60, 4)} fill="#9fd0f5" />
+      <path d="M19 62L31 46L40 58L45 52L51 60V73a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4Z" fill="#2f9e78" />
+    </>
+  );
+}
+
+/** A file known by its format: the format's colour with its letters on it. */
+const formatPage = (label: string, tone: Tone) => (
+  <Page x={14} y={11} w={52} h={66} tone={tone} lines={0}>
+    <Text x={label.length === 1 ? 33 : 36} y={label.length === 1 ? 36 : 32} size={label.length === 1 ? 30 : label.length > 3 ? 13.5 : 16}>{label}</Text>
+  </Page>
+);
+
+const sheet = <Page x={14} y={11} turn={-4} />;
+const photo = <Picture x={11} y={16} w={62} h={50} turn={-4} />;
+const pdf = <Badge tone="red" label="PDF" />;
+const on = (object: ReactNode, tone: Tone, what: LucideIcon | string) => (
+  <>
+    {object}
+    {typeof what === "string" ? <Badge tone={tone} label={what} /> : <Badge tone={tone} Icon={what} />}
+  </>
+);
+const toPdf = (source: ReactNode) => <>{source}{pdf}</>;
+const imageTo = (from: string, fromTone: Tone, to: string, toTone: Tone) => on(<Picture x={10} y={9} w={62} h={62} label={from} tone={fromTone} />, toTone, to);
+const bars = (rows: [number, number, number][], fill = "#272c35") => rows.map(([x, y, w]) => <rect key={`${x}${y}`} x={x} y={y} width={w} height="7.5" rx="1.5" fill={fill} />);
+
+const ART: Record<ToolId, ReactNode> = {
+  // Smaller
+  "compress-pdf": <Press><Page x={26} y={21} w={44} h={54} /></Press>,
+  "compress-image": <Press><Picture x={18} y={25} w={60} h={46} /></Press>,
+  "compress-to-size": on(photo, "green", "KB"),
+  "exam-photo": (
+    <>
+      <Solid edge fill="#fff" d={box(20, 10, 50, 64, 7)} />
+      <path d={box(24, 14, 42, 56, 4)} fill="#bcdcf8" />
+      <circle cx="45" cy="35" r="10" fill="#f3c19b" />
+      <path d="M35 34a10 10 0 0 1 20 0c-4-4-14-5-20 0Z" fill="#3b2c26" />
+      <path d="M26 70V64c0-9 9-14 19-14s19 5 19 14V70Z" fill="#274b8f" />
+      <Badge tone="green" Icon={Check} x={52} y={52} s={32} />
+    </>
+  ),
+
+  // To PDF
+  "image-to-pdf": toPdf(photo),
+  "png-to-pdf": toPdf(formatPage("PNG", "teal")),
+  "heic-to-pdf": toPdf(<Phone />),
+  "tiff-to-pdf": toPdf(formatPage("TIFF", "violet")),
+  "svg-to-pdf": toPdf(formatPage("SVG", "orange")),
+  "gif-to-pdf": toPdf(formatPage("GIF", "pink")),
+  "bmp-to-pdf": toPdf(formatPage("BMP", "green")),
+  "scan-to-pdf": on(<Page x={16} y={11} />, "red", ScanLine),
+  "word-to-pdf": toPdf(formatPage("W", "blue")),
+  "excel-to-pdf": toPdf(formatPage("X", "green")),
+  "pptx-to-pdf": toPdf(formatPage("P", "orange")),
+  "markdown-to-pdf": toPdf(formatPage("MD", "dark")),
+  "csv-to-pdf": toPdf(formatPage("CSV", "green")),
+  "html-to-pdf": toPdf(formatPage("</>", "orange")),
+  "epub-to-pdf": toPdf(formatPage("EPUB", "teal")),
+  "text-to-pdf": toPdf(formatPage("TXT", "dark")),
+  "create-pdf": on(<Page x={16} y={11} lines={2} />, "red", Plus),
+
+  // From PDF
+  "pdf-to-jpg": <>{sheet}<Picture x={35} y={40} w={50} h={42} turn={5} /></>,
+  "pdf-to-png": on(sheet, "teal", "PNG"),
+  "pdf-to-webp": on(sheet, "violet", "WEBP"),
+  "pdf-to-tiff": on(sheet, "violet", "TIFF"),
+  "pdf-to-word": on(sheet, "blue", "W"),
+  "pdf-to-pptx": on(sheet, "orange", "P"),
+  "pdf-to-excel": on(sheet, "green", Table),
+  "pdf-to-html": on(sheet, "orange", Code),
+  "pdf-to-markdown": on(sheet, "dark", "MD"),
+  "pdf-to-epub": on(sheet, "teal", BookOpen),
+  "pdf-to-zip": on(sheet, "blue", "ZIP"),
+  "pdf-to-pdfa": on(sheet, "dark", Archive),
+  "extract-images": <>{sheet}<Picture x={33} y={34} w={44} h={35} turn={-7} /><Picture x={42} y={50} w={44} h={35} turn={6} /></>,
+  "extract-attachments": on(sheet, "dark", Paperclip),
+
+  // Pictures
+  "crop-image": <><Picture x={22} y={26} w={52} h={44} /><Corners /></>,
+  "resize-image": on(photo, "blue", Scaling),
+  "rotate-image": on(<Picture x={12} y={17} w={58} h={46} turn={-13} />, "orange", RotateCw),
+  "social-image": on(photo, "pink", Share2),
+  "redact-image": on(<>{photo}{bars([[20, 38, 34]])}</>, "dark", EyeOff),
+  "remove-photo-metadata": on(photo, "red", MapPinOff),
+  "remove-white-background": on(photo, "violet", WandSparkles),
+  "watermark-image": on(photo, "orange", Stamp),
+  "join-images": <><Picture x={9} y={17} w={50} h={42} turn={-7} /><Picture x={37} y={37} w={50} h={42} turn={4} /></>,
+  "split-image": (
+    <>
+      {[[12, 16, "#9fd0f5"], [50, 16, "#ffe9a8"], [12, 50, "#2f9e78"], [50, 50, "#58b594"]].map(([x, y, fill]) => (
+        <g key={`${x}${y}`}>
+          <Solid edge fill="#fff" d={box(Number(x), Number(y), 34, 30, 6)} />
+          <path d={box(Number(x) + 3.5, Number(y) + 3.5, 27, 23, 3)} fill={String(fill)} />
+        </g>
+      ))}
+    </>
+  ),
+  "round-image": (
+    <>
+      <Solid edge fill="#fff" d={disc(48, 46, 35)} />
+      <circle cx="48" cy="46" r="31" fill="#9fd0f5" />
+      <circle cx="60" cy="33" r="5.5" fill="#fff1bd" />
+      <path d="M18 54L38 34L54 52L62 44L78.5 55a31 31 0 0 1-60.5-1Z" fill="#2f9e78" />
+    </>
+  ),
+
+  // Picture formats
+  "convert-image": on(<><Picture x={24} y={11} w={52} h={42} turn={8} /><Picture x={10} y={20} w={54} h={44} turn={-5} /></>, "violet", RefreshCw),
+  "heic-to-jpg": <><Phone /><Picture x={37} y={38} w={48} h={42} turn={6} /></>,
+  "webp-to-jpg": imageTo("WEBP", "violet", "JPG", "yellow"),
+  "webp-to-png": imageTo("WEBP", "violet", "PNG", "teal"),
+  "png-to-jpg": imageTo("PNG", "teal", "JPG", "yellow"),
+  "jpg-to-png": imageTo("JPG", "orange", "PNG", "teal"),
+  "jpg-to-webp": imageTo("JPG", "orange", "WEBP", "violet"),
+  "png-to-webp": imageTo("PNG", "teal", "WEBP", "violet"),
+  "avif-to-jpg": imageTo("AVIF", "pink", "JPG", "yellow"),
+  "svg-to-png": imageTo("SVG", "orange", "PNG", "teal"),
+  "make-gif": on(<><Picture x={26} y={9} w={50} h={40} /><Picture x={18} y={16} w={50} h={40} /><Picture x={10} y={23} w={50} h={40} /></>, "pink", "GIF"),
+  "favicon-generator": (
+    <>
+      <Solid edge fill={paint("paper")} d={box(10, 18, 76, 58, 8)} />
+      <path d="M10 26a8 8 0 0 1 8-8H78a8 8 0 0 1 8 8V35H10Z" fill="#c5d0de" />
+      <path d={box(17, 22, 34, 13, 4)} fill="#fff" />
+      <path d={box(21, 25, 7, 7, 2)} fill={TONES.red[1]} />
+      <rect x="32" y="27" width="14" height="3.4" rx="1.7" fill="#b6c1d0" />
+      <Solid fill={paint("red")} d={box(35, 43, 26, 26, 7)} />
+      <path d="M48 48.500l2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8Z" fill="#fff" />
+    </>
+  ),
+
+  // Pages
+  "merge-pdf": <><Page x={12} y={13} w={42} h={56} turn={-9} tone="red" /><Page x={40} y={25} w={43} h={57} turn={5} /></>,
+  "split-pdf": (
+    <>
+      <Solid edge fill={paint("paper")} d="M22 15a5 5 0 0 1 5-5H61L73 22V39L65 44L56 38L47 44L38 38L29 44L22 39Z" />
+      <path d="M61 10V18a4 4 0 0 0 4 4H73Z" fill="#c5d0de" />
+      {[[30, 24, 24], [30, 31, 34]].map(([x, y, w]) => <rect key={y} x={x} y={y} width={w} height="3.4" rx="1.7" fill="#b6c1d0" />)}
+      <Solid fill={paint("red")} d="M22 54L29 59L38 53L47 59L56 53L65 59L73 54V78a5 5 0 0 1-5 5H27a5 5 0 0 1-5-5Z" />
+    </>
+  ),
+  "extract-pages": on(<><Page x={10} y={14} w={42} h={56} tone="red" /><Page x={26} y={9} w={44} h={58} turn={5} /></>, "green", ArrowUpRight),
+  "delete-pages": on(sheet, "red", Minus),
+  "organize-pdf": (
+    <>
+      {([[14, 10, "paper"], [52, 10, "red"], [14, 50, "blue"], [52, 50, "paper"]] as const).map(([x, y, tone]) => (
+        <Page key={`${x}${y}`} x={x} y={y} w={29} h={35} tone={tone} lines={1} />
+      ))}
+    </>
+  ),
+  "rotate-pdf": on(<Page x={16} y={12} w={46} h={60} turn={-14} />, "orange", RotateCw),
+  "reverse-pages": on(<><Page x={24} y={9} w={44} h={58} tone="red" /><Page x={12} y={15} w={44} h={58} /></>, "blue", ArrowDownUp),
+  "alternate-mix": on(<><Page x={30} y={9} w={40} h={54} tone="blue" /><Page x={20} y={13} w={40} h={54} /><Page x={10} y={17} w={40} h={54} tone="red" /></>, "violet", Shuffle),
+  "delete-blank": on(<Page x={15} y={11} lines={0} />, "red", X),
+  "insert-blank": on(<><Page x={24} y={9} w={44} h={58} /><Page x={12} y={15} w={44} h={58} lines={0} /></>, "green", Plus),
+  "n-up": (
+    <Page x={15} y={9} w={62} h={76} lines={0}>
+      {([[22, 25, "red"], [47, 25, "blue"], [22, 54, "yellow"], [47, 54, "green"]] as const).map(([x, y, tone]) => (
+        <path key={`${x}${y}`} d={box(x, y, 22, 25, 3)} fill={paint(tone)} />
+      ))}
+    </Page>
+  ),
+  "pdf-booklet": (
+    <>
+      <Solid fill={paint("red")} d="M8 24a5 5 0 0 1 5-5H83a5 5 0 0 1 5 5V72a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5Z" />
+      <path d="M48 24C40 16 24 15 13 17V69c11-2 27-1 35 6Z" fill="#fff" />
+      <path d="M48 24C56 16 72 15 83 17V69c-11-2-27-1-35 6Z" fill="#e9edf3" />
+      {[30, 39, 48].map((y) => <path key={y} d={`M20 ${y}c7-1 15 0 21 3M76 ${y}c-7-1-15 0-21 3`} fill="none" stroke="#b6c1d0" strokeWidth="3.2" strokeLinecap="round" />)}
+    </>
+  ),
+
+  // Edit and sign
+  "edit-pdf": <><Page x={15} y={13} w={50} h={66} /><Pencil /></>,
+  "sign-pdf": (
+    <Page x={19} y={11} w={58} h={73} lines={0}>
+      <path d="M28 56c5-18 13-25 14-18 1 8-9 20-5 20 5 0 7-13 11-12 3 1-1 10 3 10 4 0 5-6 8-6 2 0 1 5 8 4" fill="none" stroke={TONES.blue[1]} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="28" y="69" width="40" height="3" rx="1.5" fill="#b6c1d0" />
+    </Page>
+  ),
+  "annotate-pdf": <><Page x={15} y={13} w={52} h={66}><rect x="20" y="39" width="40" height="9" rx="2" fill="#ffd643" opacity=".7" /></Page><Marker /></>,
+  "fill-pdf-form": on(
+    <Page x={15} y={11} w={52} h={66} lines={0}>
+      {[30, 43, 56].map((y) => <g key={y}><rect x="23" y={y} width="8" height="8" rx="2" fill="none" stroke={TONES.blue[1]} strokeWidth="2.4" /><rect x="36" y={y + 2.3} width="22" height="3.4" rx="1.7" fill="#b6c1d0" /></g>)}
+    </Page>,
+    "blue",
+    TextCursorInput,
+  ),
+  "watermark-pdf": on(sheet, "orange", Stamp),
+  "page-numbers": on(sheet, "violet", "1"),
+  "header-footer": (
+    <Page x={19} y={10} w={58} h={74} lines={0}>
+      <rect x="27" y="27" width="42" height="9" rx="2.5" fill={paint("violet")} />
+      {[43, 51].map((y) => <rect key={y} x="27" y={y} width={y === 43 ? 42 : 30} height="3.4" rx="1.7" fill="#b6c1d0" />)}
+      <rect x="27" y="66" width="42" height="9" rx="2.5" fill={paint("violet")} />
+    </Page>
+  ),
+  "bates-numbering": on(sheet, "violet", "001"),
+  "crop-pdf": <><Page x={25} y={17} w={46} h={60} /><Corners /></>,
+  "page-size": on(sheet, "blue", Proportions),
+  "pdf-margins": (
+    <Page x={18} y={9} w={60} h={76} lines={0}>
+      <rect x="27" y="25" width="42" height="50" rx="3" fill="none" stroke={TONES.violet[1]} strokeWidth="2.6" strokeDasharray="5 4" />
+      {[35, 43, 51, 59].map((y, i) => <rect key={y} x="33" y={y} width={[30, 24, 30, 16][i]} height="3.4" rx="1.7" fill="#b6c1d0" />)}
+    </Page>
+  ),
+
+  // Locks and privacy
+  "protect-pdf": <><Page x={15} y={11} w={50} h={66} /><Padlock /></>,
+  "unlock-pdf": <><Page x={15} y={11} w={50} h={66} /><Padlock open /></>,
+  "change-pdf-password": on(sheet, "yellow", KeyRound),
+  "redact-pdf": <Page x={20} y={9} w={58} h={76} lines={0}>{bars([[28, 28, 30], [28, 54, 42]])}{[42, 68].map((y) => <rect key={y} x="28" y={y} width={y === 42 ? 42 : 26} height="3.4" rx="1.7" fill="#b6c1d0" />)}</Page>,
+  "pdf-privacy-check": on(sheet, "blue", ScanEye),
+  "strip-metadata": on(sheet, "pink", Eraser),
+  "edit-metadata": on(sheet, "orange", Tags),
+  "flatten-pdf": on(sheet, "violet", Layers),
+
+  // Read and repair
+  "ocr-pdf": on(sheet, "teal", ScanText),
+  "extract-text": on(sheet, "dark", "T"),
+  "compare-pdfs": <><Page x={8} y={18} w={38} h={54}><rect x="14" y="46" width="22" height="6" rx="2" fill="#ff8d85" opacity=".75" /></Page><Page x={50} y={18} w={38} h={54}><rect x="56" y="46" width="22" height="6" rx="2" fill="#58cf9c" opacity=".8" /></Page></>,
+  "ask-pdf": (
+    <>
+      {sheet}
+      <Solid fill={paint("teal")} d="M46 41H78a8 8 0 0 1 8 8V68a8 8 0 0 1-8 8H62L51 85V76H46a8 8 0 0 1-8-8V49a8 8 0 0 1 8-8Z" />
+      <Text x={62} y={59} size={27}>?</Text>
+    </>
+  ),
+  "translate-pdf": on(sheet, "teal", Languages),
+  "summarize-pdf": on(sheet, "teal", ListChecks),
+  "pdf-info": on(sheet, "blue", Info),
+  "repair-pdf": on(sheet, "orange", Wrench),
+  "invert-pdf": (
+    <Page x={20} y={9} w={58} h={76} lines={4}>
+      <path d="M49 9H65L78 22V80a5 5 0 0 1-5 5H49Z" fill={paint("dark")} />
+      {[1, 0.82, 1, 0.55].map((part, i) => 28 + 42 * part > 49 && <rect key={i} x="49" y={30 + i * 8} width={28 + 42 * part - 49} height="3.4" rx="1.7" fill="#fff" opacity=".75" />)}
+    </Page>
+  ),
+
+  // Video
+  "trim-video": on(<FilmStrip y={13} play={0.28} />, "red", Scissors),
+  "compress-video": <Press><FilmStrip x={17} y={25} w={62} h={45} /></Press>,
+  "convert-video": on(<FilmStrip y={13} play={0.28} />, "violet", RefreshCw),
+  "mute-video": on(<FilmStrip y={13} play={0.28} />, "red", VolumeX),
+  "crop-video": <><FilmStrip x={21} y={26} w={54} h={44} /><Corners /></>,
+  "resize-video": on(<FilmStrip y={13} play={0.28} />, "blue", Scaling),
+  "rotate-video": on(<g transform="rotate(-11 47 41)"><FilmStrip y={13} play={0.28} /></g>, "orange", RotateCw),
+  "change-video-speed": on(<FilmStrip y={13} play={0.28} />, "green", Gauge),
+  "video-to-gif": on(<FilmStrip y={13} play={0.28} />, "pink", "GIF"),
+  "video-to-images": <><FilmStrip y={13} play={0.28} /><Picture x={38} y={42} w={48} h={40} turn={5} /></>,
+
+  // Sound
+  "video-to-mp3": on(<FilmStrip y={13} play={0.28} />, "violet", Music),
+  "convert-audio": on(<Disc />, "blue", RefreshCw),
+  "trim-audio": on(<Disc />, "red", Scissors),
+  "join-audio": <><Disc x={35} y={38} r={26} /><Disc x={59} y={57} r={26} /></>,
+  "change-audio-volume": on(<Disc />, "green", Volume2),
+  "change-audio-speed": on(<Disc />, "orange", Gauge),
+  "remove-silence": on(<Disc />, "teal", AudioLines),
+  "reverse-audio": on(<Disc />, "pink", Rewind),
+
+  // Files
+  "create-zip": on(<Folder zip />, "green", Plus),
+  "extract-zip": <Folder zip><Page x={28} y={9} w={40} h={50} lines={2} /></Folder>,
+  "encrypt-file": <><Folder /><Padlock /></>,
+  "decrypt-file": <><Folder /><Padlock open /></>,
+};
+
+/** Size comes from className. Leave room around small ones: the drawing fills its box. */
+export function ToolIcon({ id, className }: { id: ToolId; className?: string }) {
+  return (
+    <svg viewBox="4 4 88 88" className={cn("size-10 shrink-0", className)} aria-hidden>
+      {ART[id]}
+    </svg>
   );
 }

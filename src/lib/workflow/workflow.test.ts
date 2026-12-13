@@ -78,7 +78,7 @@ describe("validation", () => {
   });
 
   test("tools that need the page are not allowed", () => {
-    for (const id of ["sign-pdf", "edit-pdf", "redact-pdf", "fill-pdf-form", "organize-pdf", "crop-pdf", "compare-pdfs", "ask-pdf", "scan-to-pdf"]) {
+    for (const id of ["sign-pdf", "annotate-pdf", "create-pdf", "edit-pdf", "redact-pdf", "fill-pdf-form", "organize-pdf", "crop-pdf", "compare-pdfs", "ask-pdf", "scan-to-pdf"]) {
       expect(workflowTool(id)).toBeUndefined();
     }
     const issues = validateWorkflow([{ toolId: "sign-pdf", options: { kind: "sign", placements: [] } }]);

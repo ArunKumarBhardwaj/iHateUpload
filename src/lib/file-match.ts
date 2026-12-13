@@ -29,6 +29,7 @@ const FIRST_CHOICES: ToolId[] = [
   "alternate-mix",
   "edit-pdf",
   "sign-pdf",
+  "annotate-pdf",
   "organize-pdf",
   "pdf-to-jpg",
   "pdf-to-word",

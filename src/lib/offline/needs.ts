@@ -10,7 +10,7 @@ export type OfflineNeed = "pdf" | "compress" | "documents" | "form" | "ocr";
 /** Put on tool pages as `<meta name="offline-needs">`; the service worker reads it there. */
 export const NEEDS_META = "offline-needs";
 
-const DOCUMENTS: ToolId[] = ["word-to-pdf", "excel-to-pdf", "pptx-to-pdf", "markdown-to-pdf", "csv-to-pdf", "html-to-pdf", "epub-to-pdf"];
+const DOCUMENTS: ToolId[] = ["word-to-pdf", "excel-to-pdf", "pptx-to-pdf", "markdown-to-pdf", "csv-to-pdf", "html-to-pdf", "epub-to-pdf", "annotate-pdf", "create-pdf"];
 
 export function offlineNeeds(tool: Pick<ToolDefinition, "id" | "accept">): OfflineNeed[] {
   const needs: OfflineNeed[] = [];

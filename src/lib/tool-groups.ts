@@ -39,6 +39,7 @@ export const TOOL_GROUPS: {
       "html-to-pdf",
       "epub-to-pdf",
       "text-to-pdf",
+      "create-pdf",
     ],
   },
   {
@@ -121,10 +122,11 @@ export const TOOL_GROUPS: {
   {
     id: "edit",
     title: "Edit & sign",
-    description: "Change text, sign, fill forms, and add watermarks or page numbers.",
+    description: "Change text, sign, highlight, comment, fill forms, and add watermarks or page numbers.",
     tools: [
       "edit-pdf",
       "sign-pdf",
+      "annotate-pdf",
       "fill-pdf-form",
       "watermark-pdf",
       "page-numbers",

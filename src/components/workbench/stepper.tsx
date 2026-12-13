@@ -57,7 +57,7 @@ export function Stepper({
     <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
       {steps.map((step, index) => (
         <li key={step} className="flex items-center gap-2">
-          {index > 0 && <span className="hidden text-ink/25 sm:inline" aria-hidden>/</span>}
+          {index > 0 && <span className="hidden h-px w-4 bg-ink/20 sm:inline-block" aria-hidden />}
           <span
             aria-current={index === active ? "step" : undefined}
             className={cn(
@@ -81,7 +81,8 @@ export function Stepper({
                 {index + 1}
               </span>
             )}
-            {labelFor(step, options)}
+            {/* A phone has room for one name: the step you are on. */}
+            <span className={cn(index !== active && "max-sm:sr-only")}>{labelFor(step, options)}</span>
           </span>
         </li>
       ))}

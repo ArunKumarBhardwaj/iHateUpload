@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Download, File as FileIcon, FileImage, FileText, Loader2, Lock, Upload, Film } from "lucide-react";
+import { Download, File as FileIcon, FileImage, FileText, Loader2, Lock, Film, X } from "lucide-react";
 import JSZip from "jszip";
 
 import { AskChat } from "@/components/workbench/ask-chat";
@@ -24,6 +24,7 @@ import { SignCanvas } from "@/components/workbench/sign-canvas";
 import { FillFormCanvas } from "@/components/workbench/fill-form-canvas";
 import { PdfEditCanvas } from "@/components/workbench/pdf-edit-canvas";
 import { ComparePreview } from "@/components/workbench/compare-preview";
+import { MarkupCanvas } from "@/components/workbench/markup-canvas";
 import { RedactOverlay } from "@/components/workbench/redact-overlay";
 import { ResultPanel } from "@/components/workbench/result-panel";
 import { PagePicker, SplitPreview } from "@/components/workbench/split-preview";
@@ -44,6 +45,7 @@ import {
   optionsReady,
   type ToolOptions,
 } from "@/lib/tool-options";
+import { ToolIcon } from "@/components/tool-icon";
 import type { ToolDefinition } from "@/lib/tools";
 import { shouldWarnLargeJob } from "@/lib/device-caps";
 import { runTool } from "@/lib/run-tool";
@@ -157,6 +159,7 @@ export function ToolWorkspace({
     options.kind === "extract" ||
     options.kind === "split" ||
     options.kind === "sign" ||
+    options.kind === "markup" ||
     options.kind === "fill-form" ||
     options.kind === "edit" ||
     options.kind === "crop" ||
@@ -231,7 +234,7 @@ export function ToolWorkspace({
     setOptions({ ...options, boxes: [] });
   }
   const editFileId =
-    options.kind === "edit" || options.kind === "sign" ? (pagedFile?.id ?? "") : "";
+    options.kind === "edit" || options.kind === "sign" || options.kind === "markup" ? (pagedFile?.id ?? "") : "";
   const [editKey, setEditKey] = useState(editFileId);
   if (options.kind === "edit" && editKey !== editFileId) {
     setEditKey(editFileId);
@@ -240,6 +243,10 @@ export function ToolWorkspace({
   if (options.kind === "sign" && editKey !== editFileId) {
     setEditKey(editFileId);
     setOptions({ kind: "sign", placements: [] });
+  }
+  if (options.kind === "markup" && editKey !== editFileId) {
+    setEditKey(editFileId);
+    setOptions({ ...options, marks: [] });
   }
 
   const addFiles = useCallback(
@@ -361,11 +368,16 @@ export function ToolWorkspace({
     (options.kind === "split" || options.kind === "extract" || options.kind === "delete-pages") &&
     Boolean(pagedFile);
 
+  /** The tool shows the page, picture or clip itself, large enough to work on. */
+  const ownPreview =
+    optionsInCanvas || pagePreview || options.kind === "markup" || options.kind === "image-redact" || tool.kind === "media";
+
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
   const largeJob = shouldWarnLargeJob(totalBytes, pageCount);
 
   const overlayFile =
     (options.kind === "sign" ||
+      options.kind === "markup" ||
       options.kind === "fill-form" ||
       options.kind === "edit" ||
       options.kind === "redact") &&
@@ -415,16 +427,11 @@ export function ToolWorkspace({
         ref={cardRef}
         className={cn(
           // No `overflow-hidden` here: it would stop the action bar sticking.
-          "relative scroll-mt-32 rounded-[1.75rem] border bg-card p-5 md:scroll-mt-20 transition-[transform,border-color,box-shadow] duration-300 ease-out sm:p-8",
-          panes && "lg:p-0",
-          // Before any file, the whole card is the drop zone: one dashed
-          // surface instead of a dashed box inside a card.
-          job.status === "idle"
-            ? "border-2 border-dashed border-ink/15 hover:border-ink/30"
-            : "border-ink/8 shadow-[0_24px_50px_-30px_rgba(17,18,20,0.3)]",
-          dragging &&
-            "scale-[1.01] border-signal bg-signal/[0.03] ring-4 ring-signal/20",
+          "float relative scroll-mt-20 rounded-[1.75rem] p-5 transition-[transform,box-shadow] duration-300 ease-out sm:p-8",
+          panes && "lg:bg-transparent lg:p-0 lg:shadow-none",
+          dragging && "scale-[1.01] ring-4 ring-signal/35",
         )}
+        data-panes={panes || undefined}
         onDragEnter={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -445,9 +452,11 @@ export function ToolWorkspace({
         }}
       >
         {/* The sidebar title says what comes next, so the canvas drops the steps. */}
-        <div className={cn("mb-5", panes && "lg:hidden")}>
-          <Stepper job={job} options={options} />
-        </div>
+        {job.status === "idle" ? null : (
+          <div className={cn("mb-5", panes && "lg:hidden")}>
+            <Stepper job={job} options={options} />
+          </div>
+        )}
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {jobAnnouncement(job)}
         </p>
@@ -475,22 +484,17 @@ export function ToolWorkspace({
           >
             <button
               type="button"
-              className="group/drop flex w-full flex-col items-center justify-center gap-4 rounded-xl px-4 py-14 text-center sm:py-16"
+              className="group/drop flex w-full flex-col items-center justify-center rounded-2xl px-4 py-10 text-center sm:py-14"
               onClick={() => inputRef.current?.click()}
             >
-              <span
-                className={cn(
-                  "font-display text-3xl leading-none font-semibold tracking-[-0.03em] text-ink transition-transform duration-200 ease-out sm:text-4xl",
-                  dragging && "scale-105",
-                )}
-              >
+              <ToolIcon id={tool.id} className={cn("size-28 transition-transform duration-300 ease-out motion-reduce:transform-none sm:size-36", dragging ? "scale-110" : "group-hover/drop:-translate-y-1.5")} />
+              <span className="mt-5 font-display text-4xl leading-none font-bold tracking-[-0.025em] text-ink sm:text-5xl">
                 {dragging ? "Let go." : `Drop ${dropLabel(tool)} here.`}
               </span>
-              <span className="max-w-sm text-sm text-muted-foreground">
+              <span className="mt-3 max-w-md text-muted-foreground">
                 They stay in this tab. Nothing is read until you press go.
               </span>
-              <span className="pressable mt-2 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 text-base font-semibold text-primary-foreground group-active/drop:scale-[0.97]">
-                <Upload className="size-5" aria-hidden />
+              <span className="glossy mt-7 inline-flex h-14 items-center rounded-full px-8 text-lg font-semibold transition-transform duration-150 ease-out group-active/drop:scale-[0.97]">
                 {tool.multiple ? "Choose files" : "Choose a file"}
               </span>
             </button>
@@ -512,8 +516,8 @@ export function ToolWorkspace({
         )}
 
         {(settled || busy) && options.kind !== "ask" && (
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-0 xl:grid-cols-[minmax(0,1fr)_24rem]">
-            <div className="min-w-0 space-y-5 lg:min-h-[calc(100dvh-6rem)] lg:rounded-l-[1.75rem] lg:bg-secondary lg:p-8">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
+            <div className="min-w-0 space-y-5 lg:min-h-[calc(100dvh-6.5rem)] lg:rounded-[1.75rem] lg:bg-surface lg:p-8 lg:shadow-[inset_0_1px_3px_rgb(27_42_68/0.12)]">
               {tool.kind === "media" && files[0] ? (
                 <MediaPreview
                   key={files[0].id}
@@ -535,10 +539,9 @@ export function ToolWorkspace({
                   onAddMore={() => inputRef.current?.click()}
                   disabled={locked}
                 />
-              ) : (optionsInCanvas || pagePreview || options.kind === "image-redact" || tool.kind === "media") &&
-                !tool.multiple ? (
-                // One-file tools name their file; batch tools list them all above the preview.
-                <div className="flex items-center gap-3 rounded-xl border border-ink/10 bg-secondary px-3 py-2.5">
+              ) : ownPreview && files.length < 2 ? (
+                // The page itself is right below, so one file needs only its name; several get their cards.
+                <div className="flex items-center gap-3 rounded-2xl bg-secondary px-3 py-2.5 lg:bg-card">
                   <SourceIcon className="size-4 shrink-0 text-signal" />
                   <span
                     className="min-w-0 flex-1 truncate text-sm font-medium text-ink"
@@ -549,6 +552,20 @@ export function ToolWorkspace({
                   <span className="text-xs text-muted-foreground">
                     {files[0] ? formatBytes(files[0].size) : null}
                   </span>
+                  {tool.multiple ? (
+                    <Button type="button" size="sm" variant="outline" className="h-10 sm:h-7" disabled={locked} onClick={() => inputRef.current?.click()}>
+                      Add more
+                    </Button>
+                  ) : null}
+                  <button
+                    type="button"
+                    aria-label={`Remove ${files[0]?.name}`}
+                    disabled={locked}
+                    onClick={() => setFiles([])}
+                    className="-my-1 -mr-1.5 inline-flex size-10 items-center justify-center rounded-full text-ink/60 hover:bg-ink/[0.06] hover:text-ink sm:size-8"
+                  >
+                    <X className="size-4" aria-hidden />
+                  </button>
                 </div>
               ) : (
                 <FileList
@@ -633,6 +650,15 @@ export function ToolWorkspace({
                   disabled={locked}
                 />
               ) : null}
+              {overlayFile && options.kind === "markup" ? (
+                <MarkupCanvas
+                  file={overlayFile}
+                  marks={options.marks}
+                  onMarks={(marks) => setOptions((now) => (now.kind === "markup" ? { ...now, marks } : now))}
+                  pageCount={pageCount}
+                  disabled={locked}
+                />
+              ) : null}
               {overlayFile && options.kind === "fill-form" ? (
                 <FillFormCanvas
                   file={overlayFile}
@@ -693,13 +719,17 @@ export function ToolWorkspace({
               scroll inside it and the action stays pinned at its foot, so
               the button never covers a setting.
             */}
-            <aside className="lg:sticky lg:top-20 lg:flex lg:h-[calc(100dvh-6rem)] lg:flex-col lg:self-start lg:border-l lg:border-ink/10 lg:p-6">
+            <aside className="lg:float lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-6.5rem)] lg:flex-col lg:self-start lg:rounded-[1.75rem] lg:p-7">
               <div className="space-y-4 lg:-mx-1 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:px-1 lg:pb-1">
                 <div>
-                  <h2 className="font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-ink">
-                    {tool.title}
-                  </h2>
-                  <div className="mt-2 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                  {/* The page heading steps aside on wide screens, so its name and picture move here. */}
+                  <div className="flex items-center gap-3.5">
+                    <ToolIcon id={tool.id} className="hidden size-16 lg:block" />
+                    <h2 className="font-display text-2xl leading-none font-bold text-ink lg:text-[1.75rem]">
+                      {tool.title}
+                    </h2>
+                  </div>
+                  <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted-foreground">
                     <p>{optionsHint(options, tool.actionLabel)}</p>
                     {batchHint(options, files.length) ? (
                       <p className="font-medium text-ink">{batchHint(options, files.length)}</p>
@@ -770,7 +800,7 @@ export function ToolWorkspace({
           // bar is only for narrow screens and the result view.
           <div
             className={cn(
-              "sticky bottom-0 -mx-5 -mb-5 mt-6 rounded-b-2xl border-t border-ink/10 bg-card/95 px-5 pb-5 pt-4 backdrop-blur sm:-mx-8 sm:-mb-8 sm:px-8 sm:pb-8",
+              "sticky bottom-0 -mx-5 -mb-5 mt-6 rounded-b-[1.75rem] border-t border-ink/10 bg-card/95 px-5 pb-5 pt-4 backdrop-blur sm:-mx-8 sm:-mb-8 sm:px-8 sm:pb-8",
               job.status !== "done" && "lg:hidden",
             )}
           >
@@ -802,7 +832,7 @@ function ActionBar({
   /** The primary button takes the remaining width at every size. */
   fill?: boolean;
 }) {
-  const primary = cn("h-12 flex-1 px-6 text-base", !fill && "sm:flex-none");
+  const primary = cn("glossy h-13 flex-1 rounded-full px-6 text-base font-semibold", !fill && "sm:flex-none");
   return (
     <>
       {job.status === "processing" && (
@@ -835,7 +865,7 @@ function ActionBar({
         <Button
           size="lg"
           variant="outline"
-          className="h-12"
+          className="h-13 rounded-full px-5"
           disabled={busy}
           onClick={onReset}
         >

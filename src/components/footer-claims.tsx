@@ -16,12 +16,12 @@ export function FooterClaims() {
       </p>
       <ul className="mt-5 space-y-2 text-sm text-ink">
         <li className="flex items-center gap-2">
-          <CloudOff className="size-4 text-lagoon" aria-hidden />
+          <CloudOff className="size-4 text-signal" aria-hidden />
           {onAsk ? "Only text is sent, never the file" : "Nothing is uploaded"}
         </li>
         {onAsk ? null : (
           <li className="flex items-center gap-2">
-            <WifiOff className="size-4 text-lagoon" aria-hidden />
+            <WifiOff className="size-4 text-signal" aria-hidden />
             Works offline once loaded
           </li>
         )}

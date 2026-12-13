@@ -1,3 +1,4 @@
+import { processMarkup } from "@/lib/markup/process";
 import type { FileItem, ResultItem } from "@/lib/job";
 import type { ToolOptions } from "@/lib/tool-options";
 import type { ToolId } from "@/lib/tools";
@@ -113,6 +114,10 @@ export async function runTool(
       return processOrganizePdf(files, onProgress, options);
     case "sign-pdf":
       return processSignPdf(files, onProgress, options);
+    case "annotate-pdf":
+      return processMarkup(files, onProgress, options);
+    case "create-pdf":
+      throw new Error("Create PDF starts from a blank page, not a file.");
     case "fill-pdf-form":
       return processFillForm(files, onProgress, options);
     case "repair-pdf":

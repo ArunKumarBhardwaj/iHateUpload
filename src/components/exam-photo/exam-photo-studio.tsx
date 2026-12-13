@@ -141,7 +141,7 @@ export function ExamPhotoStudio({ initial }: { initial?: string }) {
               type="checkbox"
               checked={stamp}
               onChange={(e) => setStamp(e.target.checked)}
-              className="size-4 accent-[var(--color-signal,#0f766e)]"
+              className="size-4 accent-[var(--color-signal)]"
             />
             Print my name and the photo date under the photo
             <span className="text-muted-foreground">(only if your form asks for it)</span>
@@ -463,7 +463,7 @@ function SlotCard({
                   type="checkbox"
                   checked={trim}
                   onChange={(e) => setTrim(e.target.checked)}
-                  className="size-3.5 accent-[var(--color-signal,#0f766e)]"
+                  className="size-3.5 accent-[var(--color-signal)]"
                 />
                 Trim to the ink
               </label>
@@ -494,7 +494,7 @@ function SlotCard({
                   step={0.05}
                   value={framing.zoom}
                   onChange={(e) => setFraming({ ...framing, zoom: Number(e.target.value) })}
-                  className="h-8 w-full accent-[var(--color-signal,#0f766e)]"
+                  className="h-8 w-full accent-[var(--color-signal)]"
                 />
               </div>
             ) : null}

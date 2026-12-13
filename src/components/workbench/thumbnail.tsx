@@ -22,7 +22,7 @@ export function Thumbnail({
   className?: string;
 }) {
   const box = cn(
-    "flex items-center justify-center overflow-hidden rounded-md",
+    "flex items-center justify-center overflow-hidden rounded-[4px]",
     className,
   );
 
@@ -61,7 +61,7 @@ export function Thumbnail({
           <img
             src={state.url}
             alt={alt}
-            className="max-h-full max-w-full rounded-sm bg-white object-contain shadow-sm ring-1 ring-ink/10"
+            className="max-h-full max-w-full rounded-[3px] bg-white object-contain shadow-sm ring-1 ring-ink/10"
           />
         </div>
       );

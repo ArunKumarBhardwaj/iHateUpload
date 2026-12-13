@@ -16,6 +16,8 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "extract-pages": ["compress-pdf", "protect-pdf", "merge-pdf"],
   "image-to-pdf": ["compress-pdf", "protect-pdf", "merge-pdf"],
   "png-to-pdf": ["compress-pdf", "protect-pdf", "merge-pdf"],
+  "annotate-pdf": ["flatten-pdf", "protect-pdf", "compress-pdf"],
+  "create-pdf": ["sign-pdf", "protect-pdf", "compress-pdf"],
   "sign-pdf": ["flatten-pdf", "protect-pdf", "compress-pdf"],
   "fill-pdf-form": ["sign-pdf", "protect-pdf", "compress-pdf"],
   "edit-pdf": ["compress-pdf", "protect-pdf", "edit-pdf"],

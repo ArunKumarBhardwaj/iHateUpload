@@ -1,3 +1,4 @@
+import { markupReady, type MarkupOptions } from "@/lib/markup/model";
 import { TIFF_DEFAULTS, type TiffOptions } from "@/lib/tiff/settings";
 import { batesReady } from "@/lib/bates";
 import type { ScanFilter, ScanPageEdit, ScanPageSize } from "@/lib/scan/types";
@@ -277,6 +278,7 @@ export type ToolOptions =
       separate?: boolean;
     }
   | { kind: "sign"; placements: SignPlacement[] }
+  | MarkupOptions
   | {
       kind: "fill-form";
       /** Field name -> what the person typed or picked. Untouched fields are absent. */
@@ -914,6 +916,10 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "extract", range: "", pageCount: 0, separate: false };
     case "sign":
       return { kind: "sign", placements: [] };
+    case "markup":
+      return { kind: "markup", marks: [], author: "", output: "comments" };
+    case "create":
+      return { kind: "none" };
     case "fill-form":
       return { kind: "fill-form", values: {}, output: "editable", fieldCount: null, missing: [] };
     case "edit":
@@ -1279,6 +1285,8 @@ export function optionsReady(
       return parsePageRange(options.range, options.pageCount).length >= 1;
     case "sign":
       return options.placements.some(signPlacementReady);
+    case "markup":
+      return options.marks.some(markupReady);
     case "fill-form":
       return (options.fieldCount ?? 0) > 0 && options.missing.length === 0;
     case "edit":

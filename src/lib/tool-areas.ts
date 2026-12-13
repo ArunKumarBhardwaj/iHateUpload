@@ -1,0 +1,78 @@
+/** The catalog as people browse it: four big areas, each split into the groups of tool-groups.ts. */
+import { OLD_GROUP_IDS, TOOL_GROUPS } from "@/lib/tool-groups";
+import { TOOLS, type ToolDefinition, type ToolId } from "@/lib/tools";
+
+export type AreaId = "pdf" | "images" | "media" | "files";
+export type AreaSection = { id: string; title: string; description: string; tools: ToolDefinition[] };
+export type Area = { id: AreaId; title: string; sections: AreaSection[] };
+
+const byId = new Map<ToolId, ToolDefinition>(TOOLS.map((tool) => [tool.id, tool]));
+
+function section(id: string, keep: (tool: ToolDefinition) => boolean = () => true, title?: string): AreaSection {
+  const group = TOOL_GROUPS.find((g) => g.id === id)!;
+  const tools = group.tools.map((tool) => byId.get(tool)!).filter(keep);
+  return { id, title: title ?? group.title, description: group.description, tools };
+}
+
+const isPicture = (tool: ToolDefinition) => tool.kind === "image";
+
+/** Photos to PDF sit under both PDF and Images, because people look for them in both. */
+export const AREAS: Area[] = [
+  {
+    id: "pdf",
+    title: "PDF",
+    sections: [
+      section("compress", (tool) => !isPicture(tool)),
+      section("organize"),
+      section("edit"),
+      section("from-pdf"),
+      section("to-pdf"),
+      section("security"),
+      section("read"),
+    ],
+  },
+  {
+    id: "images",
+    title: "Images",
+    sections: [section("compress", isPicture), section("image", undefined, "Edit images"), section("convert-image"), section("to-pdf", isPicture, "Pictures to PDF")],
+  },
+  { id: "media", title: "Video & audio", sections: [section("video"), section("audio")] },
+  { id: "files", title: "Files", sections: [section("files")] },
+];
+
+/** The area and group an address like /tools#security means, old names included. */
+export function areaForHash(hash: string): { area: AreaId; section?: string } | undefined {
+  const id = OLD_GROUP_IDS[hash] ?? hash;
+  if (AREAS.some((area) => area.id === id) && id !== "files") return { area: id as AreaId };
+  const area = AREAS.find((a) => a.sections.some((s) => s.id === id));
+  return area ? { area: area.id, section: id } : undefined;
+}
+
+/** What people reach for most: two rows of eight on the home page. */
+export const POPULAR: ToolId[] = [
+  "merge-pdf",
+  "compress-pdf",
+  "split-pdf",
+  "pdf-to-word",
+  "word-to-pdf",
+  "edit-pdf",
+  "sign-pdf",
+  "annotate-pdf",
+  "pdf-to-jpg",
+  "image-to-pdf",
+  "protect-pdf",
+  "compress-image",
+  "heic-to-jpg",
+  "compress-video",
+  "video-to-mp3",
+  "extract-zip",
+];
+
+export const knownTools = (ids: readonly ToolId[]) => ids.flatMap((id) => byId.get(id) ?? []);
+
+/** Tools for the same kind of file, the ones in the same group first. */
+export function relatedTools(tool: ToolDefinition, limit: number): ToolDefinition[] {
+  const mates = TOOL_GROUPS.find((group) => group.tools.includes(tool.id))?.tools ?? [];
+  const others = TOOLS.filter((t) => t.id !== tool.id && t.kind === tool.kind);
+  return [...others.filter((t) => mates.includes(t.id)), ...others.filter((t) => !mates.includes(t.id))].slice(0, limit);
+}
