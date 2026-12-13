@@ -1,4 +1,5 @@
 /** Text items to lines. Pure geometry, no DOM: coordinates are points with the origin top-left. */
+import type { PageNote } from "./comments";
 
 export type TextItem = {
   str: string;
@@ -67,6 +68,7 @@ export type PageInput = {
   fills?: Fill[];
   bullets?: Bullet[];
   shapes?: PathShape[];
+  notes?: PageNote[];
 };
 
 export type Frag = {
@@ -89,6 +91,8 @@ export type Frag = {
   /** True on the first piece after a wide gap in the same row. */
   tabBefore?: boolean;
   link?: { url: string } | { anchor: string };
+  /** Numbers of the comments made on this piece. */
+  comments?: number[];
 };
 
 export type Line = {

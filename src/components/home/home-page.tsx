@@ -123,7 +123,7 @@ export function HomePage({
             {[
               ["Your browser does the work", "Every tool runs on this device, like a calculator app. There is no server to send files to."],
               ["Nothing is sent", "Your file is read in this tab only. It works with Wi-Fi off once the page has loaded."],
-              ["Close the tab, it's gone", "No copies, no account, no history. When you close the tab, the file leaves memory."],
+              ["Close the tab, it's gone", "No copies and no account. When you close the tab, the file leaves memory."],
             ].map(([title, body]) => (
               <div key={title}>
                 <p className="font-semibold">{title}</p>

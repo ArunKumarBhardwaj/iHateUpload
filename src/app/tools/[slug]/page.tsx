@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { OfflineNeeds } from "@/components/offline-needs";
 import { FaqSection } from "@/components/seo/faq-section";
 import { JsonLd } from "@/components/seo/json-ld";
+import { StarTool } from "@/components/star-tool";
 import { ToolCardGrid } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
 import { ExamPhotoStudio } from "@/components/exam-photo/exam-photo-studio";
@@ -116,6 +117,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <p className="mt-4 max-w-xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
           {tool.description}
         </p>
+        <StarTool tool={{ id: tool.id, title: tool.title }} className="mt-5" />
       </div>
 
       {/* Keyed so navigating between tools starts from a clean workspace. */}

@@ -4,7 +4,7 @@
  * fonts and images and draws the commands as real, selectable PDF text.
  */
 import { visualOrder } from "../word-to-pdf/bidi";
-import { PDFDocument, PDFString, clip, concatTransformationMatrix, endPath, popGraphicsState, pushGraphicsState, rectangle, rgb, type PDFImage } from "@cantoo/pdf-lib";
+import { PDFDocument, PDFHexString, PDFName, PDFNumber, PDFString, clip, concatTransformationMatrix, endPath, popGraphicsState, pushGraphicsState, rectangle, rgb, type PDFArray, type PDFDict, type PDFImage, type PDFObject, type PDFRef } from "@cantoo/pdf-lib";
 
 import { FontSet } from "../word-to-pdf/fonts";
 import type { Cmd, FontKey, Measurer } from "../word-to-pdf/layout";
@@ -16,6 +16,66 @@ export interface EngineOptions {
   loadFont?: (file: string) => Promise<Uint8Array>;
   /** Converts an image PDF cannot embed (gif, bmp, ...) to PNG bytes. */
   rasterise?: (data: Uint8Array, mime: string) => Promise<Uint8Array | null>;
+  /** The PDF's bookmarks, top to bottom; each opens the page its anchor landed on. */
+  outline?: OutlineEntry[];
+}
+
+export interface OutlineEntry {
+  title: string;
+  /** 1 is the top level */
+  level: number;
+  /** a paragraph's `anchor` */
+  anchor: number;
+}
+
+/** Bookmarks, and links whose address is "#" and an anchor's number: both need the pages to exist. */
+function addTargets(doc: PDFDocument, pages: OutPage[], outline: OutlineEntry[]) {
+  const ctx = doc.context;
+  const refs = doc.getPages().map((p) => p.ref);
+  const places = new Map<number, PDFArray>();
+  pages.forEach((p, i) => {
+    for (const c of p.cmds) if (c.t === "anchor" && !places.has(c.id)) places.set(c.id, ctx.obj([refs[i], "XYZ", null, p.height - c.y + 6, null]));
+  });
+  pages.forEach((p, i) => {
+    for (const c of p.cmds) {
+      const dest = c.t === "link" && /^#\d+$/.test(c.href) ? places.get(Number(c.href.slice(1))) : undefined;
+      if (c.t !== "link" || !dest) continue;
+      const Rect = [c.x, p.height - c.y - c.h, c.x + c.w, p.height - c.y];
+      doc.getPage(i).node.addAnnot(ctx.register(ctx.obj({ Type: "Annot", Subtype: "Link", Rect, Border: [0, 0, 0], Dest: dest })));
+    }
+  });
+
+  type Node = { ref: PDFRef; dict: PDFDict; level: number; kids: Node[] };
+  const root: Node = { ref: ctx.nextRef(), dict: ctx.obj({ Type: "Outlines" }), level: 0, kids: [] };
+  const stack = [root];
+  for (const entry of outline) {
+    const dest = places.get(entry.anchor);
+    if (!dest) continue;
+    const node: Node = { ref: ctx.nextRef(), dict: ctx.obj({ Title: PDFHexString.fromText(entry.title), Dest: dest }), level: entry.level, kids: [] };
+    while (stack[stack.length - 1].level >= entry.level) stack.pop();
+    stack[stack.length - 1].kids.push(node);
+    stack.push(node);
+  }
+  if (!root.kids.length) return;
+  const close = (node: Node) => {
+    const set = (key: string, value: PDFObject) => node.dict.set(PDFName.of(key), value);
+    node.kids.forEach((kid, i) => {
+      kid.dict.set(PDFName.of("Parent"), node.ref);
+      if (i > 0) kid.dict.set(PDFName.of("Prev"), node.kids[i - 1].ref);
+      if (i < node.kids.length - 1) kid.dict.set(PDFName.of("Next"), node.kids[i + 1].ref);
+      close(kid);
+    });
+    if (node.kids.length) {
+      set("First", node.kids[0].ref);
+      set("Last", node.kids[node.kids.length - 1].ref);
+      // A minus sign keeps the lower levels folded until they are opened.
+      set("Count", PDFNumber.of(node === root ? node.kids.length : -node.kids.length));
+    }
+    ctx.assign(node.ref, node.dict);
+  };
+  close(root);
+  doc.catalog.set(PDFName.of("Outlines"), root.ref);
+  doc.catalog.set(PDFName.of("PageMode"), PDFName.of("UseOutlines"));
 }
 
 /** One finished page: size in points and top-down drawing commands. */
@@ -169,6 +229,7 @@ export async function renderPages(
     for (const c of laid.cmds) drawCmd(page, c, laid.height, doc, fonts, images);
   }
   if (!pages.length) doc.addPage(fallbackSize);
+  addTargets(doc, pages, opts.outline ?? []);
   warnings.push(...fonts.summary());
   const bytes = await doc.save({ useObjectStreams: true });
   return { bytes, pageCount: doc.getPageCount() };
@@ -273,6 +334,8 @@ export function drawCmd(
       return;
     }
     case "link": {
+      // inside the document: added once every page is there
+      if (c.href.startsWith("#")) return;
       const ref = doc.context.register(
         doc.context.obj({
           Type: "Annot",

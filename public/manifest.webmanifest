@@ -62,6 +62,8 @@
             ".md",
             ".markdown",
             ".html",
+            "application/epub+zip",
+            ".epub",
             ".htm",
             ".xlsm",
             "application/vnd.ms-excel.sheet.macroenabled.12",
@@ -157,6 +159,9 @@
         "text/markdown": [
           ".md",
           ".markdown"
+        ],
+        "application/epub+zip": [
+          ".epub"
         ],
         "text/html": [
           ".html",

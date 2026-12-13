@@ -52,6 +52,7 @@ import { shareFragment } from "@/lib/workflow/share";
 import type { FileFacts } from "@/lib/preview";
 import { TOOL_GROUPS } from "@/lib/tool-groups";
 import { useFilePreviews } from "@/lib/use-previews";
+import { change, withUse } from "@/lib/my-tools";
 import { cn, downloadBlob, formatBytes } from "@/lib/utils";
 
 
@@ -63,6 +64,7 @@ function downloadLabel(results: ResultItem[]) {
   if (type.includes("jpeg") || type.includes("jpg")) return "Download JPG";
   if (type.includes("webp")) return "Download WebP";
   if (type.includes("gif")) return "Download GIF";
+  if (type.includes("epub")) return "Download EPUB";
   if (type.includes("zip")) return "Download zip";
   if (type.includes("wordprocessingml")) return "Download Word file";
   if (type.includes("presentationml")) return "Download PowerPoint file";
@@ -85,6 +87,7 @@ function dropLabel(tool: ToolDefinition) {
   if (tool.kind === "media") return tool.accept.startsWith("audio") ? "sounds or videos" : tool.multiple ? "videos" : "a video";
   if (tool.id === "text-to-pdf") return "text files";
   if (tool.accept.includes("docx")) return "Word files";
+  if (tool.id === "epub-to-pdf") return "EPUB books";
   if (tool.accept.includes("xlsx") || tool.accept.includes(".xls")) {
     return "spreadsheets";
   }
@@ -315,6 +318,7 @@ export function ToolWorkspace({
         options,
       );
       setJob({ status: "done", files: current, results });
+      change((mine) => withUse(mine, tool.id));
     } catch (error) {
       const message =
         error instanceof Error

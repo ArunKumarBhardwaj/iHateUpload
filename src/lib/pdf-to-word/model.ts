@@ -24,7 +24,12 @@ export type Run = {
   link?: LinkTarget;
   /** A live page-number field instead of text. */
   field?: "PAGE" | "NUMPAGES";
+  /** Numbers of the comments made on this text. */
+  comments?: number[];
 };
+
+/** A comment someone left in the PDF. */
+export type DocComment = { id: number; author: string; date?: string; text: string; replyTo?: number };
 
 /** A drawn shape pinned to the page. Positions and sizes are points from the top left of the page. */
 export type Shape = {
@@ -78,6 +83,8 @@ export type ParagraphBlock = {
   list?: ListInfo;
   /** Bookmarks that start at this paragraph, so internal links can land here. */
   bookmarks?: string[];
+  /** Comments about the paragraph as a whole, such as a note icon in the margin. */
+  comments?: number[];
   /** Starts in the next column of a multi-column section. */
   columnBreakBefore?: boolean;
   /** Drawings pinned to the page, anchored at this paragraph. */
@@ -160,7 +167,7 @@ export type ExactItem = {
 };
 
 /** A page whose blocks are each pinned in place rather than flowing. */
-export type ExactPage = { width: number; height: number; shapes: Shape[]; items: ExactItem[] };
+export type ExactPage = { width: number; height: number; shapes: Shape[]; items: ExactItem[]; comments?: number[] };
 
 export type DocModel = {
   properties?: DocProperties;
@@ -169,6 +176,7 @@ export type DocModel = {
   pages?: ExactPage[];
   header: ParagraphBlock[];
   footer: ParagraphBlock[];
+  comments?: DocComment[];
   /** Fonts to embed (optional). */
   fonts?: FontFile[];
   /** Plain-language notes for the person, e.g. pages that were skipped. */

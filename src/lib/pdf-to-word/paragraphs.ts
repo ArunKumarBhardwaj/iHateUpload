@@ -255,6 +255,7 @@ function toRuns(lines: Line[], marker: Acc["marker"]): Run[] {
         font: frag.wordFont ?? wordFont(frag.font, frag.generic),
         color: frag.color,
         link: frag.link,
+        comments: frag.comments,
       };
       const script = eastAsiaScript(text);
       if (script) {
@@ -263,7 +264,7 @@ function toRuns(lines: Line[], marker: Acc["marker"]): Run[] {
         // Full-width glyphs look monospaced, so a CJK run must not inherit the Courier guess.
         if (run.font === "Courier New" && eastAsianShare(text) > 0.5) run.font = run.eastAsia;
       }
-      const key = `${run.bold}|${run.italic}|${run.size}|${run.font}|${run.eastAsia}|${run.lang}|${run.color}|${run.underline}|${run.strike}|${run.highlight}|${run.vertAlign}|${JSON.stringify(run.link)}`;
+      const key = `${run.bold}|${run.italic}|${run.size}|${run.font}|${run.eastAsia}|${run.lang}|${run.color}|${run.underline}|${run.strike}|${run.highlight}|${run.vertAlign}|${JSON.stringify(run.link)}|${run.comments}`;
       const prev = runs[runs.length - 1];
       if (prev && !prev.tab && !prev.field && key === lastKey) prev.text += text;
       else runs.push(run);

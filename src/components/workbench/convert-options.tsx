@@ -25,6 +25,8 @@ export function convertDocHint(o: Opts): string {
       return "One page per slide at the slide size. Shapes, fills, pictures and backgrounds are drawn, and the text stays selectable.";
     case "text":
       return "Lines, blank lines and spaces stay as they are in the file. Long lines wrap. The text stays selectable.";
+    case "epub":
+      return "Each chapter starts on a new page, and the book's contents become PDF bookmarks. Pictures, styles and inner links are kept. Copy-protected books can't be opened.";
     case "html":
       return "Basic CSS is applied: colours, backgrounds, borders, fonts and alignment. Scripts do not run, and nothing is fetched.";
   }
@@ -177,7 +179,7 @@ export function ConvertOptions({
           ["a4", "A4"],
           ["letter", "Letter"],
           ["legal", "Legal"],
-          ["a3", "A3"],
+          ...(options.src === "epub" ? ([["a5", "A5 (book)"]] as const) : ([["a3", "A3"]] as const)),
         ]}
       />
       <Group<"p" | "l">
@@ -203,7 +205,7 @@ export function ConvertOptions({
       />
         </>
       )}
-      {options.src === "markdown" || options.src === "text" ? (
+      {options.src === "markdown" || options.src === "text" || options.src === "epub" ? (
         <>
           <Group<DocFont>
             label="Typeface"
@@ -243,8 +245,8 @@ export function ConvertOptions({
           />
         </>
       ) : null}
-      {options.src === "text" ? (
-        <Check label="Page footer with file name and page numbers" checked={options.footer} disabled={disabled} onChange={(footer) => set({ footer })} />
+      {options.src === "text" || options.src === "epub" ? (
+        <Check label={options.src === "epub" ? "Page footer with the title and page numbers" : "Page footer with file name and page numbers"} checked={options.footer} disabled={disabled} onChange={(footer) => set({ footer })} />
       ) : null}
       {options.src === "markdown" ? (
         <>

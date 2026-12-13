@@ -173,6 +173,8 @@ export async function runTool(
       return import("@/lib/pdf-to-markdown/process").then((engine) =>
         engine.processPdfToMarkdown(files, onProgress, options),
       );
+    case "pdf-to-epub":
+      return import("@/lib/pdf-to-epub/process").then((engine) => engine.processPdfToEpub(files, onProgress, options));
     case "pdf-to-pdfa":
       return import("@/lib/pdfa/process").then((engine) =>
         engine.processPdfToPdfA(files, onProgress, options),
@@ -200,6 +202,7 @@ export async function runTool(
     case "csv-to-pdf":
       return import("@/lib/doc-render/process").then((m) => m.processDocToPdf(files, onProgress, options));
     case "html-to-pdf":
+    case "epub-to-pdf":
       return import("@/lib/doc-render/process").then((m) => m.processDocToPdf(files, onProgress, options));
     case "scan-to-pdf":
       return processScanToPdf(files, onProgress, options);

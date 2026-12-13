@@ -86,6 +86,10 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes, in Editable text mode pages with no text are read with OCR in your browser. You can pick the OCR language in the options.",
     },
     {
+      q: "Are comments and highlights in the PDF kept?",
+      a: "Yes. Comments become Word comments on the same words, with their author, date and replies. Highlighted, underlined and struck-out text keeps that look.",
+    },
+    {
       q: "Is there a way to keep the pages as pictures?",
       a: "Yes. The Page images mode puts each page into the Word file as a picture. It looks the same, but the text cannot be edited.",
     },
@@ -158,6 +162,28 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     {
       q: "Does it work on scanned PDFs?",
       a: "Yes. Pages with no text are read with OCR first; the translation is drawn on a white patch over the scanned words.",
+    },
+  ],
+  "pdf-to-epub": [
+    {
+      q: "Is my PDF uploaded to make the book?",
+      a: "No. The PDF is read and the EPUB is written in your browser tab. Nothing is sent anywhere.",
+    },
+    {
+      q: "How are the chapters made?",
+      a: "From the headings. Each main heading starts a chapter, and every heading goes into the contents list. A PDF with no headings becomes one continuous book.",
+    },
+    {
+      q: "Will it look exactly like the PDF?",
+      a: "No, and that is the point: the text reflows to fit your screen and takes your reader's type size. Running headers, footers and page numbers are dropped. Magazines, forms and pages built around their layout are better left as PDF.",
+    },
+    {
+      q: "Does it open on a Kindle?",
+      a: "Yes, through Amazon's Send to Kindle, which takes EPUB files. Apple Books, Kobo, Google Play Books and most reading apps open it directly.",
+    },
+    {
+      q: "Does it work on scanned PDFs?",
+      a: "Yes. Pages with no text are read with OCR in your browser, in the language you pick.",
     },
   ],
   "pdf-to-markdown": [
@@ -880,6 +906,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     {
       q: "What page options are there?",
       a: "Paper size, orientation and margins, an optional title and footer, and zebra shading. Tables default to landscape.",
+    },
+  ],
+  "epub-to-pdf": [
+    {
+      q: "Is my book uploaded?",
+      a: "No. The EPUB is opened and the PDF is made in your browser tab, so it stays on your device.",
+    },
+    {
+      q: "Can it convert books with DRM?",
+      a: "No. Copy-protected books from shops are encrypted, and this tool does not break that. It tells you when a book is protected.",
+    },
+    {
+      q: "What is kept from the book?",
+      a: "Text with its styles, headings, lists, tables, pictures and the cover. The contents become PDF bookmarks, and links between chapters and notes still work. The book's own fonts are replaced by the typeface you pick, and vector drawings are left out.",
+    },
+    {
+      q: "Can I make the text larger?",
+      a: "Yes. Pick the paper, margins, typeface, text size and line spacing before you convert.",
     },
   ],
   "html-to-pdf": [

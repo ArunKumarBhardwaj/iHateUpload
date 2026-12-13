@@ -35,16 +35,14 @@ export function indexAt(frag: Frag, x: number, isEdge: (i: number) => boolean): 
   return bestEdge >= 0 && best <= 3 ? bestEdge : any;
 }
 
-function split(frag: Frag, link: PageLink): Frag[] {
-  if (frag.link) return [frag];
+/** Cuts a piece of text at two positions, near word edges, and gives the part between them `extra`. */
+export function cutFrag(frag: Frag, x0: number, x1: number, extra: Partial<Frag>): Frag[] {
   const { text } = frag;
-  let a = indexAt(frag, link.x0, (i) => i === 0 || (/[\s(\["'“‘]/.test(text[i - 1]) && text[i] !== " "));
-  let b = indexAt(frag, link.x1, (i) => i === text.length || (/[\s.,;:!?)\]"'”’]/.test(text[i]) && text[i - 1] !== " "));
+  let a = indexAt(frag, x0, (i) => i === 0 || (/[\s(\["'“‘]/.test(text[i - 1]) && text[i] !== " "));
+  let b = indexAt(frag, x1, (i) => i === text.length || (/[\s.,;:!?)\]"'”’]/.test(text[i]) && text[i - 1] !== " "));
   while (a < b && text[a] === " ") a++;
   while (b > a && text[b - 1] === " ") b--;
   if (b <= a) return [frag];
-  const target = link.url !== undefined ? { url: link.url } : link.anchor ? { anchor: link.anchor.name } : undefined;
-  if (!target) return [frag];
   const per = (frag.x1 - frag.x0) / Math.max(1, text.length);
   const piece = (from: number, to: number, extra: Partial<Frag> = {}): Frag => ({
     ...frag,
@@ -56,9 +54,14 @@ function split(frag: Frag, link: PageLink): Frag[] {
   });
   const out: Frag[] = [];
   if (a > 0) out.push(piece(0, a));
-  out.push(piece(a, b, { link: target }));
+  out.push(piece(a, b, extra));
   if (b < text.length) out.push(piece(b, text.length));
   return out;
+}
+
+function split(frag: Frag, link: PageLink): Frag[] {
+  const target = link.url !== undefined ? { url: link.url } : link.anchor ? { anchor: link.anchor.name } : undefined;
+  return frag.link || !target ? [frag] : cutFrag(frag, link.x0, link.x1, { link: target });
 }
 
 /** Mark the pieces of text that sit under a link rectangle. Splits pieces where a link starts or ends. */

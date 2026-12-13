@@ -1,6 +1,6 @@
 /** Options shared by the Markdown, Excel, CSV and HTML to PDF converters. */
-export type DocSource = "markdown" | "excel" | "csv" | "html" | "pptx" | "text";
-export type DocPaper = "a4" | "letter" | "legal" | "a3";
+export type DocSource = "markdown" | "excel" | "csv" | "html" | "pptx" | "text" | "epub";
+export type DocPaper = "a4" | "letter" | "legal" | "a3" | "a5";
 export type DocMargin = "narrow" | "normal" | "wide";
 export interface CsvSort {
   col: number;
@@ -13,12 +13,12 @@ export interface DocConvertOptions {
   paper: DocPaper;
   landscape: boolean;
   margin: DocMargin;
-  /** Markdown and plain text */
+  /** Markdown, plain text and EPUB */
   font: DocFont;
   fontSize: number;
   toc: boolean;
   numberHeadings: boolean;
-  /** Markdown: line height as a multiple of the normal one */
+  /** Markdown, plain text and EPUB: line height as a multiple of the normal one */
   lineSpacing: number;
   /** Markdown: draw $...$ and $$...$$ as LaTeX math */
   math: boolean;
@@ -56,11 +56,11 @@ export function defaultDocOptions(src: DocSource): DocConvertOptions {
     paper: "a4",
     landscape: table,
     margin: table ? "narrow" : "normal",
-    font: "sans",
+    font: src === "epub" ? "serif" : "sans",
     fontSize: 11,
     toc: false,
     numberHeadings: false,
-    lineSpacing: 1,
+    lineSpacing: src === "epub" ? 1.15 : 1,
     math: true,
     sheets: [],
     // Excel's own print has neither; the clean table layout turns them on

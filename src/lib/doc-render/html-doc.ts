@@ -12,6 +12,8 @@ const isEl = (n: HNode): n is El => "tag" in n;
 export interface HtmlDoc {
   blocks: Block[];
   title?: string;
+  /** anchors that share a paragraph, and the number that paragraph carries */
+  same?: Map<number, number>;
 }
 
 // ---- CSS -------------------------------------------------------------------------------------
@@ -161,6 +163,8 @@ interface Inherit {
   align: Align;
   upper: boolean;
   lower: boolean;
+  /** text-indent, in points */
+  firstLine?: number;
   listType?: string;
 }
 
@@ -276,6 +280,9 @@ function inherit(d: Decls, p: Inherit): Inherit {
     out.upper = tt === "uppercase";
     out.lower = tt === "lowercase";
   }
+  const ti = parseLength(d["text-indent"], out.size);
+  // a share of the page width is not known here, and a negative one hangs outside the text
+  if (ti !== undefined) out.firstLine = /%/.test(d["text-indent"]) || ti < 0 ? 0 : ti;
   const lt = d["list-style-type"] ?? (d["list-style"] ? d["list-style"].split(/\s+/)[0] : undefined);
   if (lt) out.listType = lt;
   return out;
@@ -323,11 +330,35 @@ function decodeData(src: string): { data: Uint8Array; mime: string } | null {
   }
 }
 
+/** What a caller adds when the page comes out of a book rather than standing alone. */
+export interface HtmlDocOptions {
+  /** rules that apply before the page's own */
+  css?: string;
+  size?: number;
+  family?: Family;
+  /** pictures by address, when they are not written into the page */
+  image?: (src: string) => { data: Uint8Array; mime: string } | null;
+  /** turns an address the page links to into one the PDF can use */
+  link?: (href: string) => string | undefined;
+  /** ids something links to, and the anchor number to give the paragraph each is on */
+  ids?: Map<string, number>;
+}
+
 const LINK_OK = /^(https?:|mailto:|tel:)/i;
 
 class Converter {
   out: Block[] = [];
-  constructor(private rules: Rule[]) {}
+  /** ids passed since the last paragraph: they belong to the next one */
+  private passed: number[] = [];
+  /** anchors that share a paragraph with another: first number to the one in use */
+  readonly same = new Map<number, number>();
+  constructor(private rules: Rule[], private opts: HtmlDocOptions = {}) {}
+
+  private pass(n: El) {
+    const id = n.attrs.id ?? (n.tag === "a" ? n.attrs.name : undefined);
+    const anchor = id === undefined ? undefined : this.opts.ids?.get(id);
+    if (anchor !== undefined) this.passed.push(anchor);
+  }
 
   style(i: Inherit, extra?: Partial<InlineStyle>): InlineStyle {
     return {
@@ -353,6 +384,7 @@ class Converter {
         continue;
       }
       if (SKIP.has(n.tag)) continue;
+      this.pass(n);
       const d = computed(n, { rules: this.rules, path });
       if (/^none$/i.test(d.display ?? "")) continue;
       if (n.tag === "br") {
@@ -361,10 +393,12 @@ class Converter {
       }
       if (n.tag === "img") {
         const src = n.attrs.src ?? "";
-        const img = decodeData(src);
+        const img = this.opts.image?.(src) ?? decodeData(src);
         if (img && /^image\/(png|jpe?g|gif|webp|bmp)$/i.test(img.mime)) {
-          const w = parseLength(n.attrs.width ?? d.width, 12);
-          const h = parseLength(n.attrs.height ?? d.height, 12);
+          // a share of the page is not a size of its own: the picture keeps its natural one
+          const length = (v: string | undefined) => (v && /%/.test(v) ? undefined : parseLength(v, 12));
+          const w = length(n.attrs.width ?? d.width);
+          const h = length(n.attrs.height ?? d.height);
           into.push({ kind: "image", data: img.data, mime: img.mime, width: w && h ? w : 0, height: w && h ? h : 0 });
         } else if (n.attrs.alt) {
           into.push({ kind: "text", text: `[image: ${n.attrs.alt}]`, style: this.style(inh, { italic: true, color: "6B7280" }) });
@@ -374,7 +408,10 @@ class Converter {
       let child = inherit(d, inh);
       if (n.tag === "a" && !d.color) child = { ...child, color: undefined };
       let h = href;
-      if (n.tag === "a" && LINK_OK.test(n.attrs.href ?? "")) h = n.attrs.href;
+      if (n.tag === "a" && n.attrs.href) {
+        if (LINK_OK.test(n.attrs.href)) h = n.attrs.href;
+        else h = this.opts.link?.(n.attrs.href) ?? h;
+      }
       const extra: Partial<InlineStyle> = {};
       if (n.tag === "sup") extra.script = "sup";
       if (n.tag === "sub") extra.script = "sub";
@@ -393,6 +430,12 @@ class Converter {
     while (inl[inl.length - 1]?.kind === "br") inl.pop();
     if (!inl.some((i) => i.kind === "image" || (i.kind === "text" && /\S/.test(i.text)))) return null;
     const p: Para = { kind: "para", inlines: inl, align: inh.align, heading: 0, indent: 0, ...over };
+    if (inh.firstLine && !p.heading) p.firstLine = inh.firstLine;
+    if (this.passed.length) {
+      p.anchor = this.passed[0];
+      for (const a of this.passed) this.same.set(a, p.anchor);
+      this.passed = [];
+    }
     const mt = parseLength(d["margin-top"] ?? d.margin?.split(/\s+/)[0], inh.size);
     const mb = parseLength(d["margin-bottom"] ?? (d.margin ? d.margin.split(/\s+/)[d.margin.split(/\s+/).length > 2 ? 2 : 0] : undefined), inh.size);
     if (mt !== undefined || mb !== undefined) p.spacing = { ...p.spacing, ...(mt !== undefined ? { before: Math.max(0, mt) } : {}), ...(mb !== undefined ? { after: Math.max(0, mb) } : {}) };
@@ -442,6 +485,7 @@ class Converter {
   element(n: El, parent: Inherit, path: El[], parentBox: Box | undefined, level: number): Block[] {
     const d = computed(n, { rules: this.rules, path });
     if (/^none$/i.test(d.display ?? "")) return [];
+    this.pass(n);
     const inh = inherit(d, parent);
     const box = n.tag === "table" ? parentBox : boxOf(d, parentBox);
     const here = [...path, n];
@@ -528,6 +572,7 @@ class Converter {
       if (!isEl(li) || li.tag !== "li") continue;
       const d = computed(li, { rules: this.rules, path });
       if (/^none$/i.test(d.display ?? "")) continue;
+      this.pass(li);
       const lin = inherit(d, inh);
       const lt = (lin.listType ?? "").toLowerCase();
       const value = Number(li.attrs.value);
@@ -638,7 +683,7 @@ function collect(nodes: HNode[], tag: string, out: El[] = []): El[] {
   return out;
 }
 
-export async function htmlToDoc(html: string): Promise<HtmlDoc> {
+export async function htmlToDoc(html: string, opts: HtmlDocOptions = {}): Promise<HtmlDoc> {
   // the parser has no raw-text mode, so lift <style>/<script> bodies out first
   const styles: string[] = [];
   const cleaned = html
@@ -652,9 +697,9 @@ export async function htmlToDoc(html: string): Promise<HtmlDoc> {
   const title = collect(tree, "title")[0];
   const body = collect(tree, "body")[0];
   const root = body ? body.children : tree;
-  const rules = parseStylesheet(styles.join("\n"));
-  const conv = new Converter(rules);
-  const base: Inherit = { size: 12, bold: false, italic: false, underline: false, strike: false, family: "sans", align: "left", upper: false, lower: false };
+  const rules = parseStylesheet([opts.css ?? "", ...styles].join("\n"));
+  const conv = new Converter(rules, opts);
+  const base: Inherit = { size: opts.size ?? 12, bold: false, italic: false, underline: false, strike: false, family: opts.family ?? "sans", align: "left", upper: false, lower: false };
   let start = base;
   let bodyBox: Box | undefined;
   const bodyPath: El[] = [];
@@ -665,5 +710,5 @@ export async function htmlToDoc(html: string): Promise<HtmlDoc> {
     bodyPath.push(body);
   }
   const blocks = conv.blocks(root, start, bodyPath, bodyBox);
-  return { blocks, title: title ? textOf(title).trim() : undefined };
+  return { blocks, title: title ? textOf(title).trim() : undefined, same: conv.same };
 }

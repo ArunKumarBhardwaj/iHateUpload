@@ -63,3 +63,23 @@ test("the same font id gives the same answer every time", async () => {
   expect(collector.add(font.id, font)).toBe(first);
   expect(collector.fonts().length).toBe(1);
 });
+
+test("a Type1C (CFF) font from the PDF is converted to TrueType outlines and embedded under its family", async () => {
+  const collector = new FontCollector();
+  for (const f of await fontsOf(fixture("fonts-cff"))) expect(collector.add(f.id, f)).toBe("Source Serif 4");
+  const fonts = collector.fonts();
+  expect(fonts.map((f) => `${f.family}${f.bold ? " bold" : ""}`).sort()).toEqual(["Source Serif 4", "Source Serif 4 bold"]);
+  for (const f of fonts) {
+    const sfnt = readSfnt(f.data)!;
+    expect(sfnt.flavor).toBe(0x00010000);
+    expect(sfnt.tables.has("glyf")).toBe(true);
+    expect(sfnt.tables.has("CFF ")).toBe(false);
+    expect(unicodeMap(sfnt.tables.get("cmap")).has("S".charCodeAt(0))).toBe(true);
+  }
+});
+
+test("TrueType fonts from pdf-lib embed under their family name too", async () => {
+  const collector = new FontCollector();
+  for (const f of await fontsOf(fixture("fonts-ttf"))) expect(collector.add(f.id, f)).toBe("PT Serif");
+  expect(collector.fonts().map((f) => f.bold).sort()).toEqual([false, true]);
+});

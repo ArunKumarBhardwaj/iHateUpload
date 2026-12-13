@@ -35,6 +35,6 @@ Shipped 2026-12-12, 45 tools (18 of them video and audio). Their defaults were r
 |---|---|
 | Recorders, tone and noise makers, spectrogram and waveform viewers | Skipped on purpose: they take no file or give none back |
 | Media tools in Safari, Firefox and on phones | Not tested yet. Firefox has no AAC encoder, so MP4 sound is saved as Opus there |
-| Favourites and recent files | ihatepdf.cv has these too |
+| Recent files | Skipped on purpose: we keep no list of files. Starred and recent tools were added 2026-12-13 |
 | AVIF output | No browser writes AVIF from a canvas in every engine |
 | Calculators, text and developer utilities | Skipped on purpose: they take no files, so "no upload" means nothing there |

@@ -72,6 +72,8 @@ export interface Para {
   title?: boolean;
   /** extra left indent in points (non-list paragraphs) */
   indent: number;
+  /** how far the first line starts further in, in points */
+  firstLine?: number;
   marker?: { label: string; level: number; base?: number; step?: number };
   spacing?: Spacing;
   base?: ParaBase;

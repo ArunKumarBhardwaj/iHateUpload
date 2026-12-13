@@ -261,10 +261,11 @@ interface Line {
   hardBreak: boolean;
 }
 
-function breakLines(atoms: Atom[], avail: number, ctx: Ctx): Line[] {
+/** `first` is the part of the first line that stays empty. */
+function breakLines(atoms: Atom[], avail: number, ctx: Ctx, first = 0): Line[] {
   const lines: Line[] = [];
   let cur: Atom[] = [];
-  let width = 0;
+  let width = first;
   const finish = (hard: boolean) => {
     while (cur.length && cur[cur.length - 1].k === "s") {
       width -= (cur.pop() as Atom & { w: number }).w;
@@ -453,7 +454,8 @@ function paraItems(p: Para, width: number, ctx: Ctx): Item[] {
   const avail = Math.max(20, width - textX - (p.box ? BOX_PAD : 0));
   if (p.oneLine && (p.fit === "hash" || p.fit === "round" || p.repeat)) p = fitSpreadsheetText(p, avail, ctx);
   let atoms = atomise(p, ctx, avail);
-  let lines = breakLines(atoms, avail * (1 + (p.slack ?? 0)), ctx);
+  const first = p.firstLine && !p.marker && (p.align === "left" || p.align === "justify") ? Math.min(p.firstLine, avail * 0.4) : 0;
+  let lines = breakLines(atoms, avail * (1 + (p.slack ?? 0)), ctx, first);
   const size = baseSizeOf(p);
   if (p.oneLine && lines.length > 1 && !atoms.some((a) => a.k === "br")) {
     const natural = breakLines(atoms, Number.POSITIVE_INFINITY, ctx)[0]?.width ?? 0;
@@ -490,7 +492,7 @@ function paraItems(p: Para, width: number, ctx: Ctx): Item[] {
       lines = [{ atoms: kept, width: Math.max(0, w), hardBreak: false }];
     }
   }
-  const items = lines.map((l, i) => lineItem(l, textX, avail, p.align, i === lines.length - 1, size, ctx, p.spacing?.line));
+  const items = lines.map((l, i) => lineItem(l, i === 0 ? textX + first : textX, avail, p.align, i === lines.length - 1, size, ctx, p.spacing?.line));
 
   if (p.marker?.label && items.length) {
     const first = atoms.find((a) => a.k === "w") as Extract<Atom, { k: "w" }> | undefined;

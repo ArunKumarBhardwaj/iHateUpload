@@ -31,6 +31,7 @@ export type ToolId =
   | "pdf-to-pptx"
   | "pdf-to-html"
   | "pdf-to-markdown"
+  | "pdf-to-epub"
   | "pdf-to-excel"
   | "watermark-pdf"
   | "page-numbers"
@@ -47,6 +48,7 @@ export type ToolId =
   | "markdown-to-pdf"
   | "csv-to-pdf"
   | "html-to-pdf"
+  | "epub-to-pdf"
   | "scan-to-pdf"
   | "strip-metadata"
   | "edit-metadata"
@@ -144,6 +146,7 @@ export type ToolDefinition = {
     | "excel-to-pdf"
     | "csv-to-pdf"
     | "html-to-pdf"
+    | "epub-to-pdf"
     | "pptx-to-pdf"
     | "password"
     | "password-confirm"
@@ -155,6 +158,7 @@ export type ToolDefinition = {
     | "pdf-to-pptx"
     | "pdf-to-html"
     | "pdf-to-markdown"
+    | "pdf-to-epub"
     | "pdf-to-excel"
     | "organize"
     | "resize"
@@ -408,6 +412,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "pdf",
     ui: "pdf-to-markdown",
+  },
+  {
+    id: "pdf-to-epub",
+    slug: "pdf-to-epub",
+    title: "PDF to EPUB",
+    shortTitle: "PDF → EPUB",
+    description:
+      "Turn a PDF into an e-book whose text fits any screen: chapters, a contents list, pictures and a cover. For Apple Books, Kobo and Kindle.",
+    accept: "application/pdf,.pdf",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to EPUB",
+    seoTitle: "PDF to EPUB Converter Free — Chapters and Cover, No Upload",
+    seoDescription:
+      "Convert PDF to EPUB online free. Headings become chapters with a contents list, text reflows on any e-reader, scans are read with OCR. Runs in your browser — no upload, no sign-up.",
+    seoHowTo: [
+      "Drop one or more PDF files into the workspace.",
+      "Set the title and author if the PDF has none, and pick the pages.",
+      "Click Convert to EPUB, then open the book in your reading app or send it to your e-reader.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "pdf-to-epub",
   },
   {
     id: "pdf-to-excel",
@@ -1423,6 +1450,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "pdf",
     ui: "html-to-pdf",
+  },
+  {
+    id: "epub-to-pdf",
+    slug: "epub-to-pdf",
+    title: "EPUB to PDF",
+    shortTitle: "EPUB → PDF",
+    description:
+      "Turn an e-book into a PDF to print or mark up. Keeps its chapters as bookmarks, its pictures, styles and inner links.",
+    accept: ".epub,application/epub+zip",
+    multiple: true,
+    ordered: true,
+    actionLabel: "Create PDF",
+    seoTitle: "EPUB to PDF Converter Free — Bookmarks Kept, No Upload",
+    seoDescription:
+      "Convert EPUB e-books to PDF online free. Pick the paper, typeface and text size; chapters become bookmarks and links keep working. Runs in your browser — no upload, no sign-up.",
+    seoHowTo: [
+      "Choose one or more .epub files from this device.",
+      "Pick the paper, margins, typeface and text size.",
+      "Click Create PDF and download it.",
+    ],
+    showInNav: true,
+    kind: "pdf",
+    ui: "epub-to-pdf",
   },
   {
     id: "scan-to-pdf",

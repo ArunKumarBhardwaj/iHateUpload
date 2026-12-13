@@ -237,6 +237,17 @@ export type ToolOptions =
       range: string;
     }
   | {
+      kind: "pdf-to-epub";
+      /** Empty takes the PDF's own. */
+      title: string;
+      author: string;
+      /** The first page as the book's cover. */
+      cover: boolean;
+      language: string;
+      /** Empty or "all" converts every page. */
+      range: string;
+    }
+  | {
       kind: "pdf-to-excel";
       layout: PdfToExcelLayout;
       /** Excel workbook, or one CSV per sheet. */
@@ -825,6 +836,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "convert-doc", ...defaultDocOptions("csv") };
     case "html-to-pdf":
       return { kind: "convert-doc", ...defaultDocOptions("html") };
+    case "epub-to-pdf":
+      return { kind: "convert-doc", ...defaultDocOptions("epub") };
     case "pptx-to-pdf":
       return { kind: "convert-doc", ...defaultDocOptions("pptx") };
     case "password":
@@ -874,6 +887,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "pdf-to-html", mode: "reflow", output: "html", language: "eng", range: "" };
     case "pdf-to-markdown":
       return { kind: "pdf-to-markdown", output: "md", language: "eng", range: "" };
+    case "pdf-to-epub":
+      return { kind: "pdf-to-epub", title: "", author: "", cover: true, language: "eng", range: "" };
     case "pdf-to-pptx":
       return { kind: "pdf-to-pptx", mode: "editable", size: "match", language: "eng", range: "" };
     case "pdf-to-excel":
@@ -1137,6 +1152,7 @@ export function optionsReady(
     case "pdf-to-pptx":
     case "pdf-to-html":
     case "pdf-to-markdown":
+    case "pdf-to-epub":
     case "pdf-to-pdfa":
     case "photo-metadata":
     case "booklet":

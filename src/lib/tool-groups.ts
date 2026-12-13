@@ -37,13 +37,14 @@ export const TOOL_GROUPS: {
       "markdown-to-pdf",
       "csv-to-pdf",
       "html-to-pdf",
+      "epub-to-pdf",
       "text-to-pdf",
     ],
   },
   {
     id: "from-pdf",
     title: "Convert from PDF",
-    description: "Turn a PDF into images, Word, Excel, PowerPoint or a web page.",
+    description: "Turn a PDF into images, Word, Excel, PowerPoint, a web page or an e-book.",
     tools: [
       "pdf-to-jpg",
       "pdf-to-png",
@@ -54,6 +55,7 @@ export const TOOL_GROUPS: {
       "pdf-to-excel",
       "pdf-to-html",
       "pdf-to-markdown",
+      "pdf-to-epub",
       "pdf-to-zip",
       "pdf-to-pdfa",
       "extract-images",

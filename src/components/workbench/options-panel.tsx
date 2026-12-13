@@ -252,6 +252,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return options.mode === "own"
         ? "The PDF stays here. Its page text goes from this tab straight to Google Gemini with your key; our server sees nothing. Every figure in the summary is checked against the PDF."
         : "The PDF stays here. Its page text goes through our server to Google Gemini. Every figure in the summary is checked against the PDF, and each point names its pages.";
+    case "pdf-to-epub":
+      return "Text reflows to fit any screen. Each main heading starts a chapter, and headers, footers and page numbers are dropped. Scans are read with OCR.";
     case "pdf-to-markdown":
       return options.output === "zip"
         ? "index.md plus an images folder, linked from the text. Headings, lists, tables and links come through; scans are read with OCR."
@@ -903,6 +905,45 @@ export function OptionsPanel({
               autoComplete="off"
             />
           </Field>
+        </div>
+      );
+
+    case "pdf-to-epub":
+      return (
+        <div className="space-y-4">
+          {files && files.length > 1 ? null : (
+            <Field label="Title" htmlFor="epub-title">
+              <Input id="epub-title" value={options.title} disabled={disabled} onChange={(e) => onOptions({ ...options, title: e.target.value })} placeholder="The PDF's own title" autoComplete="off" />
+            </Field>
+          )}
+          <Field label="Author" htmlFor="epub-author">
+            <Input id="epub-author" value={options.author} disabled={disabled} onChange={(e) => onOptions({ ...options, author: e.target.value })} placeholder="The PDF's own author" autoComplete="off" />
+          </Field>
+          <Field label="Pages" htmlFor="epub-range">
+            <Input id="epub-range" value={options.range} disabled={disabled} onChange={(e) => onOptions({ ...options, range: e.target.value })} placeholder="All pages, or e.g. 1-3, 7" inputMode="text" autoComplete="off" />
+          </Field>
+          <label className="flex items-start gap-2 text-sm text-ink">
+            <input type="checkbox" className="mt-0.5 size-4" checked={options.cover} disabled={disabled} onChange={(e) => onOptions({ ...options, cover: e.target.checked })} />
+            <span>Use the first page as the cover</span>
+          </label>
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-ink">Language of scanned pages</p>
+            <div className="flex flex-wrap gap-2">
+              {OCR_LANGUAGES.map((language) => (
+                <Button
+                  key={language.id}
+                  type="button"
+                  size="sm"
+                  className={OPTION_BUTTON}
+                  variant={options.language === language.id ? "default" : "outline"}
+                  disabled={disabled}
+                  onClick={() => onOptions({ ...options, language: language.id })}
+                >
+                  {language.title}
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
       );
 

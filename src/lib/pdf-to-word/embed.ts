@@ -1,6 +1,7 @@
+import { cffToTrueType } from "./cff";
 import type { FontFile } from "./model";
 import { familyName, stripSubset } from "./fonts";
-import { mayEmbed, mergeSubsets, readSfnt, retarget, TRUETYPE, unicodeMap, withoutPrivateCopies, type Sfnt } from "./sfnt";
+import { mayEmbed, mergeSubsets, OTTO, readSfnt, retarget, TRUETYPE, unicodeMap, withoutPrivateCopies, type Sfnt } from "./sfnt";
 
 /** A font file ready for the docx: renamed to the family the runs use, in the face it stands for. */
 export type EmbeddedFont = FontFile;
@@ -32,8 +33,11 @@ export class FontCollector {
     if (!data) return null;
     // A name without a subset tag and a reader's own font means pdf.js stood in its own copy.
     if (stripSubset(name) === name && READER_FONTS.test(name)) return null;
-    const font = readSfnt(data);
-    if (!font || font.flavor !== TRUETYPE || !mayEmbed(font.tables)) return null;
+    let font = readSfnt(data);
+    if (!font || !mayEmbed(font.tables)) return null;
+    // PostScript outlines are redrawn as TrueType ones, which is what Word can embed.
+    if (font.flavor === OTTO) font = cffToTrueType(font);
+    if (!font || font.flavor !== TRUETYPE) return null;
     if (!withoutPrivateCopies(unicodeMap(font.tables.get("cmap"))).size) return null;
     const family = embedFamily(name);
     if (!family) return null;

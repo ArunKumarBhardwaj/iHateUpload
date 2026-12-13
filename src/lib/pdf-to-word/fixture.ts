@@ -265,3 +265,34 @@ export async function makeShapesPdf(): Promise<Uint8Array> {
   page.drawText("Caption: four shapes drawn as vectors.", { x: 72, y: 480, size: 12, font });
   return doc.save();
 }
+
+/** A page reviewers marked up: a commented highlight with a reply, a silent underline, a margin note, a strike and a box. */
+export async function makeReviewedPdf(): Promise<Uint8Array> {
+  const { PDFHexString, PDFString } = await import("@cantoo/pdf-lib");
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const page = doc.addPage([612, 792]);
+  const lines = ["The delivery date is the first of May for all sites.", "Payment follows within thirty days of the invoice."];
+  page.drawText(lines[0], { x: 72, y: 700, size: 12, font });
+  page.drawText(lines[1], { x: 72, y: 640, size: 12, font });
+  page.drawText("The last paragraph has nothing to say.", { x: 72, y: 580, size: 12, font });
+  const at = (text: string, words: string) => {
+    const x = 72 + font.widthOfTextAtSize(text.slice(0, text.indexOf(words)), 12);
+    return [x, x + font.widthOfTextAtSize(words, 12)];
+  };
+  const add = (subtype: string, [x0, x1]: number[], y: number, extra: Record<string, unknown> = {}) => {
+    const [bottom, top] = [y - 3, y + 11];
+    const quads = /Highlight|Underline|StrikeOut/.test(subtype) ? { QuadPoints: [x0, top, x1, top, x0, bottom, x1, bottom] } : {};
+    const ref = doc.context.register(doc.context.obj({ Type: "Annot", Subtype: subtype, Rect: [x0, bottom, x1, top], F: 4, ...quads, ...extra } as never));
+    page.node.addAnnot(ref);
+    return ref;
+  };
+  const words = (author: string, text: string) => ({ T: PDFString.of(author), Contents: PDFHexString.fromText(text), CreationDate: PDFString.of("D:20261201093000Z") });
+  const first = add("Highlight", at(lines[0], "first of May"), 700, { C: [1, 0.8, 0.2], ...words("Asha Rao", "Is this fixed? <ask> Sam & Co") });
+  add("Text", at(lines[0], "first of May"), 700, { IRT: first, RT: "R", ...words("Sam Lee", "Yes.\nSigned off — ठीक है") });
+  add("Underline", at(lines[1], "thirty days"), 640);
+  add("StrikeOut", at(lines[1], "invoice"), 640, words("Sam Lee", "Say bill"));
+  add("Square", at(lines[1], "Payment"), 640, words("Asha Rao", "Boxed"));
+  add("Text", [560, 580], 585, words("Asha Rao", "Margin note"));
+  return doc.save();
+}

@@ -89,7 +89,7 @@ function scriptLang(text: string): string | undefined {
   return undefined;
 }
 
-const plain = (runs: Run[]) => runs.map((r) => (r.tab ? " " : r.text)).join("");
+export const plain = (runs: Run[]) => runs.map((r) => (r.tab ? " " : r.text)).join("");
 
 function paragraphLang(p: ParagraphBlock): string | undefined {
   const tagged = p.runs.find((r) => r.lang && /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(r.lang))?.lang;
@@ -477,8 +477,21 @@ function reflowBlocks(blocks: Block[], env: HtmlEnv, opts: InlineOptions): strin
   return out.filter(Boolean).join("\n");
 }
 
-function allParagraphs(blocks: Block[]): ParagraphBlock[] {
+export function allParagraphs(blocks: Block[]): ParagraphBlock[] {
   return blocks.flatMap((b) => (b.type === "p" ? [b] : b.type === "table" ? b.rows.flatMap((r) => r.flatMap((c) => c.paragraphs)) : []));
+}
+
+/** The pieces a book is made of: the document's language and title, and any run of blocks as HTML. */
+export function reflowParts(model: DocModel, name: string) {
+  const paragraphs = allParagraphs(model.sections.flatMap((s) => s.blocks));
+  const { lang, dir } = documentLang(paragraphs);
+  const opts: InlineOptions = { exact: false, anchors: collectAnchors(paragraphs), docLang: lang };
+  return {
+    lang,
+    dir,
+    title: pickTitle(model, name, paragraphs),
+    html: (blocks: Block[], env: HtmlEnv) => reflowBlocks(blocks, env, opts),
+  };
 }
 
 export function writeReflowHtml(model: DocModel, _media: Record<string, MediaFile>, env: HtmlEnv): string {

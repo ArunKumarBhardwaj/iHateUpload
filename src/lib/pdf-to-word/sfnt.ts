@@ -299,6 +299,9 @@ export function mayEmbed(tables: Tables): boolean {
   return (f & 0x0002) === 0 && (f & 0x0004) === 0;
 }
 
+/** The single-spaced line height the layout step assumes, in ems. */
+export const LINE_HEIGHT = 1.15;
+
 /** Marks a font file as the regular/bold/italic face of `family` (name, OS/2 selection bits, head style bits). */
 export function retarget(font: Sfnt, family: string, style: FontStyle, cmap: Map<number, number>): Uint8Array {
   const tables = new Map(font.tables);
@@ -311,10 +314,35 @@ export function retarget(font: Sfnt, family: string, style: FontStyle, cmap: Map
     v.setUint16(44, (style.bold ? 1 : 0) | (style.italic ? 2 : 0));
     tables.set("head", h);
   }
+  // Line spacing in the document is worked out for a font whose lines are LINE_HEIGHT em apart, as in
+  // Arial and Times, so the font is given that height, split above and below as its own was.
+  const upem = head && head.length >= 20 ? u16(head, 18) : 0;
+  const hhea = tables.get("hhea");
+  let above = 0;
+  let below = 0;
+  if (upem && hhea && hhea.length >= 10) {
+    const h = hhea.slice();
+    const v = new DataView(h.buffer);
+    const [up, down] = [Math.max(0, v.getInt16(4)), Math.max(0, -v.getInt16(6))];
+    const share = up + down > 0 ? up / (up + down) : 0.8;
+    above = Math.round(LINE_HEIGHT * upem * share);
+    below = Math.round(LINE_HEIGHT * upem) - above;
+    v.setInt16(4, above);
+    v.setInt16(6, -below);
+    v.setInt16(8, 0);
+    tables.set("hhea", h);
+  }
   const os2 = tables.get("OS/2");
   if (os2 && os2.length >= 64) {
     const o = os2.slice();
     const v = new DataView(o.buffer);
+    if (above && o.length >= 78) {
+      v.setInt16(68, above);
+      v.setInt16(70, -below);
+      v.setInt16(72, 0);
+      v.setUint16(74, above);
+      v.setUint16(76, below);
+    }
     v.setUint16(4, style.bold ? 700 : 400);
     // fsSelection: bit 0 italic, bit 5 bold, bit 6 regular; keep the rest.
     let sel = v.getUint16(62) & ~(1 | 32 | 64);

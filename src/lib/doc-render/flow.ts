@@ -19,6 +19,7 @@ export interface FlowOptions extends EngineOptions {
   /** Called after each layout with the laid-out pages; mutate blocks and return true to lay out again. */
   refine?: (pages: LaidOutPage[]) => boolean;
   title?: string;
+  author?: string;
 }
 
 export interface FlowResult {
@@ -32,6 +33,7 @@ export const PAPER: Record<string, { width: number; height: number }> = {
   letter: { width: 612, height: 792 },
   legal: { width: 612, height: 1008 },
   a3: { width: 841.89, height: 1190.55 },
+  a5: { width: 419.53, height: 595.28 },
 };
 
 /** Page spec from a paper name, orientation and a margin in points. */
@@ -65,6 +67,7 @@ export async function renderSections(sections: FlowSection[], opts: FlowOptions 
   doc.setProducer("iHateUpload");
   doc.setCreator("iHateUpload");
   if (opts.title) doc.setTitle(opts.title);
+  if (opts.author) doc.setAuthor(opts.author);
   const images = await embedBlockImages(doc, sections.flatMap((s) => s.blocks), opts, warnings);
   const now = new Date();
   const first = sections[0]?.spec ?? { width: 595.28, height: 841.89 };

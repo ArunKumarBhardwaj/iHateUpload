@@ -1,8 +1,10 @@
 import JSZip from "jszip";
 
+import { paragraphsOf } from "./layout";
 import { obfuscate } from "./sfnt";
 import type {
   Block,
+  DocComment,
   DocModel,
   ExactItem,
   ExactPage,
@@ -33,7 +35,60 @@ function esc(text: string): string {
 }
 
 /** What the paragraph writers need from the package: hyperlink relationships and bookmark ids. */
-type Ctx = { linkRel?: (url: string) => string; bookmarkId: () => number; shapeId?: () => number };
+type Ctx = {
+  linkRel?: (url: string) => string;
+  bookmarkId: () => number;
+  shapeId?: () => number;
+  /** Comments that begin before, or end after, a run. */
+  commentsAt?: Map<Run, { starts: number[]; ends: number[] }>;
+};
+
+const commentStart = (id: number) => `<w:commentRangeStart w:id="${id}"/>`;
+const commentEnd = (id: number) => `<w:commentRangeEnd w:id="${id}"/><w:r><w:commentReference w:id="${id}"/></w:r>`;
+
+/** A comment covers everything from the first run that names it to the last, even across paragraphs. */
+function commentRanges(model: DocModel): Map<Run, { starts: number[]; ends: number[] }> {
+  const spans = new Map<number, { first: Run; last: Run }>();
+  for (const section of model.sections) {
+    for (const p of paragraphsOf(section.blocks)) {
+      for (const run of p.runs) {
+        for (const id of run.comments ?? []) {
+          const span = spans.get(id);
+          if (span) span.last = run;
+          else spans.set(id, { first: run, last: run });
+        }
+      }
+    }
+  }
+  const out = new Map<Run, { starts: number[]; ends: number[] }>();
+  const at = (run: Run) => out.get(run) ?? out.set(run, { starts: [], ends: [] }).get(run)!;
+  for (const [id, { first, last }] of spans) {
+    at(first).starts.push(id);
+    at(last).ends.push(id);
+  }
+  return out;
+}
+
+const paraId = (id: number) => (0x10000000 + id).toString(16).toUpperCase();
+
+function commentXml(c: DocComment): string {
+  const lines = c.text.split("\n");
+  const initials = c.author.split(/\s+/).map((w) => [...w][0] ?? "").join("").slice(0, 3).toUpperCase();
+  const body = lines
+    .map((line, i) => {
+      const mark = i === 0 ? "<w:r><w:annotationRef/></w:r>" : "";
+      // Replies find their thread through the comment's last paragraph.
+      const id = i === lines.length - 1 ? ` w14:paraId="${paraId(c.id)}"` : "";
+      return `<w:p${id}>${mark}<w:r><w:t xml:space="preserve">${esc(line)}</w:t></w:r></w:p>`;
+    })
+    .join("");
+  const date = c.date ? ` w:date="${c.date}"` : "";
+  return `<w:comment w:id="${c.id}" w:author="${esc(c.author)}"${date} w:initials="${esc(initials)}">${body}</w:comment>`;
+}
+
+const COMMENT_NS =
+  'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" ' +
+  'xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14 w15"';
 
 const colorFill = (hex: string | undefined, alpha: number | undefined) => {
   if (!hex) return "<a:noFill/>";
@@ -184,18 +239,22 @@ function paragraphProps(p: ParagraphBlock, sectPr = ""): string {
 /** Runs in order, with neighbours that share a link gathered under one hyperlink. */
 function runsXml(runs: Run[], ctx: Ctx): string {
   const out: string[] = [];
+  const one = (run: Run) => {
+    const marks = ctx.commentsAt?.get(run);
+    return marks ? marks.starts.map(commentStart).join("") + runXml(run) + marks.ends.map(commentEnd).join("") : runXml(run);
+  };
   for (let i = 0; i < runs.length; ) {
     const link = runs[i].link;
     const rId = link && "url" in link ? ctx.linkRel?.(link.url) : undefined;
     const target = link && (rId || ("anchor" in link && link.anchor)) ? link : undefined;
     if (!target) {
-      out.push(runXml(runs[i++]));
+      out.push(one(runs[i++]));
       continue;
     }
     const group: Run[] = [];
     while (i < runs.length && JSON.stringify(runs[i].link) === JSON.stringify(link)) group.push(runs[i++]);
     const attr = "url" in target ? `r:id="${rId}"` : `w:anchor="${esc(target.anchor)}"`;
-    out.push(`<w:hyperlink ${attr} w:history="1">${group.map(runXml).join("")}</w:hyperlink>`);
+    out.push(`<w:hyperlink ${attr} w:history="1">${group.map(one).join("")}</w:hyperlink>`);
   }
   return out.join("");
 }
@@ -206,7 +265,9 @@ function paragraphXml(p: ParagraphBlock, ctx: Ctx, sectPr = ""): string {
   const starts = marks.map((m) => `<w:bookmarkStart w:id="${m.id}" w:name="${esc(m.name)}"/>`).join("");
   const ends = marks.map((m) => `<w:bookmarkEnd w:id="${m.id}"/>`).join("");
   const shapes = (p.shapes ?? []).map((sh) => shapeXml(sh, ctx.shapeId?.() ?? 1)).join("");
-  return `<w:p>${paragraphProps(p, sectPr)}${colBreak}${starts}${shapes}${runsXml(p.runs, ctx)}${ends}</w:p>`;
+  const noted = ctx.commentsAt ? (p.comments ?? []) : [];
+  const text = noted.map(commentStart).join("") + runsXml(p.runs, ctx) + noted.map(commentEnd).join("");
+  return `<w:p>${paragraphProps(p, sectPr)}${colBreak}${starts}${shapes}${text}${ends}</w:p>`;
 }
 
 const BORDER = '<w:{side} w:val="single" w:sz="4" w:space="0" w:color="{color}"/>';
@@ -362,8 +423,9 @@ function carrierXml(page: ExactPage, lead: string, sect: string, ctx: Ctx, draw:
   const id = () => ctx.shapeId?.() ?? 1;
   const shapes = page.shapes.map((sh) => shapeXml(sh, id(), Z.shape)).join("");
   const items = page.items.map((it) => draw(it, id())).join("");
+  const noted = page.comments ?? [];
   const spacing = '<w:spacing w:before="0" w:after="0" w:line="10" w:lineRule="auto"/>';
-  return `<w:p><w:pPr>${spacing}${sect}</w:pPr>${lead}${shapes}${items}</w:p>`;
+  return `<w:p><w:pPr>${spacing}${sect}</w:pPr>${lead}${noted.map(commentStart).join("")}${shapes}${items}${noted.map(commentEnd).join("")}</w:p>`;
 }
 
 /** Columns scaled to the text width the section really has, equal when they are close to it. */
@@ -536,6 +598,7 @@ export async function writeDocx(
   const ctx: Ctx = {
     bookmarkId: plain.bookmarkId,
     shapeId: () => ++shapeIds,
+    commentsAt: commentRanges(model),
     linkRel: (url) => {
       let id = linkIds.get(url);
       if (!id) {
@@ -650,6 +713,15 @@ export async function writeDocx(
     if (last) body.push(sect);
   });
 
+  if (model.comments?.length) {
+    const type = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments";
+    rels.push(`<Relationship Id="${next()}" Type="${type}" Target="comments.xml"/>`);
+    rels.push(`<Relationship Id="${next()}" Type="http://schemas.microsoft.com/office/2011/relationships/commentsExtended" Target="commentsExtended.xml"/>`);
+    zip.file("word/comments.xml", `${XML_HEAD}<w:comments ${COMMENT_NS}>${model.comments.map(commentXml).join("")}</w:comments>`);
+    const threads = model.comments.map((c) => `<w15:commentEx w15:paraId="${paraId(c.id)}"${c.replyTo ? ` w15:paraIdParent="${paraId(c.replyTo)}"` : ""} w15:done="0"/>`);
+    zip.file("word/commentsExtended.xml", `${XML_HEAD}<w15:commentsEx ${COMMENT_NS}>${threads.join("")}</w15:commentsEx>`);
+  }
+
   if (model.fonts?.length) {
     const families = new Map<string, NonNullable<DocModel["fonts"]>>();
     for (const f of model.fonts) (families.get(f.family) ?? families.set(f.family, []).get(f.family)!).push(f);
@@ -697,6 +769,10 @@ export async function writeDocx(
     ["/docProps/app.xml", "application/vnd.openxmlformats-officedocument.extended-properties+xml"],
   ];
   if (model.fonts?.length) overrides.push(["/word/fontTable.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"]);
+  if (model.comments?.length) {
+    overrides.push(["/word/comments.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml"]);
+    overrides.push(["/word/commentsExtended.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtended+xml"]);
+  }
   if (model.header.length) overrides.push(["/word/header1.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"]);
   if (model.footer.length) overrides.push(["/word/footer1.xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"]);
   zip.file(

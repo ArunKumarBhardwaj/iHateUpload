@@ -42,6 +42,8 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "pdf-to-pptx": ["pptx-to-pdf"],
   "pdf-to-html": ["html-to-pdf"],
   "pdf-to-markdown": ["markdown-to-pdf"],
+  "pdf-to-epub": ["epub-to-pdf"],
+  "epub-to-pdf": ["compress-pdf", "n-up", "protect-pdf"],
   "translate-pdf": ["compress-pdf", "pdf-to-word"],
   "summarize-pdf": ["ask-pdf", "translate-pdf"],
   "ocr-pdf": ["extract-text", "compress-pdf", "protect-pdf"],

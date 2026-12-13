@@ -26,11 +26,11 @@ ihatepdf.cv is the rival that matters most: like us it processes files in the br
 | | Count |
 |---|---|
 | ✅ We are better (measured) | 38 rows |
-| 🟰 Equal (measured) | 22 rows |
+| 🟰 Equal (measured) | 24 rows |
 | ⚠️ They are better | 0 rows |
-| ❔ Shared, not compared yet | 7 rows |
+| ❔ Shared, not compared yet | 10 rows |
 | ➕ Only we have | 63 tools (section 3) |
-| ❌ Only they have | 10 gap rows (section 4) + 3 platform/feature gaps (sections 1–2) |
+| ❌ Only they have | 8 gap rows (section 4) + 1 platform/feature gap (sections 1–2) |
 
 Biggest wins: Compress PDF, PDF to Word (editable), page speed, accessibility, privacy hygiene, all image tools.
 Biggest gaps: on-device AI, blog content (113 posts vs none).
@@ -54,7 +54,7 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | On-device AI (speech-to-text, text-to-speech, summaries) | None | Whisper, Kokoro TTS, DistilBART via transformers.js | ❌ | Bundle teardown, 2026-10-12 |
 | Homepage: drop a file, get matching tools | Yes | No ("open a tool first") | ➕ | Our `home-drop.tsx`; their homepage text, 2026-10-12 |
 | Search with Cmd/Ctrl+K | Yes | Yes | 🟰 | Both sites, 2026-10-13 |
-| Recent files / starred tools | No | Yes (IndexedDB, localStorage) | ❌ | REA storage capture, 2026-10-12 |
+| Recent / starred tools | "Yours" tab on the home page: starred tools, then the last 8 used; names only, in localStorage, with a clear button. No recent files on purpose: the site promises that no list of files is kept | Yes, recent files too (IndexedDB, localStorage) | 🟰 | REA storage capture, 2026-10-12; ours in real Chrome, 2026-12-13 |
 | Workflows (chain steps) + batch | /tools/workflow: up to 12 steps from 41 allowed tools, any number of files, merge/split aware, per-file progress and failure isolation, ZIP, 8 presets, saved in browser, share link without files or passwords | 17-operation pipeline, 7 presets, one PDF per run (file input is single, PDF only), save/export toolbar | ✅ | 2026-10-21: 20 PDFs Merge, Compress, Protect 3.9 s (60 pages, needs password in pdf.js, 0 non-GET); 20 JPGs Images to PDF, Compress 9.4 s (20 pages). Theirs rejects multiple files at the input; their Run could not be driven in our harness, so no timing for them. internal/benchmarks/workflows/ |
 | Install as app / share target | Manifest, no share target | Manifest with share target (POST handler looks broken) | ❔ | Manifest read, 2026-10-12 |
 | SEO surface | 80 URLs: 54 tool pages, 5 compress-to-size pages (100 KB, 200 KB, 500 KB, 1 MB, 2 MB, target preset), 18 comparison pages (vs ihatepdf.cv overall + 16 per tool, each with dated evidence and their wins listed); FAQ, HowTo and Breadcrumb JSON-LD; no blog | 190 URLs, of which 113 blog posts and 77 other pages (3 compress-to pages: 100 KB, 200 KB, 2 MB; 3 alternative-to pages); FAQ JSON-LD | 🟰 | Their sitemap.xml pulled 2026-10-19. Ours: all 80 sitemap URLs 200, FAQPage JSON-LD on 59 pages matches visible text, canonicals match (scratch ld-check script); Lighthouse 12 SEO 100 on /compress-pdf-to-100kb, /tools/compress-pdf, /tools/ask-pdf, /alternatives/ihatepdf, /alternatives/ihatepdf/pdf-to-word, 2026-10-19. Non-blog pages 80 vs 77; their 113 blog posts are the gap left |
@@ -70,7 +70,8 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | PDF to Word (exact look, still editable) | Text box per block, shapes behind, pictures placed; text editable in boxes | Text box per block | ✅ | Realistic corpus Exact vs Exact: visual 0.80 vs 0.66, struct 0.67 vs 0.60 (invoice 0.97 vs 0.59, spreadsheet 0.94 vs 0.44, slides 0.94 vs 0.55). Known weak: cjk, gov-form-acro, scanned letter. 2026-10-17 |
 | PDF to Word: CJK text | Unified ideographs, East Asian fonts and language tags | Keeps Kangxi radicals; font by regex | ✅ | cjk.pdf: 0 radicals in ours; teardown of theirs. 2026-10-17 |
 | PDF to Word: slide / cover backgrounds | Kept behind text | Lost in both modes | ✅ | slides.pdf visual 0.40 vs 0.26, 2026-10-17 |
-| PDF to Word: comments from annotations | No | Yes (7 annotation types, highlights as shading) | ❌ | Teardown, 2026-10-17 |
+| PDF to Word: comments from annotations | Every kind of annotation that has text, on the words it marks, with author, date and reply threads; highlight, underline and strikeout keep their look even without a comment; both modes (Exact quotes the words, since Word allows no comment inside a text box) | Yes (7 annotation types, highlights as shading) | 🟰 | Teardown, 2026-10-17; ours: 5 of 5 synthetic comments opened in LibreOffice, 2026-12-13. Not opened in Word itself |
+| PDF to Word: PostScript (CFF) fonts | Outlines turned into TrueType so Word can embed them, and every embedded font gets the line height the layout counts on | Not checked | ❔ | 6 fonts drawn by HarfBuzz before and after: no pixel differs by more than 60 of 255; fonts-cff.pdf in LibreOffice breaks its 13 lines where the PDF does, 2026-12-13 |
 | PDF to Excel: cell accuracy and typed numbers | Typed cells, merged headers, fills, tables joined over pages, row-wise OCR with column-aware fixes | Typed cells, editable preview | ✅ | Synthetic corpus (9 docs): cells 100% vs 98%, hardest scan 97% vs 83%, faster on every doc (scan invoice 2.0 s vs 4.5 s). internal/benchmarks/pdf-to-excel, 2026-10-17 |
 | PDF to Excel: no-table PDFs and sheet names | Text sheet always filled, sheets named from the heading above | Nothing exported when no table is found; sheets named "Table 1 (p1)" | ✅ | report-chart.pdf: ours Text sheet, theirs no output. 2026-10-17 |
 | PDF to Excel: bank statements | One Transactions sheet over all pages: header found by its words, columns from the header or rules, wrapped narrations folded in (mid-word cuts joined), header-less pages followed, Amount + Dr/Cr split into Debit and Credit, Indian grouping, Cr/Dr, dd-Mon-yy dates; every running balance checked, rows that do not add up marked red | Not measured | — | Synthetic HDFC, SBI, ICICI, Kotak and co-op style statements, 70 transactions each: 70/70 exact on all five (before: 0, 10 with errors, 70, 0, 0). internal/benchmarks/pdf-to-excel/bank-probe.ts, browser-checked, 2026-11-01 |
@@ -120,6 +121,8 @@ Biggest gaps: on-device AI, blog content (113 posts vs none).
 | Text to PDF | /tools/text-to-pdf: line breaks kept, font, size, paper, Hindi | /txt-to-pdf | ❔ | Their sitemap, 2026-12-12; not compared |
 | PDF Privacy Check | /tools/pdf-privacy-check: one tool; finds text by looking at the drawn page, so white patches, white text, off-page text and hidden layers count too; gives a cleaned copy and checks it again. No false alarm on 67 synthetic clean PDFs | /redaction-checker and /privacy-scanner: dark boxes found from drawing commands; the checker only reads, the scanner strips metadata | ❔ | Their public pages read 2026-12-12; not run side by side |
 | PDF Inspector | /tools/pdf-info: version, sizes, fonts, security, scripts, attachments, what takes the space | /pdf-size-analyzer | ❔ | Their sitemap, 2026-12-12; not compared |
+| PDF to EPUB | /tools/pdf-to-epub: chapters cut at the headings, nested contents, cover from page 1, title and author, OCR for scans, links between chapters | Has one | ❔ | Synthetic files: every page strict XML, every link resolves; epubcheck and a real e-reader not tried. Theirs not compared, 2026-12-13 |
+| EPUB to PDF | /tools/epub-to-pdf: book styles, pictures, contents as bookmarks, inner links, A4/Letter/Legal/A5, typeface, size, spacing; says when a book has DRM. EPUB only; inline SVG drawings left out | "eBook to PDF" | ❔ | Synthetic books, real Chrome, also offline; theirs not compared, 2026-12-13 |
 
 ## 3. Only we have
 
@@ -153,8 +156,6 @@ Priority is our guess at value for a privacy-first PDF site; "skip" means off-br
 
 | Tool | Priority | Notes |
 |---|---|---|
-| Recent files / starred | Low | Local-only storage |
-| PDF to EPUB, eBook to PDF | Low | |
 | Create PDF (blank editor) | Low | |
 | Summarize PDF (on-device) | Low | transformers.js |
 | PDF to audio, Audio to PDF | Low | Kokoro TTS / Whisper on-device |

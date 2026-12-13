@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 
+import { StarTool, useMyTools } from "@/components/star-tool";
 import { ToolIcon } from "@/components/tool-icon";
 import { SegmentedTabs } from "@/components/ui/segmented-tabs";
+import { change } from "@/lib/my-tools";
 import { OLD_GROUP_IDS } from "@/lib/tool-groups";
 import type { ToolDefinition, ToolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -47,10 +49,23 @@ export function ToolDirectory({ groups }: { groups: Group[] }) {
     null,
   );
   const [query, setQuery] = useState("");
+  const mine = useMyTools();
 
   const all = useMemo(() => groups.flatMap((group) => group.tools), [groups]);
   const panels = useMemo(
     () => [
+      ...(mine.starred.length || mine.recent.length
+        ? [
+            {
+              id: "yours",
+              title: "Yours",
+              description: "Starred first, then the ones you used last. Kept in this browser only.",
+              tools: [...new Set([...mine.starred, ...mine.recent])]
+                .map((id) => all.find((tool) => tool.id === id))
+                .filter((tool): tool is ToolDefinition => tool !== undefined),
+            },
+          ]
+        : []),
       {
         id: "popular",
         title: "Popular",
@@ -61,11 +76,11 @@ export function ToolDirectory({ groups }: { groups: Group[] }) {
       },
       ...groups,
     ],
-    [all, groups],
+    [all, groups, mine],
   );
 
   const wanted = OLD_GROUP_IDS[hash] ?? hash;
-  const fromHash = panels.some((panel) => panel.id === wanted) ? wanted : "popular";
+  const fromHash = panels.some((panel) => panel.id === wanted) ? wanted : panels[0].id;
   const active = picked && picked.hash === hash ? picked.key : fromHash;
   const activePanel = panels.find((panel) => panel.id === active) ?? panels[0];
 
@@ -169,6 +184,16 @@ export function ToolDirectory({ groups }: { groups: Group[] }) {
         ) : null}
       </div>
 
+      {!needle && active === "yours" && mine.recent.length > 0 ? (
+        <button
+          type="button"
+          onClick={() => change((now) => ({ ...now, recent: [] }))}
+          className="pressable mt-4 block text-sm text-ink/60 underline underline-offset-4 hover:text-ink"
+        >
+          Forget the tools I used
+        </button>
+      ) : null}
+
       <Link
         href="/tools/workflow"
         className="pressable mt-8 inline-flex items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline"
@@ -195,7 +220,7 @@ function ToolGrid({
       {tools.map((tool, index) => (
         <li
           key={tool.id}
-          className="enter"
+          className="enter group/card relative"
           style={{ "--i": index } as React.CSSProperties}
         >
           <Link
@@ -204,7 +229,7 @@ function ToolGrid({
           >
             <ToolIcon id={tool.id} className="size-10" />
             <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1 text-[15px] leading-tight font-semibold text-ink">
+              <span className="flex items-center gap-1 pr-5 text-[15px] leading-tight font-semibold text-ink">
                 {tool.title}
                 <ArrowRight
                   className={cn(
@@ -219,6 +244,12 @@ function ToolGrid({
               </span>
             </span>
           </Link>
+          {/* Quiet until the card is pointed at; phones star from the tool's own page. */}
+          <StarTool
+            tool={tool}
+            icon
+            className="absolute top-2 right-2 opacity-0 transition-opacity group-hover/card:opacity-100 focus-visible:opacity-100 aria-pressed:opacity-100 [@media(hover:none)]:not-aria-pressed:hidden"
+          />
         </li>
       ))}
     </ul>

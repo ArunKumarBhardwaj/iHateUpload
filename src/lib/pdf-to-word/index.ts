@@ -1,6 +1,7 @@
 import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
 
 import { createResolver, readLinks, readOutline, readProperties } from "./annotations";
+import { readNotes } from "./comments";
 import { FontCollector } from "./embed";
 import { writeDocx } from "./docx-writer";
 import { extractPage, type ImageSource } from "./extract";
@@ -70,7 +71,7 @@ export async function convertPdf(
     return { bytes: await writeDocx(model, media, title), notes, pages: total };
   }
 
-  const built = await buildDocument(pdf, options, deps, onProgress);
+  const built = await buildDocument(pdf, { ...options, comments: true }, deps, onProgress);
   return { bytes: await writeDocx(built.model, built.media, title), notes: built.notes, pages: total };
 }
 
@@ -83,7 +84,7 @@ export type BuiltDocument = { model: DocModel; media: Record<string, MediaFile>;
  */
 export async function buildDocument(
   pdf: PDFDocumentProxy,
-  options: Pick<ConvertOptions, "mode" | "embedFonts">,
+  options: Pick<ConvertOptions, "mode" | "embedFonts"> & { /** Carry highlights and comments over. */ comments?: boolean },
   deps: ConvertDeps,
   onProgress: (ratio: number) => void,
   pageNumbers?: number[],
@@ -97,6 +98,7 @@ export async function buildDocument(
   const inputs: PageInput[] = [];
   const scanned: number[] = [];
   const unreadable: number[] = [];
+  let noteCount = 0;
   let rotatedSkipped = 0;
   let imageFailures = 0;
   for (let i = 0; i < total; i++) {
@@ -107,6 +109,7 @@ export async function buildDocument(
     const extracted = await extractPage(page, deps.OPS, n, fonts);
     rotatedSkipped += extracted.skippedRotated;
     let input = { ...extracted.input, links: await readLinks(page, resolve) };
+    if (options.comments) input.notes = await readNotes(page, () => ++noteCount);
 
     if (extracted.chars < SCAN_CHARS && extracted.paintedImages > 0) {
       scanned.push(n);
@@ -147,6 +150,8 @@ export async function buildDocument(
   if (unreadable.length) {
     notes.push(`${pagesPhrase(unreadable)} had no text and ${unreadable.length === 1 ? "was" : "were"} left empty.`);
   }
+  const commentCount = model.comments?.length ?? 0;
+  if (commentCount) notes.push(`${commentCount} comment${commentCount === 1 ? " is" : "s are"} now ${commentCount === 1 ? "a Word comment" : "Word comments"}.`);
   if (rotatedSkipped) notes.push("Some sideways text was left out.");
   if (imageFailures) notes.push(`${imageFailures} picture${imageFailures === 1 ? "" : "s"} could not be copied.`);
   return { model, media, notes };

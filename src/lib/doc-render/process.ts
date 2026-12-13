@@ -100,6 +100,9 @@ export async function convertDoc(
     });
     if (!chosen.length) throw new Error("This workbook has no sheets to print.");
     footer = o.footer ? { text: name, pageNumbers: true } : undefined;
+  } else if (o.src === "epub") {
+    const { convertEpubToPdf } = await import("./epub");
+    return convertEpubToPdf(new Uint8Array(await data.bytes()), title, o, engine);
   } else {
     const { htmlToDoc } = await import("./html-doc");
     blocks = (await htmlToDoc(await data.text())).blocks;
@@ -129,6 +132,7 @@ export async function processDocToPdf(
       size: blob.size,
       blob,
       originalSize: item.size,
+      note: options.src === "epub" ? [`${out.pageCount} page${out.pageCount === 1 ? "" : "s"}.`, ...out.warnings].join(" ") : undefined,
     });
     onProgress((i + 1) / files.length);
   }

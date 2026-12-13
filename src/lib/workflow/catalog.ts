@@ -117,6 +117,7 @@ export const WORKFLOW_TOOLS: readonly WorkflowToolInfo[] = [
   doc("markdown-to-pdf"),
   doc("csv-to-pdf"),
   doc("html-to-pdf"),
+  doc("epub-to-pdf"),
   doc("text-to-pdf"),
 ];
 

@@ -1,9 +1,10 @@
 import type { OutlineEntry } from "./annotations";
 import { applyBullets } from "./bullets";
 import { applyDecorations, type Decorated } from "./decorations";
+import { applyNotes } from "./comments";
 import { applyLinks } from "./links";
 import { buildLines, lineText, type Fill, type Line, type PageInput } from "./lines";
-import type { Block, DocModel, ExactItem, ExactPage, ListInfo, ParagraphBlock, Run, Section, Shape, TableBlock } from "./model";
+import type { Block, DocModel, ExactItem, ExactPage, ListInfo, ParagraphBlock, Run, Section, Shape, TableBlock, DocComment } from "./model";
 import { imageEl, lineEl, readingOrder, tableEl, type El, type Region } from "./order";
 import {
   buildParagraphs,
@@ -392,6 +393,67 @@ function placeBookmarks(inputs: PageInput[], placed: { block: ParagraphBlock; to
   }
 }
 
+/** Every paragraph of some blocks, table cells included, in reading order. */
+export function* paragraphsOf(blocks: Block[]): Generator<ParagraphBlock> {
+  for (const block of blocks) {
+    if (block.type === "p") yield block;
+    else if (block.type === "table") for (const row of block.rows) for (const cell of row) yield* cell.paragraphs;
+  }
+}
+
+/**
+ * Comments whose words are in the document stay on them. The rest (icons in the margin, marks on
+ * pictures, words that became a header) go to the nearest paragraph of their page.
+ */
+function placeComments(inputs: PageInput[], body: Block[], placed: { block: ParagraphBlock; top: number; bottom: number }[][]): DocComment[] {
+  const found = new Set<number>();
+  for (const p of paragraphsOf(body)) for (const run of p.runs) for (const id of run.comments ?? []) found.add(id);
+  const live = new Set(paragraphsOf(body));
+  const spots = placed.map((onPage) => onPage.filter((p) => live.has(p.block)));
+  const comments: DocComment[] = [];
+  inputs.forEach((input, page) => {
+    for (const { comment, boxes } of input.notes ?? []) {
+      if (!comment) continue;
+      if (!found.has(comment.id)) {
+        // A page without text of its own: the closest page that has some.
+        const order = spots.map((_, i) => i).sort((a, b) => Math.abs(a - page) - Math.abs(b - page));
+        const nearest = order.find((i) => spots[i].length);
+        let target: ParagraphBlock | undefined;
+        if (nearest !== undefined) {
+          const y = nearest === page ? (boxes[0].top + boxes[0].bottom) / 2 : nearest < page ? Infinity : 0;
+          const gap = (p: { top: number; bottom: number }) => Math.max(0, p.top - y, y - p.bottom);
+          target = y === Infinity ? spots[nearest][spots[nearest].length - 1].block : [...spots[nearest]].sort((a, b) => gap(a) - gap(b))[0].block;
+        } else target = live.values().next().value;
+        if (!target) body.push((target = { type: "p", runs: [] }));
+        (target.comments ??= []).push(comment.id);
+      }
+      comments.push(comment);
+    }
+  });
+  return comments;
+}
+
+/** Word cannot anchor a comment inside a text box, so it hangs off the page and quotes its words. */
+function pinComments(inputs: PageInput[], pages: ExactPage[]): DocComment[] {
+  return inputs.flatMap((input, i) => {
+    const quotes = new Map<number, string>();
+    for (const { block } of pages[i].items) {
+      for (const p of paragraphsOf([block])) {
+        for (const run of p.runs) {
+          for (const id of run.comments ?? []) quotes.set(id, (quotes.get(id) ?? "") + run.text);
+          run.comments = undefined;
+        }
+      }
+    }
+    const own = (input.notes ?? []).flatMap((note) => (note.comment ? [note.comment] : []));
+    if (own.length) pages[i].comments = own.map((c) => c.id);
+    return own.map((c) => {
+      const quote = c.replyTo ? "" : (quotes.get(c.id) ?? "").replace(/\s+/g, " ").trim();
+      return quote ? { ...c, text: `“${quote}”\n${c.text}` } : c;
+    });
+  });
+}
+
 const plain = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const blockText = (b: ParagraphBlock) => plain(b.runs.map((r) => r.text).join(""));
 
@@ -460,6 +522,7 @@ export function layoutDocument(inputs: PageInput[], options: LayoutOptions = {})
     applyBullets(lines, p.bullets);
     applyLinks(lines, p.links);
     decorated.push(applyDecorations(lines, p.rules, p.fills));
+    applyNotes(lines, p.notes);
     return lines;
   });
   const { furniture, kept } = options.exact ? { furniture: [], kept: lineSets } : takeFurniture(inputs, lineSets);
@@ -739,7 +802,13 @@ export function layoutDocument(inputs: PageInput[], options: LayoutOptions = {})
       shapes: work.shapes,
       items: exactItems[i],
     }));
-    return { sections: [], pages, header: [], footer: [], notes };
+    return { sections: [], pages, header: [], footer: [], comments: pinComments(inputs, pages), notes };
   }
-  return { sections, header, footer, notes };
+  for (const p of [...header, ...footer]) for (const run of p.runs) run.comments = undefined;
+  const last = sections[sections.length - 1];
+  const body = sections.flatMap((s) => s.blocks);
+  const before = body.length;
+  const comments = placeComments(inputs, body, placed);
+  if (last) last.blocks.push(...body.slice(before));
+  return { sections, header, footer, comments, notes };
 }
