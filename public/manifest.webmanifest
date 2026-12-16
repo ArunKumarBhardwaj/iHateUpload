@@ -112,7 +112,13 @@
             ".oga",
             ".opus",
             "audio/flac",
-            ".flac"
+            ".flac",
+            "text/tab-separated-values",
+            "application/json",
+            ".tsv",
+            ".json",
+            ".jsonl",
+            ".ndjson"
           ]
         }
       ]
@@ -240,6 +246,14 @@
         ],
         "audio/flac": [
           ".flac"
+        ],
+        "text/tab-separated-values": [
+          ".tsv"
+        ],
+        "application/json": [
+          ".json",
+          ".jsonl",
+          ".ndjson"
         ]
       },
       "launch_type": "single-client"
