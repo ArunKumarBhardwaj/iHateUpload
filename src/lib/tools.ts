@@ -107,6 +107,7 @@ export type ToolId =
   | "csv-to-json"
   | "json-to-csv"
   | "read-qr-code"
+  | "image-palette"
   | "trim-video"
   | "compress-video"
   | "convert-video"
@@ -223,7 +224,8 @@ export type ToolDefinition = {
     | "image-pdf"
     | "text-to-pdf"
     | "create-zip"
-    | "checksum";
+    | "checksum"
+    | "palette";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -2610,6 +2612,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "checksum",
+  },
+  {
+    id: "image-palette",
+    slug: "image-palette",
+    title: "Color Palette From Image",
+    shortTitle: "Pick colours",
+    description:
+      "Get the main colours of a photo, logo or screenshot as hex codes, CSS and a swatch picture.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Get colours",
+    seoTitle: "Color Palette From Image Free — Hex Codes, No Upload",
+    seoDescription:
+      "Pull the main colours from any image in your browser: hex and RGB codes, how much of the picture each covers, CSS variables and a swatch PNG. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a photo, logo or screenshot.",
+      "Pick how many colours you want.",
+      "Click Get colours, then copy the codes or download the swatches.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "palette",
   },
   {
     id: "read-qr-code",

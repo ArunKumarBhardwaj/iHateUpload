@@ -188,6 +188,23 @@ export function NewPasswordFields({
   );
 }
 
+export function PalettePanel({ options: o, onOptions, disabled }: Props<"palette">) {
+  return (
+    <Choice
+      label="Colours"
+      value={o.count}
+      items={[
+        [4, "4"],
+        [6, "6"],
+        [8, "8"],
+        [10, "10"],
+      ]}
+      disabled={disabled}
+      onPick={(count) => onOptions({ ...o, count })}
+    />
+  );
+}
+
 export function ChecksumPanel({ options: o, onOptions, disabled }: Props<"checksum">) {
   return (
     <div className="space-y-2">

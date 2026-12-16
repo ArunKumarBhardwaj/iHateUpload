@@ -80,6 +80,7 @@ export const TOOL_GROUPS: {
       "split-image",
       "round-image",
       "read-qr-code",
+      "image-palette",
     ],
   },
   {

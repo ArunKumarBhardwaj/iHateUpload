@@ -1746,6 +1746,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Excel guesses the wrong encoding unless the file says it is UTF-8. This CSV starts with that marker, so names like José or Zoë open correctly.",
     },
   ],
+  "image-palette": [
+    {
+      q: "Is my image uploaded?",
+      a: "No. The colours are picked in your browser.",
+    },
+    {
+      q: "How are the colours chosen?",
+      a: "By median cut: the picture's colours are split again and again where they differ most, and each group gives its average. Each colour shows how much of the picture it covers.",
+    },
+    {
+      q: "What do I get?",
+      a: "Hex and RGB codes to copy, ready-made CSS variables, and a PNG of the swatches with their codes on them.",
+    },
+    {
+      q: "Does a transparent background count?",
+      a: "No. See-through pixels are left out, so a logo on a transparent PNG gives the logo's own colours.",
+    },
+  ],
   "read-qr-code": [
     {
       q: "Is my photo uploaded?",

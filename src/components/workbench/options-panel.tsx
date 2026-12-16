@@ -8,6 +8,7 @@ import {
   BookletPanel,
   CreateZipPanel,
   ChecksumPanel,
+  PalettePanel,
   DeletePagesPanel,
   MarginsPanel,
   NewPasswordFields,
@@ -356,6 +357,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Type the current password, then the new one. Both stay in this tab.";
     case "create-zip":
       return "Everything goes into one ZIP. Names and contents stay as they are.";
+    case "palette":
+      return "Colours are picked from a small copy of the picture, so even big photos take a moment.";
     case "checksum":
       return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
@@ -451,6 +454,9 @@ export function OptionsPanel({
 
     case "create-zip":
       return <CreateZipPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "palette":
+      return <PalettePanel options={options} onOptions={onOptions} disabled={disabled} />;
 
     case "checksum":
       return <ChecksumPanel options={options} onOptions={onOptions} disabled={disabled} />;
