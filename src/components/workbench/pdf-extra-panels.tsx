@@ -188,6 +188,27 @@ export function NewPasswordFields({
   );
 }
 
+export function ChecksumPanel({ options: o, onOptions, disabled }: Props<"checksum">) {
+  return (
+    <div className="space-y-2">
+      <label htmlFor="expected-checksum" className="text-sm font-medium text-ink">
+        Checksum to check against <span className="font-normal text-muted-foreground">(optional)</span>
+      </label>
+      <Input
+        id="expected-checksum"
+        value={o.expected}
+        disabled={disabled}
+        spellCheck={false}
+        autoComplete="off"
+        className="font-mono text-xs"
+        placeholder="Paste the SHA-256 or MD5 from the download page"
+        onChange={(e) => onOptions({ ...o, expected: e.target.value })}
+      />
+      <p className="text-xs text-muted-foreground">Capitals, spaces and a &quot;sha256:&quot; prefix are fine.</p>
+    </div>
+  );
+}
+
 export function CreateZipPanel({ options: o, onOptions, disabled }: Props<"create-zip">) {
   return (
     <div className="space-y-4">

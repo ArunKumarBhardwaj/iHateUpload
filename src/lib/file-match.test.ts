@@ -31,9 +31,9 @@ test("iPhone HEIC files without a MIME type still find HEIC tools", () => {
   expect(toolsForFiles([heic])[0].id).toBe("heic-to-jpg");
 });
 
-test("files we have no format tool for can still be zipped or locked", () => {
+test("files we have no format tool for can still be zipped, locked or checksummed", () => {
   const ids = toolsForFiles([{ name: "model.step", type: "" }]).map((t) => t.id);
-  expect(ids).toEqual(["create-zip", "encrypt-file"]);
+  expect(ids).toEqual(["create-zip", "encrypt-file", "file-checksum"]);
 });
 
 test("a video is offered compressing first, a song converting", () => {

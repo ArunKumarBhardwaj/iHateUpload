@@ -11,6 +11,7 @@ import {
   Eraser,
   EyeOff,
   Gauge,
+  Hash,
   Info,
   KeyRound,
   Languages,
@@ -528,6 +529,7 @@ const ART: Record<ToolId, ReactNode> = {
   "extract-zip": <Folder zip><Page x={28} y={9} w={40} h={50} lines={2} /></Folder>,
   "encrypt-file": <><Folder /><Padlock /></>,
   "decrypt-file": <><Folder /><Padlock open /></>,
+  "file-checksum": on(<Folder />, "teal", Hash),
 };
 
 /** Size comes from className. Leave room around small ones: the drawing fills its box. */

@@ -1710,6 +1710,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "With AES-256-GCM. The key is made from your password with 600,000 rounds of PBKDF2-SHA-256, which slows down guessing. The file name is locked inside too.",
     },
   ],
+  "file-checksum": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The file is read in slices inside your browser, so even a disk image of several GB never leaves your device.",
+    },
+    {
+      q: "Which checksum should I compare?",
+      a: "Whichever the download page shows. SHA-256 is the most common today. Paste it in the box and the result says MATCH or NO MATCH; you do not need to say which kind it is.",
+    },
+    {
+      q: "What does NO MATCH mean?",
+      a: "The file is not the one the page describes. The download may have broken off, been changed, or be a different version. Download it again from the official page.",
+    },
+    {
+      q: "Are MD5 and SHA-1 safe?",
+      a: "They are fine for spotting a broken download, but someone can craft two different files with the same MD5 or SHA-1. Use SHA-256 when the page offers it.",
+    },
+  ],
   "decrypt-file": [
     {
       q: "Is my file or password uploaded?",

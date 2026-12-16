@@ -269,6 +269,8 @@ export async function runTool(
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
     case "extract-zip":
       return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
+    case "file-checksum":
+      return import("@/lib/checksum/process").then((m) => m.processFileChecksum(files, onProgress, options));
     case "encrypt-file":
       return import("@/lib/file-tools/process").then((m) => m.processEncryptFile(files, onProgress, options));
     case "mute-video":

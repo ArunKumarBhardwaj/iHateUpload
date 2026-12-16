@@ -7,6 +7,7 @@ import { isMediaToolOptions, mediaOptionsHint } from "@/lib/media-tools/settings
 import {
   BookletPanel,
   CreateZipPanel,
+  ChecksumPanel,
   DeletePagesPanel,
   MarginsPanel,
   NewPasswordFields,
@@ -355,6 +356,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Type the current password, then the new one. Both stay in this tab.";
     case "create-zip":
       return "Everything goes into one ZIP. Names and contents stay as they are.";
+    case "checksum":
+      return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
 }
 
@@ -448,6 +451,9 @@ export function OptionsPanel({
 
     case "create-zip":
       return <CreateZipPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "checksum":
+      return <ChecksumPanel options={options} onOptions={onOptions} disabled={disabled} />;
 
     case "change-password":
       return (

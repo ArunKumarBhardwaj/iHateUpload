@@ -434,7 +434,8 @@ export type ToolOptions =
   | ({ kind: "booklet" } & BookletSettings)
   | ({ kind: "margins" } & MarginSettings)
   | { kind: "change-password"; currentPassword: string; password: string }
-  | { kind: "create-zip"; name: string; level: ZipLevel };
+  | { kind: "create-zip"; name: string; level: ZipLevel }
+  | { kind: "checksum"; expected: string };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1124,6 +1125,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "change-password", currentPassword: "", password: "" };
     case "create-zip":
       return { kind: "create-zip", name: "archive", level: 6 };
+    case "checksum":
+      return { kind: "checksum", expected: "" };
   }
 }
 
@@ -1163,6 +1166,7 @@ export function optionsReady(
     case "photo-metadata":
     case "booklet":
     case "create-zip":
+    case "checksum":
       return true;
     case "image-redact":
     case "image-watermark":

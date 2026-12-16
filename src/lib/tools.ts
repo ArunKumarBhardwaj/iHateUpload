@@ -103,6 +103,7 @@ export type ToolId =
   | "extract-zip"
   | "encrypt-file"
   | "decrypt-file"
+  | "file-checksum"
   | "trim-video"
   | "compress-video"
   | "convert-video"
@@ -218,7 +219,8 @@ export type ToolDefinition = {
     | "pdf-tiff"
     | "image-pdf"
     | "text-to-pdf"
-    | "create-zip";
+    | "create-zip"
+    | "checksum";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -2582,6 +2584,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "password",
+  },
+  {
+    id: "file-checksum",
+    slug: "file-checksum",
+    title: "File Checksum",
+    shortTitle: "Check a download",
+    description:
+      "Get the SHA-256, SHA-1, SHA-512, MD5 and CRC32 of any file, and check it against the one a download page shows.",
+    accept: "*/*",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Get checksums",
+    seoTitle: "File Checksum SHA-256 & MD5 Online — No Upload",
+    seoDescription:
+      "Get the SHA-256, MD5, SHA-1, SHA-512 or CRC32 hash of any file in your browser and check it against a download page. Works on files of many GB. Nothing is uploaded.",
+    seoHowTo: [
+      "Add the file, even a large disk image.",
+      "Paste the checksum from the download page, if you have one.",
+      "Click Get checksums to see every hash and whether yours matches.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "checksum",
   },
   {
     id: "trim-video",
