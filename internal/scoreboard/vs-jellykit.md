@@ -29,6 +29,18 @@ Shipped 2026-12-12, 45 tools (18 of them video and audio). Their defaults were r
 | Video to GIF, Video to Images, Video to MP3 | Yes | GIF capped at 30 s, pictures at 200 | ❔ |
 | Convert, Trim, Join, Volume, Speed, Remove Silence, Reverse Audio | MP3, M4A, WAV out | Theirs saves WAV only. A 30 minute WAV had its silence removed in 2.5 s | ❔ |
 
+## Second round (2026-12-16)
+
+Their Security, Data, QR and Design sections had file tools we lacked. Their site could not be read from the build machine this time (DNS blocked), so defaults follow common practice and are noted.
+
+| Tool | Ours | Where we differ from them | Verdict |
+|---|---|---|---|
+| File Checksum | SHA-256, SHA-1, SHA-512, MD5, CRC32 in one pass; paste a checksum for MATCH or NO MATCH | Reads 8 MB slices with hash-wasm, so multi-GB disk images work (src/lib/checksum/checksum.test.ts hashes a 20 MB file in 3 slices) | ❔ |
+| CSV to JSON | Header row as keys; comma, semicolon, tab or pipe detected | A cell becomes a number only when it reads back the same, so 00123 and long IDs keep their text | ❔ |
+| JSON to CSV | Lists, API wrappers, single objects, JSON Lines; nested objects as a.b columns | Byte order mark, so Excel shows accents | ❔ |
+| Read QR Code | jsQR at 1200 px, then 2400 px for a small code in a big photo | Names Wi-Fi password, UPI payee and amount, and the site behind a link before anything is opened | ❔ |
+| Color Palette From Image | Median cut, 6 colours by default, hex, RGB, share, CSS variables, swatch PNG | Samples real pixels on a grid, so flat graphics give no blended edge colours | ❔ |
+
 ## Gaps left
 
 | Gap | Note |
@@ -38,3 +50,4 @@ Shipped 2026-12-12, 45 tools (18 of them video and audio). Their defaults were r
 | Recent files | Skipped on purpose: we keep no list of files. Starred and recent tools were added 2026-12-13 |
 | AVIF output | No browser writes AVIF from a canvas in every engine |
 | Calculators, text and developer utilities | Skipped on purpose: they take no files, so "no upload" means nothing there |
+| QR code maker, barcode reader | Maker takes no file; barcodes need a bigger decoder (zxing) than jsQR |
