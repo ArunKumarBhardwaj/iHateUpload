@@ -1710,6 +1710,42 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "With AES-256-GCM. The key is made from your password with 600,000 rounds of PBKDF2-SHA-256, which slows down guessing. The file name is locked inside too.",
     },
   ],
+  "csv-to-json": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The CSV is read and converted in your browser.",
+    },
+    {
+      q: "Will zip codes and IDs lose their leading zeros?",
+      a: "No. A cell becomes a JSON number only when it reads back exactly the same, so 00123, 12.50 and very long IDs stay text. Plain numbers like 42 and true or false become numbers and booleans.",
+    },
+    {
+      q: "My file uses semicolons or tabs. Does that work?",
+      a: "Yes. Commas, semicolons, tabs and pipes are detected from the first lines. Quoted cells with commas or line breaks inside are kept whole.",
+    },
+    {
+      q: "What if a header is blank or repeated?",
+      a: "A blank header is named after its column, like column 3, and a repeated one gets _2, _3 at the end, so no value is lost.",
+    },
+  ],
+  "json-to-csv": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. The JSON is read and converted in your browser.",
+    },
+    {
+      q: "What shapes of JSON work?",
+      a: "A list of objects, an API response with one list inside it such as {\"data\": [...]}, a single object, or JSON Lines with one object per line.",
+    },
+    {
+      q: "What happens to nested fields?",
+      a: "Nested objects become columns named with dots, like address.city. Lists are kept as JSON text in one cell so nothing is lost.",
+    },
+    {
+      q: "Why do accents look wrong in Excel with other converters?",
+      a: "Excel guesses the wrong encoding unless the file says it is UTF-8. This CSV starts with that marker, so names like José or Zoë open correctly.",
+    },
+  ],
   "file-checksum": [
     {
       q: "Is my file uploaded?",

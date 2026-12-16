@@ -530,6 +530,8 @@ const ART: Record<ToolId, ReactNode> = {
   "encrypt-file": <><Folder /><Padlock /></>,
   "decrypt-file": <><Folder /><Padlock open /></>,
   "file-checksum": on(<Folder />, "teal", Hash),
+  "csv-to-json": on(formatPage("CSV", "green"), "orange", "{ }"),
+  "json-to-csv": on(formatPage("{ }", "orange"), "green", "CSV"),
 };
 
 /** Size comes from className. Leave room around small ones: the drawing fills its box. */

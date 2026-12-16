@@ -104,6 +104,8 @@ export type ToolId =
   | "encrypt-file"
   | "decrypt-file"
   | "file-checksum"
+  | "csv-to-json"
+  | "json-to-csv"
   | "trim-video"
   | "compress-video"
   | "convert-video"
@@ -2607,6 +2609,52 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "checksum",
+  },
+  {
+    id: "csv-to-json",
+    slug: "csv-to-json",
+    title: "CSV to JSON",
+    shortTitle: "CSV → JSON",
+    description:
+      "Turn a CSV or spreadsheet export into a JSON list, one object per row, keyed by the header.",
+    accept: ".csv,.tsv,text/csv,text/tab-separated-values",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to JSON",
+    seoTitle: "CSV to JSON Converter Free — No Upload",
+    seoDescription:
+      "Convert CSV to JSON in your browser. Commas, semicolons or tabs, quoted cells and line breaks handled; zip codes and IDs keep their leading zeros. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more CSV files. The first row is used for the names.",
+      "Click Convert to JSON.",
+      "Copy the JSON or download the .json file.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "json-to-csv",
+    slug: "json-to-csv",
+    title: "JSON to CSV",
+    shortTitle: "JSON → CSV",
+    description:
+      "Turn a JSON list or API response into a CSV that opens in Excel, with nested fields as their own columns.",
+    accept: ".json,.jsonl,.ndjson,application/json",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to CSV",
+    seoTitle: "JSON to CSV Converter Free — No Upload",
+    seoDescription:
+      "Convert JSON or JSON Lines to CSV in your browser. Nested objects become columns, every key gets a column, and Excel opens it with accents intact. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a .json or .jsonl file.",
+      "Click Convert to CSV.",
+      "Download the CSV and open it in Excel or Google Sheets.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
   },
   {
     id: "trim-video",

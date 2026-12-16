@@ -269,6 +269,10 @@ export async function runTool(
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
     case "extract-zip":
       return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
+    case "csv-to-json":
+      return import("@/lib/data-convert/process").then((m) => m.processCsvToJson(files, onProgress));
+    case "json-to-csv":
+      return import("@/lib/data-convert/process").then((m) => m.processJsonToCsv(files, onProgress));
     case "file-checksum":
       return import("@/lib/checksum/process").then((m) => m.processFileChecksum(files, onProgress, options));
     case "encrypt-file":

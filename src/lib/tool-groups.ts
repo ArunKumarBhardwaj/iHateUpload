@@ -202,9 +202,9 @@ export const TOOL_GROUPS: {
   },
   {
     id: "files",
-    title: "Files & ZIP",
-    description: "Zip and unzip, lock any file with a password, or check a download.",
-    tools: ["create-zip", "extract-zip", "encrypt-file", "decrypt-file", "file-checksum"],
+    title: "Files & data",
+    description: "Zip and unzip, lock any file, check a download, or switch between CSV and JSON.",
+    tools: ["create-zip", "extract-zip", "encrypt-file", "decrypt-file", "file-checksum", "csv-to-json", "json-to-csv"],
   },
 ];
 
