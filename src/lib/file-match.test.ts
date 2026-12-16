@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 
-import { acceptsFile, toolsForFiles } from "./file-match";
+import { acceptsFile, betterToolFor, splitByAccept, toolsForFiles } from "./file-match";
+import { TOOLS } from "./tools";
 
 const pdf = { name: "Lease.PDF", type: "application/pdf" };
 const photo = { name: "IMG_2041.jpg", type: "image/jpeg" };
@@ -42,4 +43,14 @@ test("a video is offered compressing first, a song converting", () => {
 
 test("a ZIP is offered to be opened before it is zipped again", () => {
   expect(toolsForFiles([{ name: "a.zip", type: "application/zip" }])[0].id).toBe("extract-zip");
+});
+
+test("dropped pictures on Merge PDF are set aside, PDFs kept", () => {
+  const merge = TOOLS.find((tool) => tool.id === "merge-pdf")!;
+  const shot = { name: "WhatsApp Image 2026-12-16 at 10.01.jpeg", type: "image/jpeg" };
+  const { kept, skipped } = splitByAccept(merge.accept, [pdf, shot, photo]);
+  expect(kept).toEqual([pdf]);
+  expect(skipped).toEqual([shot, photo]);
+  expect(betterToolFor(merge, skipped)?.id).toBe("image-to-pdf");
+  expect(betterToolFor(merge, [])).toBeUndefined();
 });

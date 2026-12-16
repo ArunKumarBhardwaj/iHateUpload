@@ -32,6 +32,7 @@ import { Stepper } from "@/components/workbench/stepper";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { continueToolsFor } from "@/lib/continue-map";
+import { betterToolFor, splitByAccept } from "@/lib/file-match";
 import { setHandoff, takeHandoff } from "@/lib/handoff";
 import {
   createFileItems,
@@ -118,6 +119,46 @@ function jobAnnouncement(job: JobState): string {
   }
 }
 
+function TurnedAwayNotice({
+  tool,
+  files,
+  onDismiss,
+  onSend,
+}: {
+  tool: ToolDefinition;
+  files: File[];
+  onDismiss: () => void;
+  onSend: (next: ToolDefinition) => void;
+}) {
+  const next = betterToolFor(tool, files);
+  const count = files.length;
+  const what = count === 1 ? `"${files[0].name}" was` : `${count} files were`;
+  return (
+    <div
+      role="status"
+      className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-950 ring-1 ring-amber-200"
+    >
+      <p className="min-w-0 flex-1">
+        {what} left out: {tool.title} only takes {dropLabel(tool)}.
+        {next ? ` ${next.title} can use ${count === 1 ? "it" : "them"}.` : null}
+      </p>
+      {next ? (
+        <Button type="button" size="sm" onClick={() => onSend(next)}>
+          Open in {next.title}
+        </Button>
+      ) : null}
+      <button
+        type="button"
+        aria-label="Dismiss"
+        onClick={onDismiss}
+        className="inline-flex size-8 items-center justify-center rounded-full text-amber-950/70 hover:bg-amber-950/[0.06]"
+      >
+        <X className="size-4" aria-hidden />
+      </button>
+    </div>
+  );
+}
+
 async function downloadAllResults(results: ResultItem[]) {
   const zip = new JSZip();
   for (const result of results) {
@@ -150,6 +191,18 @@ export function ToolWorkspace({
     () => preset ?? initialOptions(tool.ui),
   );
   const [confirmPassword, setConfirmPassword] = useState("");
+  /** Files this tool cannot open: dropping skips the picker's own filter. */
+  const [turnedAway, setTurnedAway] = useState<File[]>([]);
+
+  /** Keeps what the tool accepts and remembers the rest for the notice. */
+  const usable = useCallback(
+    (list: FileList | File[]) => {
+      const { kept, skipped } = splitByAccept(tool.accept, Array.from(list));
+      setTurnedAway(skipped);
+      return createFileItems(kept);
+    },
+    [tool.accept],
+  );
 
   const files = job.status === "idle" ? NO_FILES : job.files;
   const previews = useFilePreviews(files, tool.kind);
@@ -190,10 +243,11 @@ export function ToolWorkspace({
   useEffect(() => {
     const handoff = takeHandoff();
     if (!handoff) return;
-    const items = createFileItems(handoff.files);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- see above
+    const items = usable(handoff.files);
+    if (items.length === 0) return;
     setFiles(tool.multiple ? items : items.slice(0, 1));
-  }, [tool.multiple, setFiles]);
+  }, [tool.multiple, setFiles, usable]);
 
   /**
    * A new document resets the page order to its natural sequence. Adjusting
@@ -252,14 +306,16 @@ export function ToolWorkspace({
   const addFiles = useCallback(
     (list: FileList | null, mode: "replace" | "append") => {
       if (!list || list.length === 0) return;
-      const picked = createFileItems(list);
+      const picked = usable(list);
+      // Nothing usable: keep what is already here rather than clearing it.
+      if (picked.length === 0) return;
       if (!tool.multiple) {
         setFiles(picked.slice(0, 1));
         return;
       }
       setFiles(mode === "append" ? [...files, ...picked] : picked);
     },
-    [files, setFiles, tool.multiple],
+    [files, setFiles, tool.multiple, usable],
   );
 
   const busy = job.status === "processing";
@@ -337,6 +393,7 @@ export function ToolWorkspace({
 
   const reset = () => {
     setJob(idleJob());
+    setTurnedAway([]);
     setOptions(preset ?? initialOptions(tool.ui));
     setConfirmPassword("");
     if (inputRef.current) inputRef.current.value = "";
@@ -397,7 +454,8 @@ export function ToolWorkspace({
       filePages={files.map((file) => pdfPageCount(previews.get(file.id)?.facts))}
       disabled={locked}
       onAddFiles={(next) => {
-        const items = createFileItems(next);
+        const items = usable(next);
+        if (items.length === 0) return;
         setFiles(tool.multiple ? [...files, ...items] : items.slice(0, 1));
       }}
     />
@@ -460,6 +518,17 @@ export function ToolWorkspace({
         <p className="sr-only" aria-live="polite" aria-atomic="true">
           {jobAnnouncement(job)}
         </p>
+        {turnedAway.length > 0 ? (
+          <TurnedAwayNotice
+            tool={tool}
+            files={turnedAway}
+            onDismiss={() => setTurnedAway([])}
+            onSend={(next) => {
+              setHandoff({ files: turnedAway, from: tool.id });
+              router.push(`/tools/${next.slug}`);
+            }}
+          />
+        ) : null}
 
         <input
           ref={inputRef}

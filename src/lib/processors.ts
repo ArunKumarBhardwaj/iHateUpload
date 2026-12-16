@@ -616,7 +616,14 @@ export async function processMergePdf(
   for (let i = 0; i < files.length; i++) {
     const item = files[i];
     const bytes = await item.file.arrayBuffer();
-    const donor = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    let donor: PDFDocument;
+    try {
+      donor = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    } catch {
+      throw new Error(
+        `"${item.name}" is not a PDF this tool can read. Remove it, or turn pictures into a PDF with Image to PDF first.`,
+      );
+    }
     const pages = await merged.copyPages(donor, donor.getPageIndices());
     for (const page of pages) merged.addPage(page);
     onProgress((i + 1) / (files.length + 1));

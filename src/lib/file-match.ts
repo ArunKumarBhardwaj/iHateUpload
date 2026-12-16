@@ -81,3 +81,36 @@ export function toolsForFiles(
     .sort((a, b) => rank(a.tool) - rank(b.tool) || a.order - b.order)
     .map(({ tool }) => tool);
 }
+
+/**
+ * A dropped file skips the `<input accept>` filter, so the workspace sorts
+ * what it can use from what it cannot before anything reaches a tool.
+ */
+export function splitByAccept<T extends { name: string; type: string }>(
+  accept: string,
+  files: readonly T[],
+): { kept: T[]; skipped: T[] } {
+  const kept: T[] = [];
+  const skipped: T[] = [];
+  for (const file of files) {
+    (acceptsFile(accept, file) ? kept : skipped).push(file);
+  }
+  return { kept, skipped };
+}
+
+/**
+ * Where to send files this tool turned away: pictures dropped on a PDF tool
+ * almost always mean "make a PDF from these".
+ */
+export function betterToolFor(
+  tool: ToolDefinition,
+  skipped: readonly { name: string; type: string }[],
+): ToolDefinition | undefined {
+  if (skipped.length === 0) return undefined;
+  const options = toolsForFiles(skipped).filter((other) => other.id !== tool.id);
+  if (tool.kind === "pdf") {
+    const toPdf = options.find((other) => other.id === "image-to-pdf");
+    if (toPdf) return toPdf;
+  }
+  return options[0];
+}
