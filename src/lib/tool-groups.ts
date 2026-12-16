@@ -79,6 +79,7 @@ export const TOOL_GROUPS: {
       "join-images",
       "split-image",
       "round-image",
+      "read-qr-code",
     ],
   },
   {

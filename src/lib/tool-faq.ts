@@ -1746,6 +1746,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Excel guesses the wrong encoding unless the file says it is UTF-8. This CSV starts with that marker, so names like José or Zoë open correctly.",
     },
   ],
+  "read-qr-code": [
+    {
+      q: "Is my photo uploaded?",
+      a: "No. The code is read in your browser, so a Wi-Fi password or payment code in the picture stays on your device.",
+    },
+    {
+      q: "Does it open the link?",
+      a: "No. It shows the address and the site it goes to, so you can check it first. Fake QR stickers over real ones are a common trick.",
+    },
+    {
+      q: "It says no QR code was found. What now?",
+      a: "Crop the photo so the code fills more of it, and make sure the whole square with its white border is in the picture and in focus.",
+    },
+    {
+      q: "Can it read barcodes too?",
+      a: "Not yet. It reads QR codes, including light codes on a dark background.",
+    },
+  ],
   "file-checksum": [
     {
       q: "Is my file uploaded?",

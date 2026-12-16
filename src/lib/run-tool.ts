@@ -273,6 +273,8 @@ export async function runTool(
       return import("@/lib/data-convert/process").then((m) => m.processCsvToJson(files, onProgress));
     case "json-to-csv":
       return import("@/lib/data-convert/process").then((m) => m.processJsonToCsv(files, onProgress));
+    case "read-qr-code":
+      return import("@/lib/qr/process").then((m) => m.processReadQr(files, onProgress));
     case "file-checksum":
       return import("@/lib/checksum/process").then((m) => m.processFileChecksum(files, onProgress, options));
     case "encrypt-file":

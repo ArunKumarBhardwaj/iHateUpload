@@ -12,6 +12,7 @@ import {
   EyeOff,
   Gauge,
   Hash,
+  QrCode,
   Info,
   KeyRound,
   Languages,
@@ -530,6 +531,7 @@ const ART: Record<ToolId, ReactNode> = {
   "encrypt-file": <><Folder /><Padlock /></>,
   "decrypt-file": <><Folder /><Padlock open /></>,
   "file-checksum": on(<Folder />, "teal", Hash),
+  "read-qr-code": on(<Picture x={11} y={16} w={62} h={50} turn={-4} />, "violet", QrCode),
   "csv-to-json": on(formatPage("CSV", "green"), "orange", "{ }"),
   "json-to-csv": on(formatPage("{ }", "orange"), "green", "CSV"),
 };

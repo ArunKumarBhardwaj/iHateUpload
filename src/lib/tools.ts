@@ -106,6 +106,7 @@ export type ToolId =
   | "file-checksum"
   | "csv-to-json"
   | "json-to-csv"
+  | "read-qr-code"
   | "trim-video"
   | "compress-video"
   | "convert-video"
@@ -2609,6 +2610,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "checksum",
+  },
+  {
+    id: "read-qr-code",
+    slug: "read-qr-code",
+    title: "Read QR Code",
+    shortTitle: "QR from photo",
+    description:
+      "Read the QR code in a photo or screenshot: links, Wi-Fi passwords, UPI payments and plain text.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Read QR code",
+    seoTitle: "Read QR Code From Image Online Free — No Upload",
+    seoDescription:
+      "Scan a QR code from a photo or screenshot in your browser. Shows the link, Wi-Fi password or UPI payee before you open anything. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a photo or screenshot with a QR code in it.",
+      "Click Read QR code.",
+      "Copy the text, and check any link or payee before you use it.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
   },
   {
     id: "csv-to-json",
