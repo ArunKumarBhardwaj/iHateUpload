@@ -14,6 +14,8 @@ const FLAT = 16;
 /** Fewer letters than this in a row could be a gap that happens to line up. */
 const MIN_LETTERS = 3;
 const LETTER = /[\p{L}\p{N}]/u;
+/** How much of each side of a letter's guessed box is left out of the look. */
+const INSET = 0.25;
 
 const at = (m: Matrix, x: number, y: number): [number, number] => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
 
@@ -91,10 +93,12 @@ export function findHiddenText(
       let seen: HiddenText["where"] | null = null;
       if (cx < 0 || cy < 0 || cx >= px.width || cy >= px.height) seen = "outside";
       else {
-        // Every letter and digit marks the band between the baseline and the middle.
-        const a = point(left + w * 0.1, 0.1);
-        const b = point(left + w * 0.9, 0.1);
-        const c = point(left + w * 0.1, 0.5);
+        // Every letter and digit marks the band between the baseline and the middle. Letter
+        // positions come from a stand-in font (pdf.js only names a generic family), so they drift
+        // along a line: the middle of the letter stays on it where its edges may not.
+        const a = point(left + w * INSET, 0.1);
+        const b = point(left + w * (1 - INSET), 0.1);
+        const c = point(left + w * INSET, 0.5);
         const level = flatSpot(px, a, [b[0] - a[0], b[1] - a[1]], [c[0] - a[0], c[1] - a[1]]);
         if (level !== null) seen = level < 110 ? "dark" : "blank";
       }
