@@ -22,7 +22,7 @@ import {
   type FilePreview,
 } from "@/lib/preview";
 import type { ToolDefinition } from "@/lib/tools";
-import { FILE_THUMBNAIL_LIMIT } from "@/lib/use-previews";
+import { FILE_THUMBNAIL_LIMIT, showsThumbnails } from "@/lib/use-previews";
 import { cn, formatBytes } from "@/lib/utils";
 
 /**
@@ -111,7 +111,7 @@ export function FileList({
         {files.map((file, index) => {
           const preview =
             previews.get(file.id) ??
-            (index < FILE_THUMBNAIL_LIMIT && tool.kind !== "media"
+            (index < FILE_THUMBNAIL_LIMIT && showsThumbnails(tool)
               ? PENDING_PREVIEW
               : UNAVAILABLE_PREVIEW);
           const caption = [factsLabel(preview.facts), formatBytes(file.size)]
@@ -182,7 +182,7 @@ export function FileList({
         })}
       </ul>
 
-      {files.length > FILE_THUMBNAIL_LIMIT && (
+      {showsThumbnails(tool) && files.length > FILE_THUMBNAIL_LIMIT && (
         <p className="text-xs text-muted-foreground">
           Showing previews for the first {FILE_THUMBNAIL_LIMIT} files. All{" "}
           {files.length} still get processed.

@@ -54,7 +54,7 @@ import { isWorkflowTool } from "@/lib/workflow/catalog";
 import { shareFragment } from "@/lib/workflow/share";
 import type { FileFacts } from "@/lib/preview";
 import { TOOL_GROUPS } from "@/lib/tool-groups";
-import { useFilePreviews } from "@/lib/use-previews";
+import { showsThumbnails, useFilePreviews } from "@/lib/use-previews";
 import { change, withUse } from "@/lib/my-tools";
 import { cn, downloadBlob, formatBytes } from "@/lib/utils";
 
@@ -205,7 +205,9 @@ export function ToolWorkspace({
   );
 
   const files = job.status === "idle" ? NO_FILES : job.files;
-  const previews = useFilePreviews(files, tool.kind);
+  const studio = options.kind === "photo-editor" || options.kind === "screenshot-studio";
+  const thumbnails = showsThumbnails(tool) && (!studio || files.length > 1);
+  const previews = useFilePreviews(thumbnails ? files : NO_FILES, tool.kind);
 
   const pagedFile =
     options.kind === "organize" ||
@@ -226,6 +228,10 @@ export function ToolWorkspace({
   const pageCount = pagedFacts?.kind === "pdf" ? pagedFacts.pages : 0;
 
   const setFiles = useCallback((next: FileItem[]) => {
+    if (!next.length) {
+      setOptions(current => current.kind === "photo-editor" || current.kind === "screenshot-studio"
+        ? { ...current, layers: [] } : current);
+    }
     setJob(next.length === 0 ? idleJob() : { status: "ready", files: next });
   }, []);
 
@@ -342,7 +348,13 @@ export function ToolWorkspace({
     tool.id === "join-images" ||
     tool.id === "join-audio" ||
     tool.id === "make-gif";
-  const enoughFiles = !needsPair || files.length >= 2;
+  const fileCountHint =
+    tool.id === "file-compare" && files.length !== 2
+      ? files.length < 2 ? "Add a second file to compare." : "Remove files until only two remain."
+      : tool.id === "duplicate-files" && files.length < 2
+        ? "Add at least two files to find duplicates."
+        : null;
+  const enoughFiles = !fileCountHint && (!needsPair || files.length >= 2);
   const canProcess =
     settled && enoughFiles && optionsReady(options, confirmPassword);
 
@@ -427,7 +439,7 @@ export function ToolWorkspace({
 
   /** The tool shows the page, picture or clip itself, large enough to work on. */
   const ownPreview =
-    optionsInCanvas || pagePreview || options.kind === "markup" || options.kind === "image-redact" || tool.kind === "media";
+    studio || optionsInCanvas || pagePreview || options.kind === "markup" || options.kind === "image-redact" || tool.kind === "media";
 
   const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
   const largeJob = shouldWarnLargeJob(totalBytes, pageCount);
@@ -586,7 +598,10 @@ export function ToolWorkspace({
 
         {(settled || busy) && options.kind !== "ask" && (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
-            <div className="min-w-0 space-y-5 lg:min-h-[calc(100dvh-6.5rem)] lg:rounded-[1.75rem] lg:bg-surface lg:p-8 lg:shadow-[inset_0_1px_3px_rgb(27_42_68/0.12)]">
+            <div className={cn(
+              "min-w-0 lg:min-h-[calc(100dvh-6.5rem)] lg:rounded-[1.75rem] lg:bg-surface lg:p-8 lg:shadow-[inset_0_1px_3px_rgb(27_42_68/0.12)]",
+              studio ? "max-lg:contents lg:space-y-5" : "space-y-5",
+            )}>
               {tool.kind === "media" && files[0] ? (
                 <MediaPreview
                   key={files[0].id}
@@ -597,7 +612,7 @@ export function ToolWorkspace({
                 />
               ) : null}
               {hasImagePreview(options) ? (
-                <ImageEffectPreview files={files} options={options} />
+                <ImageEffectPreview files={files} options={options} onOptions={setOptions} disabled={locked} />
               ) : null}
               {options.kind === "scan" ? (
                 <ScanStudio
@@ -805,13 +820,15 @@ export function ToolWorkspace({
                     ) : null}
                     {largeJob && (
                       <p className="font-medium text-ink">
-                        This file is large for this device. Stay on Light, or
-                        expect a wait.
+                        {tool.kind === "file"
+                          ? "Large files can take a while. Keep this tab open until the job finishes."
+                          : "This file is large for this device. Stay on Light, or expect a wait."}
                       </p>
                     )}
                     {reorderable && files.length > 1 && (
                       <p>Output follows the order of the cards.</p>
                     )}
+                    {fileCountHint && <p className="font-medium text-ink">{fileCountHint}</p>}
                     {needsPair && tool.id !== "compare-pdfs" && files.length < 2 && (
                       <p className="font-medium text-ink">
                         {tool.kind === "image"

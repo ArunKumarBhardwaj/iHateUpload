@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -9,12 +10,36 @@ import { ToolCardGrid } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
 import { CreatePdfEditor } from "@/components/create-pdf-editor";
 import { ExamPhotoStudio } from "@/components/exam-photo/exam-photo-studio";
+import { PasswordGenerator } from "@/components/password-generator";
+import { QrGenerator } from "@/components/qr-generator";
+import { InvoiceGenerator, ReceiptGenerator } from "@/components/invoice-generator";
+import { CsvStudio } from "@/components/csv-studio";
+import { ColorPicker } from "@/components/color-picker";
+import { MarkdownEditor } from "@/components/markdown-editor";
+import { FileInspector } from "@/components/file-inspector";
+import { GradientGenerator } from "@/components/gradient-generator";
+import { RegexTester } from "@/components/regex-tester";
 import { ToolWorkspace } from "@/components/tool-workspace";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
 import { relatedTools } from "@/lib/tool-areas";
-import { getTool, TOOLS } from "@/lib/tools";
+import { getTool, TOOLS, type ToolId } from "@/lib/tools";
+
+const editors: Partial<Record<ToolId, ComponentType>> = {
+  "exam-photo": ExamPhotoStudio,
+  "create-pdf": CreatePdfEditor,
+  "password-generator": PasswordGenerator,
+  "qr-generator": QrGenerator,
+  "invoice-generator": InvoiceGenerator,
+  "csv-studio": CsvStudio,
+  "receipt-generator": ReceiptGenerator,
+  "markdown-editor": MarkdownEditor,
+  "file-inspector": FileInspector,
+  "gradient-generator": GradientGenerator,
+  "regex-tester": RegexTester,
+  "color-picker": ColorPicker,
+};
 
 type ToolPageProps = PageProps<"/tools/[slug]">;
 
@@ -57,6 +82,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const related = relatedTools(tool, 8);
 
   const faq = TOOL_FAQ[tool.id];
+  const Editor = editors[tool.id];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -108,8 +134,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       {/* Small enough that the drop area, the reason people came, is on the first screen. Once a file
           is open on a wide screen, the settings card carries the name and this makes room. */}
       <div className="mb-5 flex items-start gap-3 sm:mb-6 sm:items-center sm:gap-4 lg:group-has-data-panes/tool:hidden">
-        {/* The drop area draws the tool large; these two have no drop area. */}
-        {tool.id === "exam-photo" || tool.id === "create-pdf" ? <ToolIcon id={tool.id} className="size-13 sm:size-20" /> : null}
+        {Editor ? <ToolIcon id={tool.id} className="size-13 sm:size-20" /> : null}
         <div className="min-w-0 flex-1">
           <h1 className="text-balance text-[1.9rem] leading-none font-bold text-ink sm:text-5xl">
             {tool.title}
@@ -122,13 +147,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
       </div>
 
       {/* Keyed so navigating between tools starts from a clean workspace. */}
-      {tool.id === "exam-photo" ? (
-        <ExamPhotoStudio />
-      ) : tool.id === "create-pdf" ? (
-        <CreatePdfEditor />
-      ) : (
-        <ToolWorkspace key={tool.id} tool={tool} />
-      )}
+      {Editor ? <Editor key={tool.id} /> : <ToolWorkspace key={tool.id} tool={tool} />}
 
       <section className="mt-20">
         <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">

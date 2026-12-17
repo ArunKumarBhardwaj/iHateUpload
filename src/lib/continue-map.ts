@@ -73,6 +73,8 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "png-to-jpg": ["compress-image", "resize-image", "image-to-pdf"],
   "jpg-to-png": ["compress-image", "resize-image", "image-to-pdf"],
   "jpg-to-webp": ["compress-image", "resize-image", "image-to-pdf"],
+  "photo-editor": ["compress-image", "watermark-image", "resize-image"],
+  "screenshot-studio": ["compress-image", "redact-image", "social-image"],
   "crop-image": ["compress-image", "rotate-image", "image-to-pdf"],
   "rotate-image": ["crop-image", "compress-image", "image-to-pdf"],
   "compress-to-size": ["image-to-pdf", "resize-image"],

@@ -37,7 +37,7 @@ export const AREAS: Area[] = [
     sections: [section("compress", isPicture), section("image", undefined, "Edit images"), section("convert-image"), section("to-pdf", isPicture, "Pictures to PDF")],
   },
   { id: "media", title: "Video & audio", sections: [section("video"), section("audio")] },
-  { id: "files", title: "Files", sections: [section("files")] },
+  { id: "files", title: "Files & utilities", sections: [section("files"), section("utilities")] },
 ];
 
 /** The area and group an address like /tools#security means, old names included. */
@@ -57,10 +57,10 @@ export const POPULAR: ToolId[] = [
   "word-to-pdf",
   "edit-pdf",
   "sign-pdf",
-  "annotate-pdf",
+  "photo-editor",
   "pdf-to-jpg",
   "image-to-pdf",
-  "protect-pdf",
+  "screenshot-studio",
   "compress-image",
   "heic-to-jpg",
   "compress-video",

@@ -14,9 +14,9 @@ import { cn, formatBytes } from "@/lib/utils";
 
 const AREA_CARDS: Record<AreaId, { line: string; show: ToolId[] }> = {
   pdf: { line: "Everything for a PDF", show: ["merge-pdf", "compress-pdf", "pdf-to-word", "sign-pdf"] },
-  images: { line: "Shrink, crop, convert", show: ["compress-image", "crop-image", "heic-to-jpg", "round-image"] },
+  images: { line: "Edit, frame and convert", show: ["compress-image", "photo-editor", "screenshot-studio", "heic-to-jpg"] },
   media: { line: "Make it fit, or take the sound", show: ["compress-video", "trim-video", "convert-audio"] },
-  files: { line: "Zip, unzip and lock", show: ["extract-zip", "create-zip", "encrypt-file"] },
+  files: { line: "Zip, check and generate", show: ["extract-zip", "file-hash", "password-generator", "qr-generator"] },
 };
 
 export function HomePage({ toolCount }: { toolCount: number }) {

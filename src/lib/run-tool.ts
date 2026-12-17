@@ -116,6 +116,17 @@ export async function runTool(
       return processSignPdf(files, onProgress, options);
     case "annotate-pdf":
       return processMarkup(files, onProgress, options);
+    case "receipt-generator":
+    case "file-inspector":
+    case "markdown-editor":
+    case "gradient-generator":
+    case "regex-tester":
+    case "password-generator":
+    case "invoice-generator":
+    case "csv-studio":
+    case "color-picker":
+    case "qr-generator":
+      throw new Error("Open this tool directly to use its editor.");
     case "create-pdf":
       throw new Error("Create PDF starts from a blank page, not a file.");
     case "fill-pdf-form":
@@ -233,6 +244,10 @@ export async function runTool(
       return import("@/lib/image-tools/process").then((m) => m.processSplitImage(files, onProgress, options));
     case "remove-white-background":
       return import("@/lib/image-tools/process").then((m) => m.processCutout(files, onProgress, options));
+    case "photo-editor":
+      return import("@/lib/image-tools/process").then((m) => m.processPhotoEditor(files, onProgress, options));
+    case "screenshot-studio":
+      return import("@/lib/image-tools/process").then((m) => m.processScreenshot(files, onProgress, options));
     case "round-image":
       return import("@/lib/image-tools/process").then((m) => m.processRoundImage(files, onProgress, options));
     case "social-image":
@@ -265,6 +280,10 @@ export async function runTool(
       return import("@/lib/privacy-check/process").then((m) => m.processPrivacyCheck(files, onProgress));
     case "pdf-info":
       return import("@/lib/pdf-extra").then((m) => m.processInspectPdf(files, onProgress));
+    case "file-hash":
+    case "file-compare":
+    case "duplicate-files":
+      return import("@/lib/file-tools/check").then((m) => m.checkFiles(id, files, onProgress));
     case "create-zip":
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
     case "extract-zip":

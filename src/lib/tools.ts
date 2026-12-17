@@ -13,6 +13,16 @@ export type ToolId =
   | "organize-pdf"
   | "sign-pdf"
   | "annotate-pdf"
+  | "password-generator"
+  | "invoice-generator"
+  | "csv-studio"
+  | "color-picker"
+  | "qr-generator"
+  | "receipt-generator"
+  | "file-inspector"
+  | "markdown-editor"
+  | "gradient-generator"
+  | "regex-tester"
   | "create-pdf"
   | "fill-pdf-form"
   | "edit-pdf"
@@ -76,6 +86,8 @@ export type ToolId =
   | "join-images"
   | "split-image"
   | "remove-white-background"
+  | "photo-editor"
+  | "screenshot-studio"
   | "round-image"
   | "social-image"
   | "convert-image"
@@ -99,6 +111,9 @@ export type ToolId =
   | "gif-to-pdf"
   | "bmp-to-pdf"
   | "text-to-pdf"
+  | "file-hash"
+  | "file-compare"
+  | "duplicate-files"
   | "create-zip"
   | "extract-zip"
   | "encrypt-file"
@@ -144,7 +159,7 @@ export type ToolDefinition = {
   /** Crawlable how-to steps for the tool page. */
   seoHowTo: [string, string, string];
   showInNav: boolean;
-  /** "file" tools take anything, so they never preview or chain by format. */
+  /** "file" covers general files and standalone utilities outside the media and PDF workflows. */
   kind: "image" | "pdf" | "file" | "media";
   ui:
     | MediaUi
@@ -212,6 +227,8 @@ export type ToolDefinition = {
     | "image-convert"
     | "svg-png"
     | "image-cutout"
+    | "photo-editor"
+    | "screenshot-studio"
     | "image-round"
     | "gif"
     | "social"
@@ -699,6 +716,216 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "pdf",
     ui: "markup",
+  },
+  {
+    id: "password-generator",
+    slug: "password-generator",
+    title: "Password Generator",
+    shortTitle: "Password Generator",
+    description: "Create a strong random password with the length and characters you choose.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Generate password",
+    seoTitle: "Free Online Password Generator — No Upload",
+    seoDescription: "Create a strong random password with the length and characters you choose. Everything runs in your browser.",
+    seoHowTo: [
+      "Choose the length and character sets.",
+      "Generate a password or use the first suggestion.",
+      "Copy it to your password manager.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "invoice-generator",
+    slug: "invoice-generator",
+    title: "Invoice Generator",
+    shortTitle: "Invoice Generator",
+    description: "Make an invoice with itemized charges, tax and discounts. Print it or save a PDF.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Create invoice",
+    seoTitle: "Free Online Invoice Generator — No Upload",
+    seoDescription: "Make an invoice with itemized charges, tax and discounts. Print it or save a PDF. Everything runs in your browser.",
+    seoHowTo: [
+      "Enter your business and customer details.",
+      "Add items, quantities and rates. Check the total.",
+      "Print the invoice or save it as a PDF.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "csv-studio",
+    slug: "csv-studio",
+    title: "CSV Studio",
+    shortTitle: "CSV Studio",
+    description: "View, edit, sort and clean CSV or TSV data. Find rows and remove duplicates.",
+    accept: "text/csv,text/tab-separated-values,.csv,.tsv",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Open CSV",
+    seoTitle: "Free Online CSV Studio — No Upload",
+    seoDescription: "View, edit, sort and clean CSV or TSV data. Find rows and remove duplicates. Everything runs in your browser.",
+    seoHowTo: [
+      "Choose a CSV or TSV file, or paste a table.",
+      "Search, sort or edit cells and review the rows.",
+      "Download the edited data.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "color-picker",
+    slug: "color-picker",
+    title: "Color Picker",
+    shortTitle: "Pick a color",
+    description: "Pick a color, copy HEX, RGB, HSL or HSV values and explore tints and shades.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Pick a color",
+    seoTitle: "Free Color Picker and HEX to RGB Converter",
+    seoDescription: "Choose a color, adjust hue and opacity, then copy HEX, RGB, HSL or HSV values.",
+    seoHowTo: [
+      "Paste a HEX, RGB or HSL color or use the picker.",
+      "Adjust the sliders or choose a lighter or darker swatch.",
+      "Copy the color in the format you need.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "qr-generator",
+    slug: "qr-generator",
+    title: "QR Code Generator",
+    shortTitle: "QR Code Generator",
+    description: "Turn links, text and Wi-Fi details into QR codes. Download a PNG or SVG.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Create QR code",
+    seoTitle: "Free Online QR Code Generator — No Upload",
+    seoDescription: "Turn links, text and Wi-Fi details into QR codes. Download a PNG or SVG. Everything runs in your browser.",
+    seoHowTo: [
+      "Enter a link, text or Wi-Fi details.",
+      "Choose colors and error correction, then check the preview.",
+      "Save a PNG for screens or a scalable SVG for print.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "receipt-generator",
+    slug: "receipt-generator",
+    title: "Receipt Generator",
+    shortTitle: "Receipt Generator",
+    description: "Record a payment with itemized charges, tax, discounts and a payment method. Print it or save a PDF.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Create receipt",
+    seoTitle: "Free Online Receipt Generator — No Upload",
+    seoDescription: "Record a payment with itemized charges, tax, discounts and a payment method. Print it or save a PDF. Everything runs in your browser.",
+    seoHowTo: [
+      "Enter the receipt number, date and payment method.",
+      "Add the business, payer, items and taxes.",
+      "Confirm the amount paid and print or save the receipt as a PDF.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "file-inspector",
+    slug: "file-inspector",
+    title: "File Inspector",
+    shortTitle: "File Inspector",
+    description: "Check file signatures, metadata and SHA-256. See whether a file matches its extension.",
+    accept: "*/*",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Inspect file",
+    seoTitle: "Free Online File Inspector — No Upload",
+    seoDescription: "Check file signatures, metadata and SHA-256. See whether a file matches its extension. Everything runs in your browser.",
+    seoHowTo: [
+      "Choose a file to inspect.",
+      "Compare the detected type with the filename.",
+      "Review the metadata, checksum and opening bytes.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "markdown-editor",
+    slug: "markdown-editor",
+    title: "Markdown Editor",
+    shortTitle: "Markdown Editor",
+    description: "Write Markdown with a live preview, then export Markdown, HTML or PDF.",
+    accept: "text/markdown,.md,.markdown",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Edit Markdown",
+    seoTitle: "Free Online Markdown Editor — No Upload",
+    seoDescription: "Write Markdown with a live preview, then export Markdown, HTML or PDF. Everything runs in your browser.",
+    seoHowTo: [
+      "Open a Markdown file or start typing.",
+      "Use the formatting toolbar and check the preview.",
+      "Save Markdown or HTML, or use the print dialog to save a PDF.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "gradient-generator",
+    slug: "gradient-generator",
+    title: "Gradient Generator",
+    shortTitle: "Gradient Generator",
+    description: "Design linear and radial gradients. Copy CSS or save a PNG or SVG.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Make gradient",
+    seoTitle: "Free Online Gradient Generator — No Upload",
+    seoDescription: "Design linear and radial gradients. Copy CSS or save a PNG or SVG. Everything runs in your browser.",
+    seoHowTo: [
+      "Start from a preset or choose colors.",
+      "Adjust the stops and direction in the preview.",
+      "Copy the CSS or download a PNG or SVG.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "regex-tester",
+    slug: "regex-tester",
+    title: "Regex Tester",
+    shortTitle: "Regex Tester",
+    description: "Test JavaScript regular expressions with live highlighting, capture groups and replacements.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Test regex",
+    seoTitle: "Free Online Regex Tester — No Upload",
+    seoDescription: "Test JavaScript regular expressions with live highlighting, capture groups and replacements. Everything runs in your browser.",
+    seoHowTo: [
+      "Enter a pattern and choose flags.",
+      "Paste sample text and review matches and capture groups.",
+      "Try a replacement and copy the result.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
   },
   {
     id: "create-pdf",
@@ -1970,6 +2197,48 @@ export const TOOLS: ToolDefinition[] = [
     ui: "image-cutout",
   },
   {
+    id: "photo-editor",
+    slug: "photo-editor",
+    title: "Photo Editor",
+    shortTitle: "Edit photos",
+    description: "Crop, adjust light and color, draw or add text and image layers.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Save photo",
+    seoTitle: "Free Online Photo Editor — No Upload",
+    seoDescription: "Edit photos privately in your browser. Adjust brightness, contrast, warmth and saturation, then save as PNG, JPG or WebP.",
+    seoHowTo: [
+      "Choose one or more pictures.",
+      "Adjust the photo, draw on the preview or add text and image layers.",
+      "Pick an output format, click Save photo and download the result.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "photo-editor",
+  },
+  {
+    id: "screenshot-studio",
+    slug: "screenshot-studio",
+    title: "Screenshot Studio",
+    shortTitle: "Frame screenshots",
+    description: "Frame a screenshot in a phone or laptop and add arrows, highlights and text.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Frame screenshot",
+    seoTitle: "Screenshot Studio — Frame Screenshots Online Free",
+    seoDescription: "Give screenshots a light or dark window frame, custom background and shadow. Save a PNG without uploading anything.",
+    seoHowTo: [
+      "Choose one or more screenshots.",
+      "Choose a frame and background, then draw or add text over the preview.",
+      "Click Frame screenshot and save the PNG.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "screenshot-studio",
+  },
+  {
     id: "round-image",
     slug: "round-image",
     title: "Round Image Corners",
@@ -2683,6 +2952,48 @@ export const TOOLS: ToolDefinition[] = [
     ui: "none",
   },
   {
+    id: "file-hash",
+    slug: "file-hash",
+    title: "File Hash",
+    shortTitle: "SHA-256 checksum",
+    description: "Calculate a file’s SHA-256 checksum and check it against a trusted value.",
+    accept: "*/*",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Calculate hash",
+    seoTitle: "SHA-256 File Hash and Checksum Verifier Online",
+    seoDescription: "Calculate and verify a SHA-256 checksum for any file in your browser. No upload.",
+    seoHowTo: [
+      "Choose a file.",
+      "Click Calculate hash to get its SHA-256 checksum.",
+      "Copy the hash or paste a trusted checksum to verify the file.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "file-compare",
+    slug: "file-compare",
+    title: "Compare Files",
+    shortTitle: "Compare files",
+    description: "Check whether two files are identical, byte for byte.",
+    accept: "*/*",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Compare files",
+    seoTitle: "Compare Two Files Online Byte by Byte",
+    seoDescription: "Compare any two files in your browser. Check whether their bytes match and find the first difference in files of equal size.",
+    seoHowTo: [
+      "Choose two files of any format.",
+      "Click Compare files.",
+      "Read the result or save the comparison as text.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
     id: "json-to-csv",
     slug: "json-to-csv",
     title: "JSON to CSV",
@@ -2700,6 +3011,27 @@ export const TOOLS: ToolDefinition[] = [
       "Add a .json or .jsonl file.",
       "Click Convert to CSV.",
       "Download the CSV and open it in Excel or Google Sheets.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "duplicate-files",
+    slug: "duplicate-files",
+    title: "Find Duplicate Files",
+    shortTitle: "Find duplicates",
+    description: "Group files with matching contents and see how much space the extra copies use.",
+    accept: "*/*",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Find duplicates",
+    seoTitle: "Duplicate File Finder Online by Content",
+    seoDescription: "Find duplicate files by size and SHA-256 checksum even if their names differ. Everything runs on your device.",
+    seoHowTo: [
+      "Choose two or more files.",
+      "Click Find duplicates.",
+      "Review each group of matching files or download the list.",
     ],
     showInNav: true,
     kind: "file",

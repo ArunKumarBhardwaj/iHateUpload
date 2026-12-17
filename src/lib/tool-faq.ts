@@ -394,6 +394,106 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. The PDF is opened, marked and saved in your browser tab.",
     },
   ],
+  "password-generator": [
+    {
+      q: "Where is my password stored?",
+      a: "The generator uses Web Crypto in this tab. It does not save passwords. If you copy one, your device may keep it in clipboard history.",
+    },
+    {
+      q: "Can I exclude confusing characters?",
+      a: "Yes. Turn on the option to avoid similar characters such as zero and the letter O.",
+    },
+  ],
+  "invoice-generator": [
+    {
+      q: "Can I add tax and a discount?",
+      a: "Yes. Enter the rates and check the totals before printing.",
+    },
+    {
+      q: "Where do my client details go?",
+      a: "The invoice stays in this tab. Save a copy before closing it.",
+    },
+  ],
+  "csv-studio": [
+    {
+      q: "Can I open a tab-separated file?",
+      a: "Yes. CSV Studio accepts TSV as well as comma-separated data.",
+    },
+    {
+      q: "Will it change the original file?",
+      a: "No. Download a new copy when your edits are ready.",
+    },
+  ],
+  "color-picker": [
+    {
+      q: "How do I keep transparency?",
+      a: "Lower opacity and copy HEX, RGB or HSL. The last two digits of an eight-digit HEX color store its opacity.",
+    },
+    {
+      q: "How do I sample a color from my screen?",
+      a: "Click the color swatch and look for an eyedropper in your browser’s color picker. Availability depends on your device.",
+    },
+  ],
+  "qr-generator": [
+    {
+      q: "Do these QR codes expire?",
+      a: "No. The code holds the content directly. If you encode a link, its destination needs to stay available.",
+    },
+    {
+      q: "Is a Wi-Fi QR code private?",
+      a: "Anyone who can see the code can read the password. Only share it with people you trust.",
+    },
+  ],
+  "receipt-generator": [
+    {
+      q: "Can I make a receipt for a cash payment?",
+      a: "Yes. Choose Cash, enter the items and check the total paid before printing.",
+    },
+    {
+      q: "Does this tool process payments?",
+      a: "No. It creates a record for a payment you have already received.",
+    },
+  ],
+  "file-inspector": [
+    {
+      q: "Does a matching signature prove a file is safe?",
+      a: "No. A signature identifies some formats by their opening bytes. It cannot rule out harmful content.",
+    },
+    {
+      q: "Can I inspect a file without an extension?",
+      a: "Yes. Common binary formats can be recognized from the contents. Other files may be unidentified.",
+    },
+  ],
+  "markdown-editor": [
+    {
+      q: "Does the preview run HTML scripts?",
+      a: "No. The preview restricts embedded HTML and external content.",
+    },
+    {
+      q: "Can I save a PDF?",
+      a: "Yes. Choose the print option, then select Save as PDF in your browser.",
+    },
+  ],
+  "gradient-generator": [
+    {
+      q: "Which export should I use?",
+      a: "Use CSS on the web, SVG for scalable artwork or PNG for a fixed-size image.",
+    },
+    {
+      q: "Can I add colors between the endpoints?",
+      a: "Yes. Add a color stop and set its position.",
+    },
+  ],
+  "regex-tester": [
+    {
+      q: "Which regex engine does this use?",
+      a: "The JavaScript regular expression engine built into your browser.",
+    },
+    {
+      q: "Why did matching stop?",
+      a: "Long-running patterns and large results are limited to keep your tab responsive. Try a shorter sample or simplify the pattern.",
+    },
+  ],
   "create-pdf": [
     {
       q: "Is what I write saved or sent anywhere?",
@@ -1274,6 +1374,26 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "PNG, because JPG cannot store a see-through background.",
     },
   ],
+  "photo-editor": [
+    {
+      q: "Can I edit several photos together?",
+      a: "Yes. The preview shows the first photo. The same settings apply to each picture, with crops centered on each one.",
+    },
+    {
+      q: "How do I keep a transparent background?",
+      a: "Save as PNG or WebP. JPG fills transparent areas with white.",
+    },
+  ],
+  "screenshot-studio": [
+    {
+      q: "Can I frame a screenshot without showing a window bar?",
+      a: "Choose None under Window. The background, padding, rounded corners and shadow still apply.",
+    },
+    {
+      q: "Does the frame hide private details?",
+      a: "No. Use Redact Image to cover sensitive information before you frame a screenshot.",
+    },
+  ],
   "round-image": [
     {
       q: "Is my photo uploaded?",
@@ -1662,6 +1782,36 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     {
       q: "Does it work with Hindi?",
       a: "Yes. Hindi and other Indian scripts are drawn with a fitting font. Copying that text out of a PDF can still mix up some joined letters.",
+    },
+  ],
+  "file-hash": [
+    {
+      q: "Where do I get the expected checksum?",
+      a: "Look for a SHA-256 checksum from the publisher of your download. Paste its 64 hexadecimal characters beside the result. Uppercase and lowercase both work.",
+    },
+    {
+      q: "Does a match mean the file is safe?",
+      a: "A match confirms that the file has the expected contents. You still need to trust the source of the checksum.",
+    },
+  ],
+  "file-compare": [
+    {
+      q: "Do the filenames have to match?",
+      a: "No. The comparison checks file sizes first, then reads equal-sized files byte by byte until it finds a difference.",
+    },
+    {
+      q: "Can two documents look the same and still differ?",
+      a: "Yes. A change in embedded metadata or compression can change the bytes without changing the appearance.",
+    },
+  ],
+  "duplicate-files": [
+    {
+      q: "How are duplicates identified?",
+      a: "Files with the same size and SHA-256 checksum appear together, even if their names differ. Edited or resized photos usually have different checksums.",
+    },
+    {
+      q: "Will it delete extra copies?",
+      a: "No. You get a list to review. The space shown counts every copy after the first in each group.",
     },
   ],
   "create-zip": [

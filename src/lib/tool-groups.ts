@@ -68,6 +68,8 @@ export const TOOL_GROUPS: {
     title: "Image tools",
     description: "Crop, resize, join, watermark, hide private parts, or remove a white background.",
     tools: [
+      "photo-editor",
+      "screenshot-studio",
       "crop-image",
       "resize-image",
       "rotate-image",
@@ -203,10 +205,16 @@ export const TOOL_GROUPS: {
     ],
   },
   {
+    id: "utilities",
+    title: "Everyday tools",
+    description: "Make passwords, invoices and QR codes, pick colors or edit spreadsheet data.",
+    tools: ["password-generator", "invoice-generator", "receipt-generator", "csv-studio", "markdown-editor", "color-picker", "gradient-generator", "qr-generator", "regex-tester"],
+  },
+  {
     id: "files",
     title: "Files & data",
     description: "Zip and unzip, lock any file, check a download, or switch between CSV and JSON.",
-    tools: ["create-zip", "extract-zip", "encrypt-file", "decrypt-file", "file-checksum", "csv-to-json", "json-to-csv"],
+    tools: ["create-zip", "extract-zip", "encrypt-file", "decrypt-file", "file-inspector", "file-checksum", "file-hash", "file-compare", "duplicate-files", "csv-to-json", "json-to-csv"],
   },
 ];
 

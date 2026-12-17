@@ -1112,6 +1112,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
     case "svg-png":
     case "image-pdf":
     case "image-cutout":
+    case "photo-editor":
+    case "screenshot-studio":
     case "image-round":
     case "gif":
     case "social":
@@ -1180,6 +1182,8 @@ export function optionsReady(
     case "svg-png":
     case "image-pdf":
     case "image-cutout":
+    case "photo-editor":
+    case "screenshot-studio":
     case "image-round":
     case "gif":
     case "social":
