@@ -17,6 +17,7 @@
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "culori": "4.0.2",
+        "diff": "8.0.4",
         "fflate": "0.8.2",
         "harfbuzzjs": "1.6.3",
         "hash-wasm": "^4.13.0",
