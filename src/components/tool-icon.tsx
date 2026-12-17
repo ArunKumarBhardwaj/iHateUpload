@@ -339,6 +339,7 @@ const ART: Record<ToolId, ReactNode> = {
   "file-inspector": on(<Page x={16} y={11} lines={3} />, "blue", ScanEye),
   "markdown-editor": on(<Page x={16} y={11} lines={2} />, "violet", TextCursorInput),
   "gradient-generator": on(photo, "pink", Blend),
+  "word-counter": on(<Page x={16} y={11} lines={4} />, "blue", TextCursorInput),
   "regex-tester": on(<Page x={16} y={11} lines={2} />, "dark", Regex),
   "create-pdf": on(<Page x={16} y={11} lines={2} />, "red", Plus),
 

@@ -208,7 +208,7 @@ export const TOOL_GROUPS: {
     id: "utilities",
     title: "Everyday tools",
     description: "Make passwords, invoices and QR codes, pick colors or edit spreadsheet data.",
-    tools: ["password-generator", "invoice-generator", "receipt-generator", "csv-studio", "markdown-editor", "color-picker", "gradient-generator", "qr-generator", "regex-tester"],
+    tools: ["password-generator", "invoice-generator", "receipt-generator", "csv-studio", "markdown-editor", "word-counter", "color-picker", "gradient-generator", "qr-generator", "regex-tester"],
   },
   {
     id: "files",

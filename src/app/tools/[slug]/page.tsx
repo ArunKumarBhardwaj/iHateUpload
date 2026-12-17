@@ -18,6 +18,7 @@ import { ColorPicker } from "@/components/color-picker";
 import { MarkdownEditor } from "@/components/markdown-editor";
 import { FileInspector } from "@/components/file-inspector";
 import { GradientGenerator } from "@/components/gradient-generator";
+import { WordCounter } from "@/components/word-counter";
 import { RegexTester } from "@/components/regex-tester";
 import { ToolWorkspace } from "@/components/tool-workspace";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
@@ -37,6 +38,7 @@ const editors: Partial<Record<ToolId, ComponentType>> = {
   "markdown-editor": MarkdownEditor,
   "file-inspector": FileInspector,
   "gradient-generator": GradientGenerator,
+  "word-counter": WordCounter,
   "regex-tester": RegexTester,
   "color-picker": ColorPicker,
 };

@@ -484,6 +484,16 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Add a color stop and set its position.",
     },
   ],
+  "word-counter": [
+    {
+      q: "How are characters counted?",
+      a: "A combined accent or family emoji counts as one character. The count without spaces also excludes tabs and line breaks.",
+    },
+    {
+      q: "What separates paragraphs?",
+      a: "A blank line starts a new paragraph. A single line break keeps the text in the same paragraph.",
+    },
+  ],
   "regex-tester": [
     {
       q: "Which regex engine does this use?",

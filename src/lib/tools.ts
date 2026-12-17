@@ -22,6 +22,7 @@ export type ToolId =
   | "file-inspector"
   | "markdown-editor"
   | "gradient-generator"
+  | "word-counter"
   | "regex-tester"
   | "create-pdf"
   | "fill-pdf-form"
@@ -901,6 +902,27 @@ export const TOOLS: ToolDefinition[] = [
       "Start from a preset or choose colors.",
       "Adjust the stops and direction in the preview.",
       "Copy the CSS or download a PNG or SVG.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "word-counter",
+    slug: "word-counter",
+    title: "Word Counter",
+    shortTitle: "Word Counter",
+    description: "Count words, characters, sentences and paragraphs and estimate reading time.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Count words",
+    seoTitle: "Free Word and Character Counter — No Upload",
+    seoDescription: "Count words and characters with or without spaces, check paragraphs and estimate reading time in your browser.",
+    seoHowTo: [
+      "Type or paste text into the editor.",
+      "Read the counts and estimated reading time above the text.",
+      "Select a passage to count it separately.",
     ],
     showInNav: true,
     kind: "file",
