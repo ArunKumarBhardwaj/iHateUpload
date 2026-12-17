@@ -484,6 +484,36 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Add a color stop and set its position.",
     },
   ],
+  "json-formatter": [
+    {
+      q: "Will formatting change long IDs?",
+      a: "The formatter changes whitespace outside strings. Numbers, keys and their order stay intact.",
+    },
+  ],
+  "base64-converter": [
+    {
+      q: "Can I decode binary files?",
+      a: "This converter works with UTF-8 text. Binary data that cannot be read as UTF-8 produces an error.",
+    },
+  ],
+  "diff-checker": [
+    {
+      q: "Does the comparison include spaces?",
+      a: "Yes. Changes to spaces and line breaks count as differences.",
+    },
+  ],
+  "jwt-decoder": [
+    {
+      q: "Does this check whether a token is authentic?",
+      a: "No. Decoding displays the supplied data without verifying the signature, issuer or expiration.",
+    },
+  ],
+  "text-case-converter": [
+    {
+      q: "Which naming styles are available?",
+      a: "Choose camelCase, PascalCase, snake_case or kebab-case for identifiers.",
+    },
+  ],
   "word-counter": [
     {
       q: "How are characters counted?",

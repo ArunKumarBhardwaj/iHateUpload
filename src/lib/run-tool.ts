@@ -120,6 +120,11 @@ export async function runTool(
     case "file-inspector":
     case "markdown-editor":
     case "gradient-generator":
+    case "json-formatter":
+    case "base64-converter":
+    case "diff-checker":
+    case "jwt-decoder":
+    case "text-case-converter":
     case "word-counter":
     case "regex-tester":
     case "password-generator":
