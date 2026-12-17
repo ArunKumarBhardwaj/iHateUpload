@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { OfflineNeeds } from "@/components/offline-needs";
 import { FaqSection } from "@/components/seo/faq-section";
 import { JsonLd } from "@/components/seo/json-ld";
-import { StarTool } from "@/components/star-tool";
+import { EditorUse, StarTool } from "@/components/star-tool";
 import { ToolCardGrid } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
 import { CreatePdfEditor } from "@/components/create-pdf-editor";
@@ -155,7 +155,9 @@ export default async function ToolPage({ params }: ToolPageProps) {
       </div>
 
       {/* Keyed so navigating between tools starts from a clean workspace. */}
-      {Editor ? <Editor key={tool.id} /> : <ToolWorkspace key={tool.id} tool={tool} />}
+      {Editor ? (
+        <EditorUse key={tool.id} id={tool.id}><Editor /></EditorUse>
+      ) : <ToolWorkspace key={tool.id} tool={tool} />}
 
       <section className="mt-20">
         <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">

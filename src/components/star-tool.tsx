@@ -1,14 +1,32 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore, type ReactNode } from "react";
 import { Star } from "lucide-react";
 
-import { change, NONE, snapshot, subscribe, withStar, type MyTools } from "@/lib/my-tools";
+import { change, NONE, snapshot, subscribe, withStar, withUse, type MyTools } from "@/lib/my-tools";
 import type { ToolDefinition } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 export function useMyTools(): MyTools {
   return useSyncExternalStore(subscribe, snapshot, () => NONE);
+}
+
+/** Standalone editors have no file job to mark their first use. */
+export function EditorUse({ id, children }: { id: ToolDefinition["id"]; children: ReactNode }) {
+  const used = useRef(false);
+  function remember() {
+    if (used.current) return;
+    used.current = true;
+    change(mine => withUse(mine, id));
+  }
+
+  return (
+    <div className="contents" onInputCapture={remember} onClickCapture={event => {
+      if (event.target instanceof Element && event.target.closest("button")) remember();
+    }}>
+      {children}
+    </div>
+  );
 }
 
 /** Keeps a tool in the person's own list on the home page. `icon` is the small one on a card. */
