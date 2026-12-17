@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 
+import { ToolBrowser } from "@/components/site-sidebar";
 import { useMyTools } from "@/components/star-tool";
 import { ToolIcon } from "@/components/tool-icon";
 import { knownTools, POPULAR } from "@/lib/tool-areas";
@@ -15,10 +16,14 @@ import { cn } from "@/lib/utils";
 /** The way around the site: the name, two links and search. The tools themselves live on /tools. */
 export function SiteNav() {
   const pathname = usePathname();
+  const drawer = useRef<HTMLDialogElement>(null);
+  const [browsing, setBrowsing] = useState(false);
+  const closeDrawer = () => drawer.current?.close();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
   const show = () => {
+    closeDrawer();
     if (!dialogRef.current?.open) dialogRef.current?.showModal();
     setOpen(true);
   };
@@ -47,7 +52,12 @@ export function SiteNav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-card font-sans text-ink">
-      <nav aria-label="Main" className="flex h-16 items-center gap-0.5 px-5 sm:gap-1 sm:px-6">
+      <nav aria-label="Main" className="flex h-16 items-center gap-0.5 px-2 sm:gap-1 sm:px-6">
+        <button type="button" className="mr-1 grid size-10 shrink-0 place-items-center rounded-xl hover:bg-secondary lg:hidden"
+          aria-label="Open toolbox" aria-haspopup="dialog" aria-expanded={browsing}
+          onClick={() => { drawer.current?.showModal(); setBrowsing(true); }}>
+          <Menu className="size-5" />
+        </button>
         <Link href="/" aria-label="iHateUpload home" className="pressable mr-auto font-display text-[1.45rem] leading-none font-bold tracking-[-0.03em] sm:text-[1.6rem] lg:mr-0 lg:w-58">
           iHateUpload
         </Link>
@@ -64,7 +74,7 @@ export function SiteNav() {
             /
           </kbd>
         </button>
-        <Link href="/tools" aria-current={pathname === "/tools" ? "page" : undefined} className={link("/tools")}>
+        <Link href="/tools" aria-current={pathname === "/tools" ? "page" : undefined} className={cn(link("/tools"), "max-[23rem]:hidden")}>
           All tools
         </Link>
         <Link href="/tools/workflow" aria-current={pathname === "/tools/workflow" ? "page" : undefined} className={cn(link("/tools/workflow"), "max-sm:hidden")}>
@@ -76,6 +86,11 @@ export function SiteNav() {
         </button>
       </nav>
 
+      <dialog ref={drawer} aria-label="Toolbox" onClose={() => setBrowsing(false)}
+        onClick={event => { if (event.target === event.currentTarget) closeDrawer(); }}
+        className="m-0 h-dvh max-h-none w-[min(21rem,90vw)] max-w-none bg-card p-0 text-ink backdrop:bg-ink/35">
+        {browsing && <ToolBrowser onClose={closeDrawer} />}
+      </dialog>
       <dialog
         ref={dialogRef}
         aria-label="Search tools"
