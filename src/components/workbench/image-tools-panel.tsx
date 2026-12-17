@@ -4,7 +4,7 @@ import { CheckRow, Choice, ColourField, NumberField, Slider } from "@/components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SOCIAL_SIZES } from "@/lib/image-tools/layout";
-import type { ImageToolOptions, WatermarkSpot } from "@/lib/image-tools/settings";
+import { IMAGE_DEFAULTS, type ImageToolOptions, type WatermarkSpot } from "@/lib/image-tools/settings";
 import { cn } from "@/lib/utils";
 
 const SPOTS: [WatermarkSpot, string][] = [
@@ -287,6 +287,76 @@ export function ImageToolsPanel({
             disabled={disabled}
             onChange={(trim) => onOptions({ ...o, trim })}
           />
+        </div>
+      );
+
+    case "photo-editor":
+      return (
+        <div className="space-y-4">
+          <Choice label="Center crop" value={o.crop} disabled={disabled}
+            items={[["original", "Original"], ["square", "1:1"], ["portrait", "4:5"], ["wide", "16:9"]]}
+            onPick={(crop) => onOptions({ ...o, crop })} />
+          <Choice label="Rotate" value={o.rotation} disabled={disabled}
+            items={[[0, "0°"], [90, "90°"], [180, "180°"], [270, "270°"]]}
+            onPick={(rotation) => onOptions({ ...o, rotation })} />
+          <CheckRow label="Flip horizontally" checked={o.flip} disabled={disabled}
+            onChange={(flip) => onOptions({ ...o, flip })} />
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filters">
+            {[
+              { name: "Natural", contrast: 100, saturation: 100, warmth: 0 },
+              { name: "Vivid", contrast: 114, saturation: 135, warmth: 0 },
+              { name: "Golden", contrast: 105, saturation: 110, warmth: 36 },
+              { name: "Mono", contrast: 115, saturation: 0, warmth: 0 },
+            ].map(({ name, contrast, saturation, warmth }) => (
+              <Button type="button" key={name} size="sm" variant="outline" disabled={disabled}
+                aria-pressed={o.contrast === contrast && o.saturation === saturation && o.warmth === warmth}
+                className="aria-pressed:border-signal aria-pressed:bg-signal/10"
+                onClick={() => onOptions({ ...o, contrast, saturation, warmth })}>
+                {name}
+              </Button>
+            ))}
+          </div>
+          {(["brightness", "contrast", "saturation", "warmth"] as const).map((key) => (
+            <Slider key={key} label={key[0].toUpperCase() + key.slice(1)} value={o[key]}
+              min={key === "warmth" ? -100 : 0} max={key === "warmth" ? 100 : 200}
+              disabled={disabled} onChange={(value) => onOptions({ ...o, [key]: value })} />
+          ))}
+          <details className="space-y-3">
+            <summary className="cursor-pointer text-sm font-medium">Advanced light adjustments</summary>
+            {(["exposure", "shadows", "highlights"] as const).map(key => (
+              <Slider key={key} label={key[0].toUpperCase() + key.slice(1)} value={o[key]} min={-100} max={100}
+                disabled={disabled} onChange={value => onOptions({ ...o, [key]: value })} />
+            ))}
+          </details>
+          <Choice label="Save as" value={o.format} disabled={disabled}
+            items={[["png", "PNG"], ["jpg", "JPG"], ["webp", "WebP"]]}
+            onPick={(format) => onOptions({ ...o, format })} />
+          <Button type="button" size="sm" variant="outline" disabled={disabled}
+            onClick={() => onOptions(IMAGE_DEFAULTS[o.kind])}>Reset edits</Button>
+        </div>
+      );
+
+    case "screenshot-studio":
+      return (
+        <div className="space-y-4">
+          <Choice label="Window" value={o.frame} disabled={disabled}
+            items={[["none", "None"], ["light", "Light"], ["dark", "Dark"], ["phone", "Phone"], ["laptop", "Laptop"]]}
+            onPick={(frame) => onOptions({ ...o, frame })} />
+          <Choice label="Background" value={o.background} disabled={disabled}
+            items={[["sky", "Sky"], ["sunset", "Sunset"], ["mint", "Mint"], ["solid", "Solid"]]}
+            onPick={(background) => onOptions({ ...o, background })} />
+          {o.background === "solid" && (
+            <ColourField label="Background color" value={o.color} disabled={disabled}
+              onChange={(color) => onOptions({ ...o, color })} />
+          )}
+          <Slider label="Padding" value={o.padding} min={0} max={40} disabled={disabled}
+            onChange={(padding) => onOptions({ ...o, padding })} />
+          <Slider label="Corner radius" value={o.radius} min={0} max={20} disabled={disabled}
+            onChange={(radius) => onOptions({ ...o, radius })} />
+          <Slider label="Shadow" value={o.shadow} min={0} max={100} disabled={disabled || o.padding === 0}
+            onChange={(shadow) => onOptions({ ...o, shadow })} />
+          <Button type="button" size="sm" variant="outline" disabled={disabled}
+            onClick={() => onOptions(IMAGE_DEFAULTS[o.kind])}>Reset frame</Button>
         </div>
       );
 

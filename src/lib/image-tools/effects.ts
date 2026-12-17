@@ -2,6 +2,8 @@
  * The drawing behind the image tools. The live preview and the saved file run
  * the same code; the preview just starts from a smaller picture.
  */
+import { drawLayers } from "./layers";
+import { adjustPhoto, frameLayout, photoCrop } from "./studio";
 import { SOCIAL_SIZES, placeInFrame, planJoin } from "./layout";
 import { cutColour, edgeColour, hexToRgb, mosaicGrid, visibleBox } from "./pixels";
 import type { ImageToolOptions } from "./settings";
@@ -226,4 +228,103 @@ export function fitToSocial(source: HTMLCanvasElement, o: Options<"social">, sca
   const at = placeInFrame(source, canvas, o.fit);
   ctx.drawImage(source, at.x, at.y, at.width, at.height);
   return canvas;
+}
+
+export function editPhoto(source: HTMLCanvasElement, o: Options<"photo-editor">) {
+  const { width: w, height: h } = source;
+  const sideways = o.rotation === 90 || o.rotation === 270;
+  const crop = photoCrop(sideways ? h : w, sideways ? w : h, o.crop);
+  const { canvas, ctx } = newCanvas(crop.width, crop.height);
+  ctx.translate(o.flip ? canvas.width + crop.x : -crop.x, -crop.y);
+  ctx.scale(o.flip ? -1 : 1, 1);
+  if (o.rotation === 90) ctx.translate(h, 0);
+  if (o.rotation === 180) ctx.translate(w, h);
+  if (o.rotation === 270) ctx.translate(0, w);
+  ctx.rotate(o.rotation * Math.PI / 180);
+  ctx.drawImage(source, 0, 0);
+  ctx.resetTransform();
+
+  if (o.brightness !== 100 || o.contrast !== 100 || o.saturation !== 100 || o.warmth || o.exposure || o.shadows || o.highlights) {
+    // Limit the extra pixel buffer for large photos.
+    for (let y = 0; y < canvas.height; y += 256) {
+      const strip = ctx.getImageData(0, y, canvas.width, Math.min(256, canvas.height - y));
+      adjustPhoto(strip.data, o);
+      ctx.putImageData(strip, 0, y);
+    }
+  }
+  drawLayers(canvas, o.layers);
+  if (o.format === "jpg") {
+    ctx.globalCompositeOperation = "destination-over";
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  return canvas;
+}
+
+const GRADIENTS = {
+  sky: ["#7c3aed", "#2563eb", "#06b6d4"],
+  sunset: ["#be185d", "#f97366", "#ffda82"],
+  mint: ["#064e52", "#0f9786", "#bcf7ce"],
+};
+
+export function frameScreenshot(source: HTMLCanvasElement, o: Options<"screenshot-studio">) {
+  const { width: w, height: h } = source;
+  const { width, height, bar, pad, radius, bezel, overhang, base } = frameLayout(w, h, o);
+  const size = clampCanvasSize(width, height, currentCanvasLimits());
+  const { canvas, ctx } = newCanvas(size.width, size.height);
+  ctx.save();
+  ctx.scale(canvas.width / width, canvas.height / height);
+  if (o.background === "solid") {
+    ctx.fillStyle = o.color;
+  } else {
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+    GRADIENTS[o.background].forEach((color, i) => gradient.addColorStop(i / 2, color));
+    ctx.fillStyle = gradient;
+  }
+  ctx.fillRect(0, 0, width, height);
+  ctx.translate(pad + overhang + bezel, pad + bezel);
+  ctx.beginPath();
+  const outer = radius + bezel;
+  ctx.roundRect(-bezel, -bezel, w + 2 * bezel, h + bar + 2 * bezel,
+    base ? [outer, outer, 0, 0] : outer);
+  ctx.save();
+  ctx.shadowColor = `rgba(12, 15, 30, ${o.shadow / 100})`;
+  ctx.shadowBlur = pad * 0.65 * size.scale;
+  ctx.shadowOffsetY = pad * 0.24 * size.scale;
+  ctx.fillStyle = bezel ? "#17191f" : o.frame === "dark" ? "#23252d" : "#fff";
+  ctx.fill();
+  ctx.restore();
+  if (bezel) {
+    if (base) {
+      const metal = ctx.createLinearGradient(0, h + bezel, 0, h + bezel + base);
+      metal.addColorStop(0, "#edf1f5");
+      metal.addColorStop(0.65, "#a6adb7");
+      metal.addColorStop(1, "#545a65");
+      ctx.fillStyle = metal;
+      ctx.beginPath();
+      ctx.roundRect(-bezel - overhang, h + bezel, w + 2 * (bezel + overhang), base, [0, 0, base, base]);
+      ctx.fill();
+      ctx.fillStyle = "#838995";
+      ctx.fillRect(w * 0.42, h + bezel, w * 0.16, base * 0.33);
+    } else {
+      ctx.fillStyle = "#565962";
+      ctx.beginPath();
+      ctx.roundRect(w * 0.41, -bezel * 0.62, w * 0.18, bezel * 0.24, bezel * 0.12);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.roundRect(0, 0, w, h, radius);
+  }
+  ctx.clip();
+  if (bar) {
+    ["#ff605c", "#ffbd44", "#00ca4e"].forEach((color, index) => {
+      ctx.beginPath();
+      ctx.arc(bar * (0.6 + index * 0.5), bar / 2, bar * 0.16, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    });
+  }
+  ctx.drawImage(source, 0, bar);
+  ctx.restore();
+  return drawLayers(canvas, o.layers);
 }

@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { adjustPhoto, photoCrop, frameLayout } from "./studio";
+import { IMAGE_DEFAULTS } from "./settings";
 
 import { gifWriter, lzw, quantise } from "./gif";
 import { buildIco } from "./ico";
@@ -328,4 +330,45 @@ test("an ICO lists each size with the right place and length", () => {
   expect([v.getUint16(2, true), v.getUint16(4, true)]).toEqual([1, 2]);
   expect([ico[6], ico[22]]).toEqual([16, 0]);
   expect(latin(ico.subarray(v.getUint32(22 + 12, true)))).toBe("bb");
+});
+
+describe("photo edits", () => {
+  test("center crops use the final orientation", () => {
+    expect(photoCrop(800, 600, "square")).toEqual({ x: 100, y: 0, width: 600, height: 600 });
+    expect(photoCrop(600, 800, "wide")).toEqual({ x: 0, y: 231, width: 600, height: 338 });
+    expect(photoCrop(1, 1, "portrait").width).toBe(1);
+  });
+
+  test("neutral settings preserve RGBA and monochrome preserves transparency", () => {
+    const pixels = new Uint8ClampedArray([220, 30, 80, 109]);
+    const options = IMAGE_DEFAULTS["photo-editor"];
+    adjustPhoto(pixels, options);
+    expect([...pixels]).toEqual([220, 30, 80, 109]);
+    adjustPhoto(pixels, { ...options, saturation: 0 });
+    expect(pixels[0]).toBe(pixels[1]);
+    expect(pixels[1]).toBe(pixels[2]);
+    expect(pixels[3]).toBe(109);
+  });
+
+  test("frame dimensions include both margins and the optional browser bar", () => {
+    const o = IMAGE_DEFAULTS["screenshot-studio"];
+    expect(frameLayout(800, 500, { ...o, padding: 10, frame: "none" })).toMatchObject({ width: 900, height: 600, bar: 0 });
+    expect(frameLayout(800, 500, { ...o, padding: 0, frame: "dark" })).toMatchObject({ width: 800, height: 540, bar: 40 });
+  });
+});
+
+test("device bezels leave the entire screenshot visible", () => {
+  for (const frame of ["phone", "laptop"] as const) {
+    const layout = frameLayout(400, 800, { ...IMAGE_DEFAULTS["screenshot-studio"], padding: 0, frame });
+    expect(layout.width).toBeGreaterThan(400);
+    expect(layout.height).toBeGreaterThan(800);
+    expect(layout.bar).toBe(0);
+  }
+});
+
+test("shadow and highlight controls target opposite ends of the tonal range", () => {
+  const pixels = new Uint8ClampedArray([30, 30, 30, 255, 230, 230, 230, 255]);
+  adjustPhoto(pixels, { ...IMAGE_DEFAULTS["photo-editor"], shadows: 60, highlights: -60 });
+  expect(pixels[0]).toBeGreaterThan(30);
+  expect(pixels[4]).toBeLessThan(230);
 });

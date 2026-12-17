@@ -11,6 +11,8 @@ import type { ToolOptions } from "@/lib/tool-options";
 import { decodePicture, drawSvgAt, type Decoded } from "./decode";
 import {
   cutBackground,
+  editPhoto,
+  frameScreenshot,
   fitToSocial,
   freeCanvas,
   hideAreas,
@@ -140,6 +142,16 @@ export function processWatermarkImage(files: FileItem[], onProgress: ProgressFn,
 export function processCutout(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {
   const o = expect(options, "image-cutout");
   return redraw(files, onProgress, "transparent", "png", (c) => cutBackground(c, o));
+}
+
+export function processPhotoEditor(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {
+  const o = expect(options, "photo-editor");
+  return redraw(files, onProgress, "edited", o.format === "jpg" ? "jpeg" : o.format, (c) => editPhoto(c, o));
+}
+
+export function processScreenshot(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {
+  const o = expect(options, "screenshot-studio");
+  return redraw(files, onProgress, "framed", "png", (c) => frameScreenshot(c, o));
 }
 
 export function processRoundImage(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {

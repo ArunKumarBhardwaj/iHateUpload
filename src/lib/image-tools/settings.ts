@@ -1,3 +1,4 @@
+import type { Layer } from "./layers";
 import type { JoinSettings, SocialSizeId } from "./layout";
 import type { PageSetup } from "@/lib/image-pdf/layout";
 import type { RatioBox } from "@/lib/tool-options";
@@ -8,6 +9,31 @@ export type PhotoFormat = "jpg" | "png" | "webp";
 
 /** Every option set of the image tools that draw on a canvas, by its `kind` in ToolOptions. */
 export type ImageToolOptions =
+  | {
+      kind: "photo-editor";
+      layers: Layer[];
+      crop: "original" | "square" | "wide" | "portrait";
+      rotation: 0 | 90 | 180 | 270;
+      flip: boolean;
+      brightness: number;
+      contrast: number;
+      saturation: number;
+      warmth: number;
+      shadows: number;
+      highlights: number;
+      exposure: number;
+      format: PhotoFormat;
+    }
+  | {
+      kind: "screenshot-studio";
+      layers: Layer[];
+      frame: "none" | "light" | "dark" | "phone" | "laptop";
+      background: "sky" | "sunset" | "mint" | "solid";
+      color: string;
+      padding: number;
+      radius: number;
+      shadow: number;
+    }
   | { kind: "image-redact"; boxes: RatioBox[]; style: HideStyle }
   | {
       kind: "image-watermark";
@@ -70,6 +96,14 @@ export type ImageToolOptions =
 type Kind = ImageToolOptions["kind"];
 
 export const IMAGE_DEFAULTS: { [K in Kind]: Extract<ImageToolOptions, { kind: K }> } = {
+  "photo-editor": {
+    kind: "photo-editor", layers: [], crop: "original", rotation: 0, flip: false,
+    brightness: 100, contrast: 100, saturation: 100, warmth: 0, shadows: 0, highlights: 0, exposure: 0, format: "png",
+  },
+  "screenshot-studio": {
+    kind: "screenshot-studio", layers: [], frame: "dark", background: "sky", color: "#e2e8f0",
+    padding: 9, radius: 2, shadow: 55,
+  },
   "image-redact": { kind: "image-redact", boxes: [], style: "black" },
   "image-watermark": {
     kind: "image-watermark",
@@ -116,6 +150,11 @@ export const MIN_HIDE_BOX = 0.005;
 
 export function imageOptionsReady(o: ImageToolOptions): boolean {
   switch (o.kind) {
+    case "photo-editor":
+      return [o.brightness, o.contrast, o.saturation].every((v) => within(v, 0, 200)) &&
+        [o.warmth, o.shadows, o.highlights, o.exposure].every((v) => within(v, -100, 100));
+    case "screenshot-studio":
+      return within(o.padding, 0, 40) && within(o.radius, 0, 20) && within(o.shadow, 0, 100);
     case "image-redact":
       return o.boxes.some((b) => b.w >= MIN_HIDE_BOX && b.h >= MIN_HIDE_BOX);
     case "image-watermark":
@@ -142,6 +181,10 @@ export function imageOptionsReady(o: ImageToolOptions): boolean {
 
 export function imageOptionsHint(o: ImageToolOptions): string {
   switch (o.kind) {
+    case "photo-editor":
+      return "Crops use the center of each photo. JPG fills transparent areas with white.";
+    case "screenshot-studio":
+      return "Padding and corners scale with each screenshot. The finished images are saved as PNGs.";
     case "image-redact":
       return "Drag over what you want hidden. Those pixels are replaced in the saved file, and its location data is dropped.";
     case "image-watermark":
