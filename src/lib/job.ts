@@ -13,6 +13,7 @@ export type ResultItem = {
   originalSize: number;
   /** Shown in the result panel when the output is text, not a file. */
   previewText?: string;
+  previewKind?: "file-hash" | "file-compare" | "duplicate-files";
   /** One line under the result, e.g. when a target size was out of reach. */
   note?: string;
   /** PDF to HTML: the page as written, shown in a sandboxed frame. */

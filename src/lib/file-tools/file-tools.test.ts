@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test";
 import JSZip from "jszip";
 import { unzipSync } from "fflate";
 
+import { createFileItems } from "../job";
+import { checkFiles } from "./check";
 import { lockFile, unlockFile } from "./crypt";
 import { makeZip, openZip, safePath } from "./zip";
 
@@ -77,5 +79,51 @@ describe("ZIP", () => {
       if (sig === 0x02014b50) locked[i + 8] |= 1;
     }
     expect(openZip(locked)).rejects.toThrow(/password/);
+  });
+});
+
+describe("file checks", () => {
+  function inputs(...contents: BlobPart[]) {
+    return createFileItems(contents.map((part, i) => new File([part], `sample-${i}.bin`)));
+  }
+  const noop = () => {};
+
+  test("the displayed and saved checksums match the SHA-256 test vector", async () => {
+    const [result] = await checkFiles("file-hash", inputs("abc"), noop);
+    expect(result.previewText).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+    expect(await result.blob.text()).toBe(result.previewText);
+  });
+
+  test("reads large files in chunks and finds a changed byte past the first chunk", async () => {
+    const bytes = new Uint8Array(2 ** 21 + 1);
+    const files = inputs(bytes);
+    files[0].file.arrayBuffer = () => { throw new Error("Whole file read"); };
+    const [result] = await checkFiles("file-hash", files, noop);
+    expect(result.previewText).toBe(new Bun.CryptoHasher("sha256").update(bytes).digest("hex"));
+    bytes[bytes.length - 1] = 255;
+    const [comparison] = await checkFiles("file-compare", [...files, ...inputs(bytes)], noop);
+    expect(comparison.previewText).toContain("byte 2097153");
+  });
+
+  test("compares exactly two files regardless of name, including empty files", async () => {
+    for (const content of ["", "same"]) {
+      const [same] = await checkFiles("file-compare", inputs(content, content), noop);
+      expect(same.previewText).toContain("identical");
+    }
+    const [different] = await checkFiles("file-compare", inputs("", "a"), noop);
+    expect(different.previewText).toContain("Different file sizes");
+    await expect(checkFiles("file-compare", inputs("a", "b", "c"), noop)).rejects.toThrow(/two/);
+  });
+
+  test("groups renamed copies, counts only extra bytes and skips unique sizes", async () => {
+    const files = inputs("abc", "xyz", "abc", "", "", "unique", "abc");
+    files[5].file.slice = () => { throw new Error("Read a unique size"); };
+    const [report] = await checkFiles("duplicate-files", files, noop);
+    expect(report.previewText).toContain("3 extra copies among 7 files · 6 B");
+    expect(report.previewText).toContain("sample-0.bin\nsample-2.bin\nsample-6.bin");
+    expect(report.previewText).toContain("sample-3.bin\nsample-4.bin");
+    expect(report.previewText).not.toContain("sample-1.bin");
+    const [distinct] = await checkFiles("duplicate-files", inputs("a", "b"), noop);
+    expect(distinct.previewText).toContain("No duplicates");
   });
 });
