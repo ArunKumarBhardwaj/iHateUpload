@@ -71,6 +71,13 @@ export const POPULAR: ToolId[] = [
 export const knownTools = (ids: readonly ToolId[]) => ids.flatMap((id) => byId.get(id) ?? []);
 
 const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
+  "batch-image-studio": ["convert-image", "resize-image", "compress-image"],
+  "compress-image": ["batch-image-studio"],
+  "resize-image": ["batch-image-studio"],
+  "convert-image": ["batch-image-studio"],
+  "resume-builder": ["create-pdf", "word-to-pdf", "compress-pdf"],
+  "create-pdf": ["resume-builder"],
+  "word-to-pdf": ["resume-builder"],
   "image-to-text": ["image-to-excel", "ocr-pdf", "extract-text"],
   "image-to-excel": ["image-to-text", "pdf-to-excel", "csv-studio"],
   "ocr-pdf": ["image-to-text"],

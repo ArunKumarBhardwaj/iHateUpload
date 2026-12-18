@@ -140,6 +140,7 @@ export async function runTool(
     case "word-counter":
     case "regex-tester":
     case "password-generator":
+    case "resume-builder":
     case "invoice-generator":
     case "csv-studio":
     case "color-picker":
@@ -270,6 +271,8 @@ export async function runTool(
       return import("@/lib/image-tools/process").then((m) => m.processRoundImage(files, onProgress, options));
     case "social-image":
       return import("@/lib/image-tools/process").then((m) => m.processSocialImage(files, onProgress, options));
+    case "batch-image-studio":
+      return import("@/lib/image-tools/process").then((m) => m.processBatchImages(files, onProgress, options));
     case "convert-image":
       return import("@/lib/image-tools/process").then((m) => m.processConvertImage(files, onProgress, options));
     case "webp-to-png":

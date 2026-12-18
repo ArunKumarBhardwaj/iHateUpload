@@ -61,6 +61,15 @@ export type ImageToolOptions =
   | { kind: "image-split"; rows: number; cols: number }
   | ({ kind: "image-pdf" } & PageSetup)
   | {
+      kind: "image-batch";
+      format: PhotoFormat | "auto";
+      quality: number;
+      background: string;
+      resize: boolean;
+      maxEdge: number;
+      prefix: string;
+    }
+  | {
       kind: "image-convert";
       format: PhotoFormat;
       /** 10-100; JPG and WebP only. */
@@ -135,6 +144,7 @@ export const IMAGE_DEFAULTS: { [K in Kind]: Extract<ImageToolOptions, { kind: K 
   },
   "image-split": { kind: "image-split", rows: 3, cols: 3 },
   "image-pdf": { kind: "image-pdf", page: "fit", margin: "none" },
+  "image-batch": { kind: "image-batch", format: "auto", quality: 85, background: "#ffffff", resize: true, maxEdge: 1920, prefix: "" },
   "image-convert": { kind: "image-convert", format: "jpg", quality: 90, background: "#ffffff" },
   "svg-png": { kind: "svg-png", mode: "scale", scale: 2, width: 1024 },
   "image-cutout": {
@@ -175,6 +185,8 @@ export function imageOptionsReady(o: ImageToolOptions): boolean {
       return whole(o.columns, 1, 20) && within(o.gap, 0, 1000);
     case "image-split":
       return whole(o.rows, 1, 20) && whole(o.cols, 1, 20) && o.rows * o.cols > 1;
+    case "image-batch":
+      return (!o.resize || whole(o.maxEdge, 1, 16384)) && within(o.quality, 10, 100);
     case "image-convert":
       return within(o.quality, 10, 100);
     case "svg-png":
@@ -207,6 +219,8 @@ export function imageOptionsHint(o: ImageToolOptions): string {
       return "Choose rows and columns. Each tile is saved as its own picture, numbered left to right.";
     case "image-pdf":
       return "Pictures become pages in list order. A multi-page TIFF keeps all its pages.";
+    case "image-batch":
+      return "Smaller photos keep their size. Animated images use the first frame. Download all to save multiple images as one ZIP.";
     case "image-convert":
       return "Opens JPG, PNG, WebP, AVIF, GIF, BMP, SVG and HEIC. An animated file gives its first frame.";
     case "svg-png":

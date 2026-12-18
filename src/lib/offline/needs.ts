@@ -10,12 +10,12 @@ export type OfflineNeed = "pdf" | "compress" | "documents" | "form" | "ocr" | "b
 /** Put on tool pages as `<meta name="offline-needs">`; the service worker reads it there. */
 export const NEEDS_META = "offline-needs";
 
-const DOCUMENTS: ToolId[] = ["word-to-pdf", "excel-to-pdf", "pptx-to-pdf", "markdown-to-pdf", "csv-to-pdf", "html-to-pdf", "epub-to-pdf", "annotate-pdf", "create-pdf"];
+const DOCUMENTS: ToolId[] = ["word-to-pdf", "excel-to-pdf", "pptx-to-pdf", "markdown-to-pdf", "csv-to-pdf", "html-to-pdf", "epub-to-pdf", "annotate-pdf", "create-pdf", "resume-builder"];
 
 export function offlineNeeds(tool: Pick<ToolDefinition, "id" | "accept">): OfflineNeed[] {
   const needs: OfflineNeed[] = [];
   // Tools that make a PDF show it when they finish, and SVG to PDF checks its drawing with the viewer.
-  if (tool.accept.includes(".pdf") || tool.id.endsWith("-to-pdf")) needs.push("pdf");
+  if (tool.accept.includes(".pdf") || tool.id.endsWith("-to-pdf") || tool.id === "resume-builder") needs.push("pdf");
   if (tool.id === "compress-pdf") needs.push("compress");
   if (DOCUMENTS.includes(tool.id)) needs.push("documents");
   if (tool.id === "fill-pdf-form") needs.push("form");

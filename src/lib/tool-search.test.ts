@@ -20,6 +20,10 @@ test("direction matters: to and from PDF are different tools", () => {
 });
 
 test("other words for the same job work", () => {
+  expect(first("bulk resize photos")).toBe("batch-image-studio");
+  expect(first("batch rename images")).toBe("batch-image-studio");
+  expect(first("cv builder")).toBe("resume-builder");
+  expect(first("résumé")).toBe("resume-builder");
   expect(first("shrink pdf")).toBe("compress-pdf");
   expect(first("combine pdf")).toBe("merge-pdf");
   expect(first("iphone photo to jpg")).toBe("heic-to-jpg");

@@ -68,6 +68,7 @@ export const TOOL_GROUPS: {
     title: "Image tools",
     description: "Crop, resize, join, watermark, hide private parts, or remove a white background.",
     tools: [
+      "batch-image-studio",
       "image-to-text",
       "image-to-excel",
       "passport-photo",
@@ -222,6 +223,7 @@ export const TOOL_GROUPS: {
     tools: [
       "password-generator",
       "signature-generator",
+      "resume-builder",
       "invoice-generator",
       "receipt-generator",
       "csv-studio",

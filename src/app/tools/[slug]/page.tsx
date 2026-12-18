@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { EditorUse, StarTool } from "@/components/star-tool";
 import { ToolCardGrid } from "@/components/tool-card";
 import { ToolIcon } from "@/components/tool-icon";
+import { ResumeBuilder } from "@/components/resume-builder";
 import { CreatePdfEditor } from "@/components/create-pdf-editor";
 import { ExamPhotoStudio } from "@/components/exam-photo/exam-photo-studio";
 import { PasswordGenerator } from "@/components/password-generator";
@@ -41,6 +42,7 @@ const editors: Partial<Record<ToolId, ComponentType>> = {
   "signature-generator": SignatureGenerator,
   "passport-photo": PassportPhoto,
   "exam-photo": ExamPhotoStudio,
+  "resume-builder": ResumeBuilder,
   "create-pdf": CreatePdfEditor,
   "password-generator": PasswordGenerator,
   "qr-generator": QrGenerator,

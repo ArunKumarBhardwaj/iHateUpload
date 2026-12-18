@@ -27,6 +27,10 @@ test("several PDFs lead with merge and drop single-file tools", () => {
   expect(tools.every((tool) => tool.multiple)).toBe(true);
 });
 
+test("a mixed selection of images leads to the batch tool", () => {
+  expect(toolsForFiles([photo, heic])[0].id).toBe("batch-image-studio");
+});
+
 test("iPhone HEIC files without a MIME type still find HEIC tools", () => {
   expect(toolsForFiles([heic])[0].id).toBe("heic-to-jpg");
 });

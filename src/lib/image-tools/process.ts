@@ -1,5 +1,5 @@
 /** Runs the image tools on files and names what comes out. */
-import { batchBaseNames } from "@/lib/batch";
+import { batchBaseNames, numberedBase } from "@/lib/batch";
 import type { FileItem, ResultItem } from "@/lib/job";
 import {
   canvasToKindBlob,
@@ -53,7 +53,7 @@ const breathe = () => new Promise<void>((resolve) => setTimeout(resolve));
 async function eachFile(
   files: FileItem[],
   onProgress: ProgressFn,
-  run: (item: FileItem, base: string) => Promise<ResultItem[]>,
+  run: (item: FileItem, base: string, index: number) => Promise<ResultItem[]>,
 ): Promise<ResultItem[]> {
   if (files.length === 0) throw new Error("Add a picture first.");
   const bases = batchBaseNames(files.map((f) => f.name));
@@ -61,7 +61,7 @@ async function eachFile(
   const failed: string[] = [];
   for (let i = 0; i < files.length; i++) {
     try {
-      results.push(...(await run(files[i], bases[i])));
+      results.push(...(await run(files[i], bases[i], i)));
     } catch (error) {
       failed.push(`${files[i].name} ${error instanceof Error ? error.message : "could not be read"}`);
     }
@@ -222,22 +222,32 @@ export function processConvertTo(format: PhotoFormat) {
     convertTo(files, onProgress, { ...IMAGE_DEFAULTS["image-convert"], format });
 }
 
-function convertTo(files: FileItem[], onProgress: ProgressFn, o: Options<"image-convert">) {
-  return eachFile(files, onProgress, async (item, base) => {
-    const source = await decodePicture(item.file);
-    const note = shrunkNote(source);
+export function processBatchImages(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {
+  return convertTo(files, onProgress, expect(options, "image-batch"));
+}
+
+function convertTo(files: FileItem[], onProgress: ProgressFn, o: Options<"image-convert" | "image-batch">) {
+  const batch = o.kind === "image-batch" ? o : null;
+  return eachFile(files, onProgress, async (item, base, index) => {
+    const source = await decodePicture(item.file, batch?.resize ? batch.maxEdge : Infinity);
     const { canvas } = source;
-    if (o.format === "jpg") {
-      const ctx = canvas.getContext("2d")!;
-      ctx.globalCompositeOperation = "destination-over";
-      ctx.fillStyle = o.background;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    try {
+      const format = o.format === "auto" ? extForKind(outKind(item.file)) : o.format;
+      if (format === "jpg") {
+        const ctx = canvas.getContext("2d")!;
+        ctx.globalCompositeOperation = "destination-over";
+        ctx.fillStyle = o.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      const type = format === "jpg" ? "image/jpeg" : `image/${format}`;
+      const blob = await encodeCanvasBlob(canvas, type, o.quality / 100);
+      if (blob.type !== type) throw new Error("could not be saved: this browser cannot write WebP");
+      const name = (batch && numberedBase(batch.prefix, index)) || base;
+      const note = batch ? `${source.width} × ${source.height} → ${canvas.width} × ${canvas.height} px` : shrunkNote(source);
+      return [result(item, `${name}.${format}`, blob, note)];
+    } finally {
+      freeCanvas(canvas);
     }
-    const type = o.format === "jpg" ? "image/jpeg" : `image/${o.format}`;
-    const blob = await encodeCanvasBlob(canvas, type, o.quality / 100);
-    freeCanvas(canvas);
-    if (blob.type !== type) throw new Error("could not be saved: this browser cannot write WebP");
-    return [result(item, `${base}.${o.format}`, blob, note)];
   });
 }
 

@@ -425,6 +425,7 @@ export function OptionsPanel({
     case "image-watermark":
     case "image-join":
     case "image-split":
+    case "image-batch":
     case "image-convert":
     case "svg-png":
     case "image-pdf":

@@ -93,6 +93,8 @@ export type ToolId =
   | "crop-image"
   | "rotate-image"
   | "compress-to-size"
+  | "batch-image-studio"
+  | "resume-builder"
   | "image-to-text"
   | "image-to-excel"
   | "signature-generator"
@@ -247,6 +249,7 @@ export type ToolDefinition = {
     | "image-watermark"
     | "image-join"
     | "image-split"
+    | "image-batch"
     | "image-convert"
     | "svg-png"
     | "image-cutout"
@@ -2351,6 +2354,40 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "target-kb",
+  },
+  {
+    id: "batch-image-studio",
+    slug: "batch-image-studio",
+    title: "Batch Image Studio",
+    shortTitle: "Batch images",
+    description: "Resize, compress, convert and rename images in bulk. Download individual files or one ZIP.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: true,
+    actionLabel: "Process images",
+    seoTitle: "Batch Image Studio — Resize, Compress and Convert Images",
+    seoDescription: "Bulk resize, compress, rename and convert photos to JPG, PNG or WebP. Download a ZIP with no upload or sign-up.",
+    seoHowTo: ["Add your images and arrange them in order.", "Choose the longest side, format and quality. Enter a shared name to number the files.", "Process the images and download them individually or together as a ZIP."],
+    showInNav: true,
+    kind: "image",
+    ui: "image-batch",
+  },
+  {
+    id: "resume-builder",
+    slug: "resume-builder",
+    title: "Resume Builder",
+    shortTitle: "Resume Builder",
+    description: "Build an ATS-friendly resume or CV with a live preview and download a searchable PDF.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Download PDF",
+    seoTitle: "Free ATS-Friendly Resume Builder — Download a PDF",
+    seoDescription: "Create a single-column resume with a live preview, editable sections and selectable PDF text. No account or upload required.",
+    seoHowTo: ["Enter your details, import RenderCV YAML or start with the example.", "Add your experience, education, skills and projects. Choose a template and paper size.", "Check the preview and download your resume as a PDF."],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
   },
   {
     id: "image-to-text",

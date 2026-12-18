@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
+import { numberedBase } from "@/lib/batch";
 import { decodePicture } from "@/lib/image-tools/decode";
 import { CheckRow, Choice, ColourField, NumberField, Slider } from "@/components/workbench/controls";
 import { Button } from "@/components/ui/button";
@@ -215,26 +216,50 @@ export function ImageToolsPanel({
         </div>
       );
 
+    case "image-batch":
     case "image-convert":
       return (
         <div className="space-y-4">
+          {o.kind === "image-batch" && (
+            <>
+              <CheckRow label="Limit image size" checked={o.resize} disabled={disabled}
+                onChange={resize => onOptions({ ...o, resize })} />
+              {o.resize && <NumberField label="Longest side (px)" min={1} max={16384} whole
+                value={o.maxEdge} disabled={disabled} onChange={maxEdge => onOptions({ ...o, maxEdge })} />}
+            </>
+          )}
           <Choice
             label="Save as"
             value={o.format}
             items={[
+              ...(o.kind === "image-batch" ? [["auto", "Auto"]] as const : []),
               ["jpg", "JPG"],
               ["png", "PNG"],
               ["webp", "WebP"],
             ]}
             disabled={disabled}
-            onPick={(format) => onOptions({ ...o, format })}
+            onPick={format => {
+              if (o.kind === "image-batch") onOptions({ ...o, format });
+              else if (format !== "auto") onOptions({ ...o, format });
+            }}
           />
-          {o.format !== "png" ? (
+          {o.format === "auto" && <p className="text-xs text-muted-foreground">Keep JPG, PNG and WebP. Save HEIC and BMP as JPG, other formats as PNG. Quality affects JPG and WebP.</p>}
+          {o.format !== "png" && (
             <Slider label="Quality" value={o.quality} min={10} max={100} disabled={disabled} onChange={(quality) => onOptions({ ...o, quality })} />
-          ) : null}
-          {o.format === "jpg" ? (
+          )}
+          {o.format === "jpg" && (
             <ColourField label="Colour behind see-through areas" value={o.background} disabled={disabled} onChange={(background) => onOptions({ ...o, background })} />
-          ) : null}
+          )}
+          {o.kind === "image-batch" && (
+            <label className="block space-y-1 text-sm font-medium">
+              <span>Rename files (optional)</span>
+              <Input value={o.prefix} maxLength={60} placeholder="Keep original names" disabled={disabled}
+                onChange={event => onOptions({ ...o, prefix: event.target.value })} />
+              <span className="block text-xs font-normal break-all text-muted-foreground">
+                {numberedBase(o.prefix, 0) ? [0, 1].map(i => numberedBase(o.prefix, i)).join(", ") + "…" : "Enter a name to number images in list order."}
+              </span>
+            </label>
+          )}
         </div>
       );
 

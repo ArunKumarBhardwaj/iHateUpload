@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { PDFDocument } from "@cantoo/pdf-lib";
 
+import { numberedBase } from "./batch";
 import type { FileItem } from "./job";
 import { batchBaseNames, processCropPdf, redactCategoriesForBatch } from "./extra-processors";
 import { textPdf } from "./pdf-fixtures";
@@ -52,4 +53,10 @@ test("a batch redacts the kinds of data accepted on the first file", () => {
   if (options.kind !== "redact") throw new Error("redact options");
   const picked = redactCategoriesForBatch({ ...options, findings: [finding("email", true), finding("phone", false)] });
   expect([...picked]).toEqual(["email"]);
+});
+
+test("batch image names cannot collide with numbered duplicates or create ZIP folders", () => {
+  expect(batchBaseNames(["scan.jpg", "Scan.png", "scan-2.png", "scan.webp"])).toEqual(["scan", "Scan-2", "scan-2-2", "scan-3"]);
+  expect(numberedBase("../Summer/Trip", 2)).toBe("Summer-Trip-003");
+  expect(numberedBase("   ", 1)).toBe("");
 });

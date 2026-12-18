@@ -73,6 +73,7 @@ export function toolsForFiles(
   const rank = (tool: ToolDefinition) => {
     // Two or more PDFs almost always means "make them one".
     if (files.length > 1 && tool.id === "merge-pdf") return -1;
+    if (files.length > 1 && tool.id === "batch-image-studio") return -1;
     const index = FIRST_CHOICES.indexOf(tool.id);
     return index === -1 ? FIRST_CHOICES.length : index;
   };

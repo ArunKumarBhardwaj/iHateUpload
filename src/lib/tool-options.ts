@@ -1108,6 +1108,7 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
     case "image-watermark":
     case "image-join":
     case "image-split":
+    case "image-batch":
     case "image-convert":
     case "svg-png":
     case "image-pdf":
@@ -1178,6 +1179,7 @@ export function optionsReady(
     case "image-watermark":
     case "image-join":
     case "image-split":
+    case "image-batch":
     case "image-convert":
     case "svg-png":
     case "image-pdf":

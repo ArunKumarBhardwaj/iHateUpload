@@ -1330,6 +1330,15 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Add several photos and the same turn or flip is applied to each. They keep their original format.",
     },
   ],
+  "batch-image-studio": [
+    { q: "Will small images be enlarged?", a: "No. The longest side is a maximum. Smaller images keep their dimensions, and every image keeps its aspect ratio." },
+    { q: "How do I keep transparency?", a: "Choose PNG or WebP. JPG fills transparent areas with the background color you pick. Animated images export as a single frame." },
+  ],
+  "resume-builder": [
+    { q: "Can applicant tracking systems read the PDF?", a: "The PDF uses selectable text, one column and familiar section headings. You can copy the text from the PDF to check the reading order. Different hiring systems may interpret it differently." },
+    { q: "What can I import from RenderCV?", a: "Open a YAML file to import contact details, GitHub, LinkedIn, summary, skills, experience, projects, open source and education. Custom sections and detailed styling are skipped. Export YAML for RenderCV or save a JSON draft to preserve your edits." },
+    { q: "Where is my resume saved?", a: "Edits stay in this tab. Save a draft to your device to continue editing later. Send the PDF to employers and keep the draft private." },
+  ],
   "image-to-text": [{ q: "Can I paste screenshots?", a: "Yes. Paste an image from the clipboard, select its language and click Extract text." }],
   "image-to-excel": [{ q: "What if two columns are joined?", a: "Click between them in the preview to split them. Use the × above a divider to merge columns. Set up columns before editing cells." }],
   "signature-generator": [{ q: "Can I sign a PDF with the PNG?", a: "Yes. Open Sign PDF, choose Photo or image and select the downloaded signature. A signature image does not provide cryptographic verification." }],

@@ -3,6 +3,7 @@ import { TOOL_GROUPS } from "@/lib/tool-groups";
 import { TOOLS, type ToolDefinition } from "@/lib/tools";
 
 const SAME: Record<string, string[]> = {
+  bulk: ["batch"], cv: ["resume"], photos: ["image"], images: ["image"],
   shrink: ["compress"], reduce: ["compress"], smaller: ["compress"], size: ["compress", "size"], mb: ["compress"], kb: ["compress"],
   combine: ["merge", "join"], join: ["join", "merge"], cut: ["split", "trim", "crop"], separate: ["split"],
   jpeg: ["jpg"], photo: ["image", "jpg"], picture: ["image"], pic: ["image"], iphone: ["heic"],
@@ -20,7 +21,7 @@ const SAME: Record<string, string[]> = {
 };
 const NOISE = new Set(["to", "a", "an", "the", "my", "from", "into", "in", "of", "for", "and", "convert", "converter", "file", "files", "online", "free", "tool", "how", "make"]);
 
-const words = (text: string) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const words = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").split(/[^a-z0-9]+/).filter(Boolean);
 
 const INDEX = TOOLS.map((tool, order) => {
   const group = TOOL_GROUPS.find((g) => g.tools.includes(tool.id));
