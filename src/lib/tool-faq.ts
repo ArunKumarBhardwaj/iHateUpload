@@ -1990,6 +1990,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. See-through pixels are left out, so a logo on a transparent PNG gives the logo's own colours.",
     },
   ],
+  "read-barcode": [
+    {
+      q: "Is my photo uploaded?",
+      a: "No. The barcode engine runs in your browser, from this site, so the picture never leaves your device.",
+    },
+    {
+      q: "Which barcodes can it read?",
+      a: "EAN-13, EAN-8, UPC-A, UPC-E, ISBN, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, and the 2D codes Data Matrix, PDF417, Aztec, MaxiCode and QR.",
+    },
+    {
+      q: "Can it read several barcodes in one photo?",
+      a: "Yes. Every code it finds is listed, numbered, up to 32 in one picture.",
+    },
+    {
+      q: "It found nothing. What helps?",
+      a: "A sharp, well lit photo with the bars straight across and the whole code in view, including the quiet white space at each end. Crop away the rest if the code is small.",
+    },
+  ],
   "read-qr-code": [
     {
       q: "Is my photo uploaded?",
@@ -2005,7 +2023,7 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "Can it read barcodes too?",
-      a: "Not yet. It reads QR codes, including light codes on a dark background.",
+      a: "This tool reads QR codes only, including light codes on a dark background. For product barcodes, ISBNs, Data Matrix and more, use Barcode Reader.",
     },
   ],
   "file-checksum": [

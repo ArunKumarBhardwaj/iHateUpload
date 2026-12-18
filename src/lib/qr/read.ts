@@ -45,7 +45,7 @@ export function meaningOf(text: string): QrMeaning {
   return { kind: "text" };
 }
 
-function describe(meaning: QrMeaning): string[] {
+export function describe(meaning: QrMeaning): string[] {
   switch (meaning.kind) {
     case "link": {
       let host = "";

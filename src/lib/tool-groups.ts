@@ -82,6 +82,7 @@ export const TOOL_GROUPS: {
       "split-image",
       "round-image",
       "read-qr-code",
+      "read-barcode",
       "image-palette",
       "image-to-base64",
     ],

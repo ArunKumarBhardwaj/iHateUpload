@@ -130,6 +130,7 @@ export type ToolId =
   | "excel-to-json"
   | "image-to-base64"
   | "read-qr-code"
+  | "read-barcode"
   | "image-palette"
   | "trim-video"
   | "compress-video"
@@ -3038,6 +3039,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "palette",
+  },
+  {
+    id: "read-barcode",
+    slug: "read-barcode",
+    title: "Barcode Reader",
+    shortTitle: "Read a barcode",
+    description:
+      "Read barcodes and 2D codes from a photo: EAN, UPC, ISBN, Code 128, Code 39, Data Matrix, PDF417, QR and more.",
+    accept: ANY_IMAGE,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Read barcodes",
+    seoTitle: "Barcode Reader From Image Online Free — No Upload",
+    seoDescription:
+      "Scan barcodes from a photo in your browser: EAN-13, UPC-A, ISBN, Code 128, Code 39, ITF, Data Matrix, PDF417, Aztec and QR. Several codes per picture. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a photo or screenshot with one or more barcodes.",
+      "Click Read barcodes.",
+      "Copy the numbers. Books also show their ISBN-10.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
   },
   {
     id: "read-qr-code",

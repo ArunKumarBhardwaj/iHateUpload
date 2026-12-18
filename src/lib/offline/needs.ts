@@ -1,11 +1,11 @@
 import type { ToolDefinition, ToolId } from "@/lib/tools";
-import { PDFJS_DIR, TESSDATA_DIR, TESSERACT_DIR } from "@/lib/wasm-assets";
+import { PDFJS_DIR, TESSDATA_DIR, TESSERACT_DIR, ZXING_DIR } from "@/lib/wasm-assets";
 
 /**
  * Data files a tool fetches while it works. Code is found by reading the page (see saved-pages.ts);
  * these are fetched by name, so they are listed here.
  */
-export type OfflineNeed = "pdf" | "compress" | "documents" | "form" | "ocr";
+export type OfflineNeed = "pdf" | "compress" | "documents" | "form" | "ocr" | "barcode";
 
 /** Put on tool pages as `<meta name="offline-needs">`; the service worker reads it there. */
 export const NEEDS_META = "offline-needs";
@@ -20,6 +20,7 @@ export function offlineNeeds(tool: Pick<ToolDefinition, "id" | "accept">): Offli
   if (DOCUMENTS.includes(tool.id)) needs.push("documents");
   if (tool.id === "fill-pdf-form") needs.push("form");
   if (tool.id === "ocr-pdf" || tool.id === "scan-to-pdf") needs.push("ocr");
+  if (tool.id === "read-barcode") needs.push("barcode");
   return needs;
 }
 
@@ -37,6 +38,7 @@ const FILES: Record<Exclude<OfflineNeed, "ocr">, string[]> = {
     ),
     `${PDFJS_DIR}/iccs/CGATS001Compat-v2-micro.icc`,
   ],
+  barcode: [`${ZXING_DIR}/zxing_reader.wasm`],
   compress: ["harfbuzz-subset", "mozjpeg_dec", "mozjpeg_enc", "squoosh_resize_bg"].map((name) => `/codecs/${name}.wasm`),
   documents: [
     ...["LiberationSans", "Carlito", "Caladea", "DejaVuCurrency"].flatMap(styles),

@@ -3,10 +3,12 @@
   var TESSERACT_VERSION = "7.0.0";
   var TESSDATA_VERSION = "4.0.0_best_int";
   var PDFJS_VERSION = "6.2.108";
+  var ZXING_VERSION = "3.1.9";
   var TESSERACT_DIR = `/tesseract/${TESSERACT_VERSION}`;
   var TESSDATA_DIR = `/tessdata/${TESSDATA_VERSION}`;
   var PDFJS_DIR = `/pdfjs/${PDFJS_VERSION}`;
-  var VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs)\//;
+  var ZXING_DIR = `/zxing/${ZXING_VERSION}`;
+  var VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing)\//;
 
   // src/lib/offline/needs.ts
   var NEEDS_META = "offline-needs";
@@ -20,6 +22,7 @@
       ...["Fixed", "FixedBold", "FixedItalic", "FixedBoldItalic", "Serif", "SerifBold", "SerifItalic", "SerifBoldItalic", "Symbol", "Dingbats"].map((name) => `${PDFJS_DIR}/standard_fonts/Foxit${name}.pfb`),
       `${PDFJS_DIR}/iccs/CGATS001Compat-v2-micro.icc`
     ],
+    barcode: [`${ZXING_DIR}/zxing_reader.wasm`],
     compress: ["harfbuzz-subset", "mozjpeg_dec", "mozjpeg_enc", "squoosh_resize_bg"].map((name) => `/codecs/${name}.wasm`),
     documents: [
       ...["LiberationSans", "Carlito", "Caladea", "DejaVuCurrency"].flatMap(styles),
