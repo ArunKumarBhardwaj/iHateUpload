@@ -25,3 +25,10 @@ test("unsure two-letter words are kept so units like in and qt survive", () => {
   const out = keepShortWords(blocks);
   expect(out[0].paragraphs![0].lines![0].words!.map((w) => w.confidence)).toEqual([60, 10, 60]);
 });
+
+test("cropped table screenshots keep tall letter stems beside full-height rules", () => {
+  const data = page(400, 200, (x,y) => x === 10 || (x === 40 && y >= 30 && y < 85));
+  eraseRules(data, 400, 200, 100);
+  expect(darkAt(data, 400, 10, 50)).toBe(false);
+  expect(darkAt(data, 400, 40, 50)).toBe(true);
+});

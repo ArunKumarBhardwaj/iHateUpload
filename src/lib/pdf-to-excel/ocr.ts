@@ -24,10 +24,10 @@ export function keepShortWords(blocks: Blocks | null | undefined): Blocks {
  * Table rules read as letters and swallow the rows next to them, so long straight dark runs are
  * painted white before the page is read. Works on RGBA pixels in place; returns how many it cleared.
  */
-export function eraseRules(data: Uint8ClampedArray, width: number, height: number): number {
+export function eraseRules(data: Uint8ClampedArray, width: number, height: number, minimumRun = 30): number {
   const dark = (i: number) => data[i * 4 + 3] > 0 && data[i * 4] * 0.3 + data[i * 4 + 1] * 0.59 + data[i * 4 + 2] * 0.11 < 150;
-  const minAcross = Math.max(30, Math.round(width * 0.06));
-  const minDown = Math.max(30, Math.round(height * 0.04));
+  const minAcross = Math.max(minimumRun, Math.round(width * 0.06));
+  const minDown = Math.max(minimumRun, Math.round(height * 0.04));
   const clear = new Uint8Array(width * height);
   for (let y = 0; y < height; y++) {
     let run = 0;
