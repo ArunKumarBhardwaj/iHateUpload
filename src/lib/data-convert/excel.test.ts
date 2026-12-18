@@ -3,6 +3,9 @@ import * as XLSX from "xlsx";
 
 import { excelToCsv, excelToJson } from "./excel";
 
+import { processToExcel, workbook as exportWorkbook } from "./to-excel";
+import { createFileItems } from "@/lib/job";
+
 const BOM = "\uFEFF";
 
 function workbook(sheets: { name: string; rows: unknown[][]; hidden?: boolean; edit?: (ws: XLSX.WorkSheet) => void }[]) {
@@ -74,4 +77,46 @@ test("Excel to JSON keeps one list per sheet", async () => {
 
 test("a workbook with nothing in it says so", async () => {
   await expect(excelToCsv(workbook([{ name: "Empty", rows: [] }]))).rejects.toThrow("has no cells");
+});
+
+test("CSV and TSV export keeps identifiers, line breaks and apparent formulas as text", async () => {
+  const files = createFileItems([
+    new File(['id,qty,value,note\n0012,3,=1+2,"A\nB"'], "table.csv"),
+    new File(["id\tname\n1234567890123456\ta,b,c"], "table.tsv"),
+  ]);
+  const results = await processToExcel("csv-to-excel", files, () => {});
+  expect(new Set(results.map(r => r.name)).size).toBe(2);
+  const [a, b] = await Promise.all(results.map(async r => XLSX.read(await r.blob.arrayBuffer()).Sheets.Data));
+  expect(a.A2.v).toBe("0012");
+  expect(a.B2.v).toBe(3);
+  expect(a.C2.f).toBeUndefined();
+  expect(a.C2.v).toBe("=1+2");
+  expect(a.D2.v).toBe("A\nB");
+  expect(b.A2.v).toBe("1234567890123456");
+  expect(b.B2.v).toBe("a,b,c");
+});
+
+test("JSON Lines export preserves distinct types, missing fields and nested values", async () => {
+  const file = new File(['{"id":12345678901234567890,"city":{"name":"東京"}}\n{"id":"123","ok":true}'], "data.jsonl");
+  const [result] = await processToExcel("json-to-excel", createFileItems([file]), () => {});
+  const sheet = XLSX.read(await result.blob.arrayBuffer()).Sheets.Data;
+  expect(sheet.A2.v).toBe("12345678901234567890");
+  expect(sheet.A3.v).toBe("123");
+  expect(sheet.B1.v).toBe("city.name");
+  expect(sheet.B2.v).toBe("東京");
+  expect(sheet.C3.v).toBe(true);
+});
+
+test("rejects empty or oversized sheets instead of truncating data", () => {
+  expect(() => exportWorkbook([])).toThrow("no cells");
+  expect(() => exportWorkbook([["x".repeat(32768)]])).toThrow("32,767");
+  expect(() => exportWorkbook([Array(16385).fill("x")])).toThrow("16,384");
+});
+
+
+test("CSV export handles commas inside semicolon-delimited cells and reports broken quotes", async () => {
+  const convert = (text: string) => processToExcel("csv-to-excel", createFileItems([new File([text], "names.csv")]), () => {});
+  const [result] = await convert('name;tags\nAda;"a,b,c,d"');
+  expect(XLSX.read(await result.blob.arrayBuffer()).Sheets.Data.B2.v).toBe("a,b,c,d");
+  await expect(convert('name;tags\nAda;"broken')).rejects.toThrow("Missing closing quote");
 });

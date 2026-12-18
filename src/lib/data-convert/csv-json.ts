@@ -52,13 +52,13 @@ export function recordsOf(value: Json): JsonObject[] {
 }
 
 /** Nested objects become "a.b" columns. Lists stay JSON, so they can be read back. */
-function flatten(record: JsonObject, prefix = "", out: Record<string, string> = {}): Record<string, string> {
+function flatten(record: JsonObject, prefix = "", out: Record<string, string | number | boolean> = Object.create(null)) {
   for (const [key, v] of Object.entries(record)) {
     const name = prefix ? `${prefix}.${key}` : key;
     if (isObject(v) && Object.keys(v).length > 0) flatten(v, name, out);
     else if (v === null) out[name] = "";
     else if (typeof v === "object") out[name] = JSON.stringify(v);
-    else out[name] = String(v);
+    else out[name] = v;
   }
   return out;
 }
@@ -66,15 +66,23 @@ function flatten(record: JsonObject, prefix = "", out: Record<string, string> = 
 const quote = (s: string) => (/[",\r\n]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
 function parseJson(text: string): Json {
+  function parse(input: string): Json {
+    return JSON.parse(input, (_key, value, context?: { source?: string }) => {
+      if (typeof value === "number" && !Number.isSafeInteger(value) && Number.isInteger(value)) {
+        return context?.source ?? String(value);
+      }
+      return value;
+    });
+  }
   const src = text.replace(/^\uFEFF/, "");
   try {
-    return JSON.parse(src) as Json;
+    return parse(src);
   } catch (error) {
     // JSON Lines: one record on each line.
     const lines = src.split(/\r?\n/).filter((line) => line.trim());
     if (lines.length > 1) {
       try {
-        return lines.map((line) => JSON.parse(line) as Json);
+        return lines.map((line) => parse(line));
       } catch {
         // Fall through to the first error, which points at the real place.
       }
@@ -84,8 +92,7 @@ function parseJson(text: string): Json {
   }
 }
 
-/** CSV with a byte order mark and CRLF, the way Excel reads UTF-8 correctly. */
-export function jsonToCsv(text: string): { csv: string; rows: number; columns: number } {
+export function jsonTable(text: string) {
   const records = recordsOf(parseJson(text)).map((record) => flatten(record));
   if (records.length === 0) throw new Error("This JSON has no records to put in rows.");
   const columns: string[] = [];
@@ -98,6 +105,12 @@ export function jsonToCsv(text: string): { csv: string; rows: number; columns: n
       }
     }
   }
-  const lines = [columns, ...records.map((r) => columns.map((c) => r[c] ?? ""))].map((row) => row.map(quote).join(","));
+  return { columns, records };
+}
+
+/** CSV with a byte order mark and CRLF, the way Excel reads UTF-8 correctly. */
+export function jsonToCsv(text: string): { csv: string; rows: number; columns: number } {
+  const { columns, records } = jsonTable(text);
+  const lines = [columns, ...records.map((r) => columns.map((c) => String(r[c] ?? "")))].map((row) => row.map(quote).join(","));
   return { csv: `\uFEFF${lines.join("\r\n")}\r\n`, rows: records.length, columns: columns.length };
 }
