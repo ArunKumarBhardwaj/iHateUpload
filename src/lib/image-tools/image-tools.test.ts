@@ -372,3 +372,21 @@ test("shadow and highlight controls target opposite ends of the tonal range", ()
   expect(pixels[0]).toBeGreaterThan(30);
   expect(pixels[4]).toBeLessThan(230);
 });
+
+test("vignette matches across strips and preserves alpha and the center", () => {
+  const options = { ...IMAGE_DEFAULTS["photo-editor"], vignette: 100 };
+  const pixels = new Uint8ClampedArray(36).fill(200);
+  const lastRow = pixels.slice(24);
+  adjustPhoto(pixels, options, { width: 3, height: 3, y: 0 });
+  adjustPhoto(lastRow, options, { width: 3, height: 3, y: 2 });
+  expect(lastRow).toEqual(pixels.slice(24));
+  expect(pixels[0]).toBeLessThan(pixels[4]);
+  expect(pixels[16]).toBe(200);
+  expect(pixels[3]).toBe(200);
+});
+
+test("fade lifts blacks and softens whites without changing transparency", () => {
+  const pixels = new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 80]);
+  adjustPhoto(pixels, { ...IMAGE_DEFAULTS["photo-editor"], fade: 100 });
+  expect([...pixels]).toEqual([51, 51, 51, 255, 204, 204, 204, 80]);
+});

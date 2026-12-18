@@ -244,11 +244,11 @@ export function editPhoto(source: HTMLCanvasElement, o: Options<"photo-editor">)
   ctx.drawImage(source, 0, 0);
   ctx.resetTransform();
 
-  if (o.brightness !== 100 || o.contrast !== 100 || o.saturation !== 100 || o.warmth || o.exposure || o.shadows || o.highlights) {
+  if (o.brightness !== 100 || o.contrast !== 100 || o.saturation !== 100 || o.warmth || o.exposure || o.shadows || o.highlights || o.fade || o.vignette) {
     // Limit the extra pixel buffer for large photos.
     for (let y = 0; y < canvas.height; y += 256) {
       const strip = ctx.getImageData(0, y, canvas.width, Math.min(256, canvas.height - y));
-      adjustPhoto(strip.data, o);
+      adjustPhoto(strip.data, o, { width: canvas.width, height: canvas.height, y });
       ctx.putImageData(strip, 0, y);
     }
   }

@@ -11,11 +11,13 @@ export function photoCrop(w: number, h: number, crop: Photo["crop"]) {
 }
 
 // Apply all adjustments in one pass, including in browsers without canvas filters.
-export function adjustPhoto(data: Uint8ClampedArray, o: Photo) {
+export function adjustPhoto(data: Uint8ClampedArray, o: Photo, bounds?: { width: number; height: number; y: number }) {
   const saturation = o.saturation / 100;
   const contrast = o.contrast / 100;
   const gain = (o.brightness / 100) * contrast * 2 ** (o.exposure / 50);
   const offset = 128 * (1 - contrast);
+  const fade = (o.fade ?? 0) / 250;
+  const strength = (o.vignette ?? 0) / 100;
   const warmth = o.warmth * 0.5;
   for (let i = 0; i < data.length; i += 4) {
     const r = data[i], g = data[i + 1], b = data[i + 2];
@@ -23,9 +25,20 @@ export function adjustPhoto(data: Uint8ClampedArray, o: Photo) {
     const tone = lightness / 255;
     const adjustment = o.shadows * (1 - tone) ** 2 + o.highlights * tone ** 2;
     const gray = lightness * (1 - saturation);
-    data[i] = (gray + r * saturation) * gain + adjustment + offset + warmth;
-    data[i + 1] = (gray + g * saturation) * gain + adjustment + offset;
-    data[i + 2] = (gray + b * saturation) * gain + adjustment + offset - warmth;
+    let shade = 1;
+    if (strength && bounds) {
+      // Use full-image coordinates so adjacent 256-row strips meet seamlessly.
+      const pixel = i / 4;
+      const x = (2 * (pixel % bounds.width) + 1) / bounds.width - 1;
+      const y = (2 * (bounds.y + Math.floor(pixel / bounds.width)) + 1) / bounds.height - 1;
+      const distance = (x * x + y * y) / 2;
+      shade -= strength * distance * (2 - distance);
+    }
+    const scale = (1 - fade) * shade;
+    const base = ((gray * gain + adjustment + offset) * (1 - fade) + 128 * fade) * shade;
+    data[i] = base + (r * saturation * gain + warmth) * scale;
+    data[i + 1] = base + g * saturation * gain * scale;
+    data[i + 2] = base + (b * saturation * gain - warmth) * scale;
   }
 }
 

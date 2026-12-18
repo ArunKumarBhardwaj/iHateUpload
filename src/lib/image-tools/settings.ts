@@ -5,6 +5,11 @@ import type { RatioBox } from "@/lib/tool-options";
 
 export type HideStyle = "black" | "pixelate" | "blur";
 export type WatermarkSpot = "tl" | "tr" | "center" | "bl" | "br" | "tile";
+export const neutralPhoto = {
+  brightness: 100, contrast: 100, saturation: 100, warmth: 0,
+  shadows: 0, highlights: 0, exposure: 0, fade: 0, vignette: 0,
+};
+
 export type PhotoFormat = "jpg" | "png" | "webp";
 
 /** Every option set of the image tools that draw on a canvas, by its `kind` in ToolOptions. */
@@ -22,6 +27,8 @@ export type ImageToolOptions =
       shadows: number;
       highlights: number;
       exposure: number;
+      fade: number;
+      vignette: number;
       format: PhotoFormat;
     }
   | {
@@ -98,7 +105,7 @@ type Kind = ImageToolOptions["kind"];
 export const IMAGE_DEFAULTS: { [K in Kind]: Extract<ImageToolOptions, { kind: K }> } = {
   "photo-editor": {
     kind: "photo-editor", layers: [], crop: "original", rotation: 0, flip: false,
-    brightness: 100, contrast: 100, saturation: 100, warmth: 0, shadows: 0, highlights: 0, exposure: 0, format: "png",
+    ...neutralPhoto, format: "png",
   },
   "screenshot-studio": {
     kind: "screenshot-studio", layers: [], frame: "dark", background: "sky", color: "#e2e8f0",
@@ -151,7 +158,8 @@ export const MIN_HIDE_BOX = 0.005;
 export function imageOptionsReady(o: ImageToolOptions): boolean {
   switch (o.kind) {
     case "photo-editor":
-      return [o.brightness, o.contrast, o.saturation].every((v) => within(v, 0, 200)) &&
+      return [o.fade ?? 0, o.vignette ?? 0].every(v => within(v, 0, 100)) &&
+        [o.brightness, o.contrast, o.saturation].every((v) => within(v, 0, 200)) &&
         [o.warmth, o.shadows, o.highlights, o.exposure].every((v) => within(v, -100, 100));
     case "screenshot-studio":
       return within(o.padding, 0, 40) && within(o.radius, 0, 20) && within(o.shadow, 0, 100);
