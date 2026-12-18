@@ -41,6 +41,16 @@ Their Security, Data, QR and Design sections had file tools we lacked. Their sit
 | Read QR Code | jsQR at 1200 px, then 2400 px for a small code in a big photo | Names Wi-Fi password, UPI payee and amount, and the site behind a link before anything is opened | ❔ |
 | Color Palette From Image | Median cut, 6 colours by default, hex, RGB, share, CSS variables, swatch PNG | Samples real pixels on a grid, so flat graphics give no blended edge colours | ❔ |
 
+## Third round (2026-12-18)
+
+File Hash, added the night before, did the same job as File Checksum and was folded into it; /tools/file-hash redirects.
+
+| Tool | Ours | Where we differ from them | Verdict |
+|---|---|---|---|
+| Excel to CSV | Each visible sheet as Excel shows it, BOM and CRLF like Excel's CSV UTF-8 | Hidden and empty sheets left out | ❔ |
+| Excel to JSON | Cell values, not formatting: 1200.5, true, 2025-01-21 | Dates read from Excel's day number, never a local Date, so India's +5:30 cannot shift them (tested in four time zones) | ❔ |
+| Image to Base64 | Data URI, CSS and HTML to paste | Warns above 100 KB, where a normal link loads faster | ❔ |
+
 ## Gaps left
 
 | Gap | Note |
