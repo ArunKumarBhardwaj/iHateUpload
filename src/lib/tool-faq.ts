@@ -1475,7 +1475,7 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
   "screenshot-studio": [
     {
       q: "Can I frame a screenshot without showing a window bar?",
-      a: "Choose None under Window. The background, padding, rounded corners and shadow still apply.",
+      a: "Choose None under Frame. The background, padding, rounded corners and shadow still apply.",
     },
     {
       q: "Does the frame hide private details?",

@@ -2535,7 +2535,7 @@ export const TOOLS: ToolDefinition[] = [
     slug: "screenshot-studio",
     title: "Screenshot Studio",
     shortTitle: "Frame screenshots",
-    description: "Frame a screenshot in a phone or laptop and add arrows, highlights and text.",
+    description: "Frame screenshots in a phone, tablet, laptop or desktop and add annotations.",
     accept: ANY_PHOTO,
     multiple: true,
     ordered: false,
@@ -2544,7 +2544,7 @@ export const TOOLS: ToolDefinition[] = [
     seoDescription: "Give screenshots a light or dark window frame, custom background and shadow. Save a PNG without uploading anything.",
     seoHowTo: [
       "Choose one or more screenshots.",
-      "Choose a frame and background, then draw or add text over the preview.",
+      "Pick a PNG size and frame. Add a photo, gradient or transparent background, then annotate the preview.",
       "Click Frame screenshot and save the PNG.",
     ],
     showInNav: true,

@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useEffectEvent, useState } from "react";
+import { decodePicture } from "@/lib/image-tools/decode";
 import { CheckRow, Choice, ColourField, NumberField, Slider } from "@/components/workbench/controls";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +17,41 @@ const SPOTS: [WatermarkSpot, string][] = [
   ["bl", "Bottom left"],
   ["br", "Bottom right"],
 ];
+
+function BackgroundPhoto({ disabled, onLoad }: {
+  disabled: boolean;
+  onLoad: (canvas: HTMLCanvasElement) => void;
+}) {
+  const [file, setFile] = useState<File>();
+  const [status, setStatus] = useState("");
+  const commit = useEffectEvent(onLoad);
+  useEffect(() => {
+    if (!file) return;
+    let active = true;
+    decodePicture(file, 2560).then(({ canvas }) => {
+      if (active) {
+        commit(canvas);
+        setStatus("Background ready");
+      }
+    }).catch(() => {
+      if (active) setStatus("Could not read that photo. Try PNG or JPG.");
+    });
+    return () => { active = false; };
+  }, [file]);
+  return (
+    <label className="block space-y-2 text-sm">
+      Background photo
+      <Input type="file" accept="image/*" disabled={disabled} onChange={event => {
+        const next = event.target.files?.[0];
+        if (next) {
+          setStatus("Loading photo…");
+          setFile(next);
+        }
+      }} />
+      <span role="status" className="text-xs text-muted-foreground">{status}</span>
+    </label>
+  );
+}
 
 /** Settings for every tool that draws on a canvas. The live preview sits beside it. */
 export function ImageToolsPanel({
@@ -348,15 +385,43 @@ export function ImageToolsPanel({
     case "screenshot-studio":
       return (
         <div className="space-y-4">
-          <Choice label="Window" value={o.frame} disabled={disabled}
-            items={[["none", "None"], ["light", "Light"], ["dark", "Dark"], ["phone", "Phone"], ["laptop", "Laptop"]]}
+          <label className="block text-sm font-medium">
+            PNG size
+            <select value={o.preset ?? ""} disabled={disabled}
+              className="mt-2 h-10 w-full min-w-0 rounded-lg border border-ink/15 bg-card px-2 text-sm"
+              onChange={event => onOptions({ ...o, preset: SOCIAL_SIZES.find(size => size.id === event.target.value)?.id })}>
+              <option value="">Auto · Fit screenshot</option>
+              {SOCIAL_SIZES.map(size => (
+                <option key={size.id} value={size.id}>{size.title} · {size.width} × {size.height}</option>
+              ))}
+            </select>
+          </label>
+          <Choice label="Frame" value={o.frame} disabled={disabled}
+            items={[["none", "None"], ["light", "Light"], ["dark", "Dark"], ["phone", "Phone"],
+              ["tablet", "Tablet"], ["laptop", "Laptop"], ["desktop", "Desktop"]]}
             onPick={(frame) => onOptions({ ...o, frame })} />
           <Choice label="Background" value={o.background} disabled={disabled}
-            items={[["sky", "Sky"], ["sunset", "Sunset"], ["mint", "Mint"], ["solid", "Solid"]]}
+            items={[["sky", "Sky"], ["sunset", "Sunset"], ["mint", "Mint"], ["solid", "Solid"],
+              ["gradient", "Gradient"], ["photo", "Photo"], ["transparent", "Transparent"]]}
             onPick={(background) => onOptions({ ...o, background })} />
+          {o.background === "photo" && (
+            <BackgroundPhoto disabled={disabled} onLoad={backdrop => onOptions({ ...o, backdrop })} />
+          )}
           {o.background === "solid" && (
             <ColourField label="Background color" value={o.color} disabled={disabled}
               onChange={(color) => onOptions({ ...o, color })} />
+          )}
+          {o.background === "gradient" && (
+            <>
+              <div className="flex flex-wrap gap-4">
+                <ColourField label="Start" value={o.color} disabled={disabled}
+                  onChange={color => onOptions({ ...o, color })} />
+                <ColourField label="End" value={o.endColor ?? "#6366f1"} disabled={disabled}
+                  onChange={endColor => onOptions({ ...o, endColor })} />
+              </div>
+              <Slider label="Gradient angle" value={o.angle ?? 45} min={0} max={360} unit="°"
+                disabled={disabled} onChange={angle => onOptions({ ...o, angle })} />
+            </>
           )}
           <Slider label="Padding" value={o.padding} min={0} max={40} disabled={disabled}
             onChange={(padding) => onOptions({ ...o, padding })} />
@@ -365,7 +430,7 @@ export function ImageToolsPanel({
           <Slider label="Shadow" value={o.shadow} min={0} max={100} disabled={disabled || o.padding === 0}
             onChange={(shadow) => onOptions({ ...o, shadow })} />
           <Button type="button" size="sm" variant="outline" disabled={disabled}
-            onClick={() => onOptions(IMAGE_DEFAULTS[o.kind])}>Reset frame</Button>
+            onClick={() => onOptions({ ...IMAGE_DEFAULTS[o.kind], layers: o.layers })}>Reset frame</Button>
         </div>
       );
 

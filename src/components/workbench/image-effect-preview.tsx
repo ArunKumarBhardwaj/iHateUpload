@@ -98,7 +98,7 @@ function render(o: PreviewedOptions, sources: Sources, frame: number): HTMLCanva
     case "photo-editor":
       return editPhoto(first, o);
     case "screenshot-studio":
-      return frameScreenshot(first, o);
+      return frameScreenshot(first, o, EDGE);
     case "image-round":
       return roundCorners(first, o);
     case "social": {
