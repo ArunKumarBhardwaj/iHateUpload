@@ -410,6 +410,21 @@ export function SignCanvas({
   );
 }
 
+export function SignatureGenerator() {
+  const [sig, setSig] = useState<Sig | null>(null);
+  return (
+    <div className="mx-auto max-w-3xl space-y-3">
+      <p className="text-sm text-muted-foreground">The checkerboard shows transparent areas. Extra space is trimmed on download.</p>
+      <SignatureMaker disabled={false} sig={sig} onSig={setSig} onAdd={value => {
+        const link = document.createElement("a");
+        link.href = value.dataUrl;
+        link.download = "signature.png";
+        link.click();
+      }} />
+    </div>
+  );
+}
+
 function SignatureMaker({
   disabled,
   sig,
@@ -421,7 +436,7 @@ function SignatureMaker({
   sig: Sig | null;
   onSig: (sig: Sig | null) => void;
   onAdd: (sig: Sig) => void;
-  pageIndex: number;
+  pageIndex?: number;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const strokes = useRef<Stroke[]>([]);
@@ -611,7 +626,8 @@ function SignatureMaker({
         height={200}
         aria-label="Signature pad"
         className={cn(
-          "h-28 w-full touch-none rounded-lg border border-dashed border-ink/20 bg-[repeating-conic-gradient(#f1f2f4_0%_25%,#fff_0%_50%)] bg-[length:16px_16px]",
+          pageIndex === undefined ? "block h-auto w-full" : "h-28 w-full",
+          "touch-none rounded-lg border border-dashed border-ink/20 bg-[repeating-conic-gradient(#f1f2f4_0%_25%,#fff_0%_50%)] bg-[length:16px_16px]",
           mode === "draw" && "cursor-crosshair",
         )}
         onPointerDown={(e) => {
@@ -633,7 +649,7 @@ function SignatureMaker({
 
       <div className="flex flex-wrap items-center gap-2">
         <Button type="button" size="sm" disabled={disabled || !sig} onClick={() => sig && place(sig)}>
-          Place on page {pageIndex + 1}
+          {pageIndex === undefined ? "Download PNG" : `Place on page ${pageIndex + 1}`}
         </Button>
         {mode === "draw" ? (
           <Button
@@ -652,7 +668,7 @@ function SignatureMaker({
         {saved ? (
           <>
             <Button type="button" size="sm" variant="outline" disabled={disabled} onClick={() => onAdd(saved)}>
-              Use saved signature
+              {pageIndex === undefined ? "Download saved signature" : "Use saved signature"}
             </Button>
             <Button
               type="button"
