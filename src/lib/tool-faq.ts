@@ -1330,6 +1330,9 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Add several photos and the same turn or flip is applied to each. They keep their original format.",
     },
   ],
+  "image-to-text": [{ q: "Can I paste screenshots?", a: "Yes. Paste an image from the clipboard, select its language and click Extract text." }],
+  "image-to-excel": [{ q: "What if two columns are joined?", a: "Click between them in the preview to split them. Use the × above a divider to merge columns. Set up columns before editing cells." }],
+  "signature-generator": [{ q: "Can I sign a PDF with the PNG?", a: "Yes. Open Sign PDF, choose Photo or image and select the downloaded signature. A signature image does not provide cryptographic verification." }],
   "passport-photo": [
     { q: "Will my passport photo be accepted?", a: "This tool sets dimensions only. Check the issuing authority’s rules for face size, background, editing and printing." },
     { q: "How do I print at the right size?", a: "Select the matching paper and print the PDF at 100% or Actual size. Turn off Fit to page and measure the first copy before cutting." },

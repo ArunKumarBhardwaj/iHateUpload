@@ -303,6 +303,9 @@ const ART: Record<ToolId, ReactNode> = {
   "compress-pdf": <Press><Page x={26} y={21} w={44} h={54} /></Press>,
   "compress-image": <Press><Picture x={18} y={25} w={60} h={46} /></Press>,
   "compress-to-size": on(photo, "green", "KB"),
+  "image-to-text": on(photo, "violet", "OCR"),
+  "image-to-excel": on(photo, "green", "XLS"),
+  "signature-generator": on(photo, "violet", "Ink"),
   "passport-photo": on(photo, "blue", "ID"),
   "exam-photo": (
     <>

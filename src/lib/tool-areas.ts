@@ -70,9 +70,20 @@ export const POPULAR: ToolId[] = [
 
 export const knownTools = (ids: readonly ToolId[]) => ids.flatMap((id) => byId.get(id) ?? []);
 
+const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
+  "image-to-text": ["image-to-excel", "ocr-pdf", "extract-text"],
+  "image-to-excel": ["image-to-text", "pdf-to-excel", "csv-studio"],
+  "ocr-pdf": ["image-to-text"],
+  "extract-text": ["image-to-text"],
+  "pdf-to-excel": ["image-to-excel"],
+  "signature-generator": ["sign-pdf", "exam-photo"],
+  "sign-pdf": ["signature-generator"],
+};
+
 /** Tools for the same kind of file, the ones in the same group first. */
 export function relatedTools(tool: ToolDefinition, limit: number): ToolDefinition[] {
   const mates = TOOL_GROUPS.find((group) => group.tools.includes(tool.id))?.tools ?? [];
-  const others = TOOLS.filter((t) => t.id !== tool.id && t.kind === tool.kind);
-  return [...others.filter((t) => mates.includes(t.id)), ...others.filter((t) => !mates.includes(t.id))].slice(0, limit);
+  const first = knownTools(shortcuts[tool.id] ?? []);
+  const others = TOOLS.filter((t) => t.id !== tool.id && t.kind === tool.kind && !first.includes(t));
+  return [...first, ...others.filter((t) => mates.includes(t.id)), ...others.filter((t) => !mates.includes(t.id))].slice(0, limit);
 }

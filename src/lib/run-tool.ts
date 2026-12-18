@@ -82,8 +82,11 @@ export async function runTool(
       return processRotateImage(files, onProgress, options);
     case "compress-to-size":
       return processCompressToSize(files, onProgress, options);
+    case "image-to-text":
+    case "image-to-excel":
+    case "signature-generator":
     case "passport-photo":
-      throw new Error("Open Passport Photo Maker to position your portrait.");
+      throw new Error("Open this tool directly to use its interactive editor.");
     case "exam-photo":
       throw new Error("Exam Photo runs in its own studio, not as a step.");
     case "image-to-pdf":

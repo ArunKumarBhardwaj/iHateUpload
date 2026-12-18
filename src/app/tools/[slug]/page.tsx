@@ -23,6 +23,8 @@ import { BarcodeGenerator, Base64Image } from "@/components/code-images";
 import { BackgroundRemover, ImageUpscaler } from "@/components/picture-editor";
 import { PdfStudio } from "@/components/pdf-studio";
 import { CollageMaker, SocialMaker } from "@/components/graphic-studio";
+import { ImageToText, ImageToExcel } from "@/components/image-reader";
+import { SignatureGenerator } from "@/components/workbench/sign-canvas";
 import { PassportPhoto } from "@/components/passport-photo";
 import { WordCounter } from "@/components/word-counter";
 import { RegexTester } from "@/components/regex-tester";
@@ -34,6 +36,9 @@ import { relatedTools } from "@/lib/tool-areas";
 import { getTool, TOOLS, type ToolId } from "@/lib/tools";
 
 const editors: Partial<Record<ToolId, ComponentType>> = {
+  "image-to-text": ImageToText,
+  "image-to-excel": ImageToExcel,
+  "signature-generator": SignatureGenerator,
   "passport-photo": PassportPhoto,
   "exam-photo": ExamPhotoStudio,
   "create-pdf": CreatePdfEditor,
@@ -204,7 +209,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
       {related.length > 0 && (
         <section className="mt-20">
           <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">
-            Related {tool.kind === "pdf" ? "PDF" : tool.kind === "media" ? "video and audio" : tool.kind} tools
+            {related.some(item => item.kind !== tool.kind) ? "Related tools" :
+              `Related ${tool.kind === "pdf" ? "PDF" : tool.kind === "media" ? "video and audio" : tool.kind} tools`}
           </h2>
           <div className="mt-5">
             <ToolCardGrid tools={related} />

@@ -93,6 +93,9 @@ export type ToolId =
   | "crop-image"
   | "rotate-image"
   | "compress-to-size"
+  | "image-to-text"
+  | "image-to-excel"
+  | "signature-generator"
   | "passport-photo"
   | "exam-photo"
   | "remove-photo-metadata"
@@ -2348,6 +2351,57 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "target-kb",
+  },
+  {
+    id: "image-to-text",
+    slug: "image-to-text",
+    title: "Image to Text",
+    shortTitle: "Image to Text",
+    description: "Extract editable text from a photo or pasted screenshot with OCR. Copy it or save a TXT file.",
+    accept: ANY_PHOTO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Extract text",
+    seoTitle: "Free Image to Text — No Upload",
+    seoDescription: "Extract editable text from a photo or pasted screenshot with OCR. Copy it or save a TXT file. Processing stays in your browser.",
+    seoHowTo: ["Choose the language, then drop or paste an image.", "Click Extract text and correct any recognition errors.", "Copy the text or download a TXT file."],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
+  },
+  {
+    id: "image-to-excel",
+    slug: "image-to-excel",
+    title: "Image to Excel",
+    shortTitle: "Image to Excel",
+    description: "Use OCR to convert a table screenshot or photo to XLSX. Adjust columns and edit cells before exporting.",
+    accept: ANY_PHOTO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Extract table",
+    seoTitle: "Free Image to Excel — No Upload",
+    seoDescription: "Use OCR to convert a table screenshot or photo to XLSX. Adjust columns and edit cells before exporting. Processing stays in your browser.",
+    seoHowTo: ["Choose the table language and add a screenshot or photo.", "Extract the table and adjust the blue column dividers.", "Check the cells and download an Excel workbook."],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
+  },
+  {
+    id: "signature-generator",
+    slug: "signature-generator",
+    title: "Signature Generator",
+    shortTitle: "Signature Generator",
+    description: "Draw, type or clean up a photo of your signature. Download a transparent PNG without opening a PDF.",
+    accept: "",
+    multiple: false,
+    ordered: false,
+    actionLabel: "Download PNG",
+    seoTitle: "Free Signature Generator — No Upload",
+    seoDescription: "Draw, type or clean up a photo of your signature. Download a transparent PNG without opening a PDF. Processing stays in your browser.",
+    seoHowTo: ["Draw with a finger or mouse, type your name or open a signature photo.", "Choose an ink color and review the transparent preview.", "Download the PNG and insert it into your document."],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
   },
   {
     id: "passport-photo",

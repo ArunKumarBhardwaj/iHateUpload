@@ -19,7 +19,7 @@ export function offlineNeeds(tool: Pick<ToolDefinition, "id" | "accept">): Offli
   if (tool.id === "compress-pdf") needs.push("compress");
   if (DOCUMENTS.includes(tool.id)) needs.push("documents");
   if (tool.id === "fill-pdf-form") needs.push("form");
-  if (tool.id === "ocr-pdf" || tool.id === "scan-to-pdf") needs.push("ocr");
+  if (["ocr-pdf", "scan-to-pdf", "image-to-text", "image-to-excel"].includes(tool.id)) needs.push("ocr");
   if (tool.id === "read-barcode") needs.push("barcode");
   return needs;
 }

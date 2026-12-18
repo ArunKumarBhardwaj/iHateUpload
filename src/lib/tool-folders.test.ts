@@ -17,3 +17,10 @@ test("folder filters respect aliases without pulling in other categories", () =>
   expect(filterFolder(images, "  ")).toEqual(images);
   expect(filterFolder(images, "xyzzzzz")).toHaveLength(0);
 });
+
+test("common tasks lead to direct tools from their folders", () => {
+  const images = folders.find(f => f.id === "images")!.tools;
+  expect(filterFolder(images, "photo to text")[0].id).toBe("image-to-text");
+  expect(filterFolder(images, "screenshot to excel")[0].id).toBe("image-to-excel");
+  expect(filterFolder([...TOOLS], "transparent signature")[0].id).toBe("signature-generator");
+});
