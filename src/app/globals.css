@@ -187,52 +187,6 @@
   }
 }
 
-/* Footer wordmark: a soft ink tone fading toward the bottom edge. Letters
-   wait below the clip until the footer is seen, then rise in a stagger. */
-.footer-mark .footer-letter {
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ink) 15%, transparent) 20%,
-    color-mix(in srgb, var(--ink) 2%, transparent) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--c) * 40ms);
-}
-
-.footer-mark[data-state="armed"] .footer-letter {
-  transform: translateY(140%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-mark .footer-letter {
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Footer links: an underline that draws in from the left on hover. */
-.footer-link {
-  display: inline-flex;
-  min-height: 2.25rem;
-  align-items: center;
-  transition: color 160ms var(--ease-out);
-}
-
-.footer-link > span:last-child {
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
-  transition: background-size 260ms var(--ease-out);
-}
-
-.footer-link:hover {
-  color: var(--ink);
-}
-
-.footer-link:hover > span:last-child {
-  background-size: 100% 1px;
-}
-
 /* Create PDF: the sheet looks the way the PDF will. The width query sizes its margins. */
 .pdf-writer {
   overflow-wrap: anywhere;
