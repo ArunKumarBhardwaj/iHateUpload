@@ -1936,6 +1936,26 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "PNG, JPG, GIF, WebP, AVIF, BMP, SVG and ICO. HEIC is left out because browsers cannot show it from a data URI; convert it with HEIC to JPG first.",
     },
   ],
+  "csv-to-excel": [
+    {
+      q: "How does the workbook store my data?",
+      a: "Plain numbers become numeric cells. Leading zeros, formatted decimals and formulas stay as text.",
+    },
+    {
+      q: "How large can a workbook be?",
+      a: "CSV files support up to 100,000 data rows, 500 columns and 500,000 cells including headers. Excel limits each cell to 32,767 characters.",
+    },
+  ],
+  "json-to-excel": [
+    {
+      q: "How does the workbook store my data?",
+      a: "Nested fields become columns such as address.city. Arrays inside records stay together as JSON text.",
+    },
+    {
+      q: "How large can a workbook be?",
+      a: "Each file can contain up to 500,000 cells across 16,384 columns. Excel limits each cell to 32,767 characters.",
+    },
+  ],
   "csv-to-json": [
     {
       q: "Is my file uploaded?",

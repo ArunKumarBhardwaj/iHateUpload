@@ -299,6 +299,9 @@ export async function runTool(
       return import("@/lib/data-convert/process").then((m) => m.processExcelToJson(files, onProgress));
     case "image-to-base64":
       return import("@/lib/base64-image/process").then((m) => m.processImageToBase64(files, onProgress));
+    case "csv-to-excel":
+    case "json-to-excel":
+      return import("@/lib/data-convert/to-excel").then((m) => m.processToExcel(id, files, onProgress));
     case "csv-to-json":
       return import("@/lib/data-convert/process").then((m) => m.processCsvToJson(files, onProgress));
     case "json-to-csv":

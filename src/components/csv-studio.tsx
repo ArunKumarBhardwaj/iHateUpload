@@ -129,7 +129,7 @@ function Editor({ name, initial, close }: { name: string; initial: Table; close:
   const [sort, setSort] = useState<Sort | null>(null);
   const [page, setPage] = useState(0);
   const [matchesOnly, setMatchesOnly] = useState(false);
-  const [format, setFormat] = useState<"csv" | "tsv" | "json">("csv");
+  const [format, setFormat] = useState<"csv" | "tsv" | "json" | "xlsx">("csv");
   const [message, setMessage] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const [cell, setCell] = useState({ row: 0, column: 0, value: "" });
@@ -159,10 +159,17 @@ function Editor({ name, initial, close }: { name: string; initial: Table; close:
     dialog.current?.close();
   }
 
-  function download() {
+  async function download() {
     const selected = search && !matchesOnly ? visibleRows(rows, "", sort) : indexes;
     try {
-      const content = exportTable({ headers, rows: selected.map((i) => rows[i]) }, format);
+      const data = selected.map(i => rows[i]);
+      if (format === "xlsx") {
+        const { workbook } = await import("@/lib/data-convert/to-excel");
+        downloadBlob(workbook([headers, ...data]), name.replace(/\.[^.]+$/, "") + "-edited.xlsx");
+        setMessage("");
+        return;
+      }
+      const content = exportTable({ headers, rows: data }, format);
       const type = { csv: "text/csv", tsv: "text/tab-separated-values", json: "application/json" }[format];
       downloadBlob(
         new Blob([content], { type: type + ";charset=utf-8" }),
@@ -326,6 +333,7 @@ function Editor({ name, initial, close }: { name: string; initial: Table; close:
           <option value="csv">CSV</option>
           <option value="tsv">TSV</option>
           <option value="json">JSON</option>
+          <option value="xlsx">Excel (.xlsx)</option>
         </select>
         <Button size="lg" onClick={download}>
           <Download /> Download {format.toUpperCase()}

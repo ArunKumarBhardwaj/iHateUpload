@@ -124,6 +124,8 @@ export type ToolId =
   | "encrypt-file"
   | "decrypt-file"
   | "file-checksum"
+  | "csv-to-excel"
+  | "json-to-excel"
   | "csv-to-json"
   | "json-to-csv"
   | "excel-to-csv"
@@ -783,7 +785,7 @@ export const TOOLS: ToolDefinition[] = [
     seoHowTo: [
       "Choose a CSV or TSV file, or paste a table.",
       "Search, sort or edit cells and review the rows.",
-      "Download the edited data.",
+      "Download the edited data as Excel, CSV, TSV or JSON.",
     ],
     showInNav: true,
     kind: "file",
@@ -3084,6 +3086,48 @@ export const TOOLS: ToolDefinition[] = [
     ],
     showInNav: true,
     kind: "image",
+    ui: "none",
+  },
+  {
+    id: "csv-to-excel",
+    slug: "csv-to-excel",
+    title: "CSV to Excel",
+    shortTitle: "CSV → Excel",
+    description: "Convert CSV or TSV files into Excel workbooks with filters. Keep leading zeros and long IDs.",
+    accept: ".csv,.tsv,text/csv,text/tab-separated-values",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to Excel",
+    seoTitle: "CSV to Excel Converter Free — No Upload",
+    seoDescription: "Convert CSV or TSV files into Excel workbooks with filters. Keep leading zeros and long IDs. Download XLSX files directly from your browser.",
+    seoHowTo: [
+      "Choose one or more CSV files, up to 10 MB each.",
+      "Click Convert to Excel.",
+      "Save one XLSX workbook per file.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "json-to-excel",
+    slug: "json-to-excel",
+    title: "JSON to Excel",
+    shortTitle: "JSON → Excel",
+    description: "Turn JSON records or JSON Lines into an Excel table with a column for each field.",
+    accept: ".json,.jsonl,.ndjson,application/json",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to Excel",
+    seoTitle: "JSON to Excel Converter Free — No Upload",
+    seoDescription: "Turn JSON records or JSON Lines into an Excel table with a column for each field. Download XLSX files directly from your browser.",
+    seoHowTo: [
+      "Choose one or more JSON files, up to 10 MB each.",
+      "Click Convert to Excel.",
+      "Save one XLSX workbook per file.",
+    ],
+    showInNav: true,
+    kind: "file",
     ui: "none",
   },
   {

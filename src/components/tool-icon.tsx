@@ -563,6 +563,8 @@ const ART: Record<ToolId, ReactNode> = {
   "excel-to-csv": on(formatPage("XLS", "green"), "teal", "CSV"),
   "excel-to-json": on(formatPage("XLS", "green"), "orange", "{ }"),
   "image-to-base64": on(<Picture x={11} y={16} w={62} h={50} turn={-4} />, "dark", "64"),
+  "csv-to-excel": on(formatPage("CSV", "orange"), "green", "XLS"),
+  "json-to-excel": on(formatPage("JSON", "orange"), "green", "XLS"),
   "csv-to-json": on(formatPage("CSV", "green"), "orange", "{ }"),
   "json-to-csv": on(formatPage("{ }", "orange"), "green", "CSV"),
 };
