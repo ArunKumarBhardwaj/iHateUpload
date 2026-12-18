@@ -1330,6 +1330,10 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Add several photos and the same turn or flip is applied to each. They keep their original format.",
     },
   ],
+  "passport-photo": [
+    { q: "Will my passport photo be accepted?", a: "This tool sets dimensions only. Check the issuing authority’s rules for face size, background, editing and printing." },
+    { q: "How do I print at the right size?", a: "Select the matching paper and print the PDF at 100% or Actual size. Turn off Fit to page and measure the first copy before cutting." },
+  ],
   "exam-photo": [
     {
       q: "Is my photo or signature uploaded?",

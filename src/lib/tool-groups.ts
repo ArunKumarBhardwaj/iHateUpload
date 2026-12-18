@@ -68,6 +68,7 @@ export const TOOL_GROUPS: {
     title: "Image tools",
     description: "Crop, resize, join, watermark, hide private parts, or remove a white background.",
     tools: [
+      "passport-photo",
       "photo-editor",
       "screenshot-studio",
       "crop-image",

@@ -23,6 +23,7 @@ import { BarcodeGenerator, Base64Image } from "@/components/code-images";
 import { BackgroundRemover, ImageUpscaler } from "@/components/picture-editor";
 import { PdfStudio } from "@/components/pdf-studio";
 import { CollageMaker, SocialMaker } from "@/components/graphic-studio";
+import { PassportPhoto } from "@/components/passport-photo";
 import { WordCounter } from "@/components/word-counter";
 import { RegexTester } from "@/components/regex-tester";
 import { ToolWorkspace } from "@/components/tool-workspace";
@@ -33,6 +34,7 @@ import { relatedTools } from "@/lib/tool-areas";
 import { getTool, TOOLS, type ToolId } from "@/lib/tools";
 
 const editors: Partial<Record<ToolId, ComponentType>> = {
+  "passport-photo": PassportPhoto,
   "exam-photo": ExamPhotoStudio,
   "create-pdf": CreatePdfEditor,
   "password-generator": PasswordGenerator,

@@ -303,6 +303,7 @@ const ART: Record<ToolId, ReactNode> = {
   "compress-pdf": <Press><Page x={26} y={21} w={44} h={54} /></Press>,
   "compress-image": <Press><Picture x={18} y={25} w={60} h={46} /></Press>,
   "compress-to-size": on(photo, "green", "KB"),
+  "passport-photo": on(photo, "blue", "ID"),
   "exam-photo": (
     <>
       <Solid edge fill="#fff" d={box(20, 10, 50, 64, 7)} />

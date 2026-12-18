@@ -93,6 +93,7 @@ export type ToolId =
   | "crop-image"
   | "rotate-image"
   | "compress-to-size"
+  | "passport-photo"
   | "exam-photo"
   | "remove-photo-metadata"
   | "redact-image"
@@ -2347,6 +2348,27 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "target-kb",
+  },
+  {
+    id: "passport-photo",
+    slug: "passport-photo",
+    title: "Passport Photo Maker",
+    shortTitle: "Passport photo",
+    description: "Crop passport and ID photos, replace backgrounds and print exact-size sheets.",
+    accept: ANY_PHOTO,
+    multiple: false,
+    ordered: false,
+    actionLabel: "Make photo",
+    seoTitle: "Passport Photo Maker — ID Photos & Printable Sheets",
+    seoDescription: "Crop an ID photo to size in your browser. Download a JPG or a print sheet for 4 × 6, A4 or US Letter paper.",
+    seoHowTo: [
+      "Choose the preset that matches your application and review its rules.",
+      "Choose a portrait, then zoom and position the face.",
+      "Download the JPG or print a PDF sheet at actual size.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
   },
   {
     id: "exam-photo",
