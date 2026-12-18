@@ -120,3 +120,18 @@ test("CSV export handles commas inside semicolon-delimited cells and reports bro
   expect(XLSX.read(await result.blob.arrayBuffer()).Sheets.Data.B2.v).toBe("a,b,c,d");
   await expect(convert('name;tags\nAda;"broken')).rejects.toThrow("Missing closing quote");
 });
+
+test("merge workbooks in order with unique names, hidden sheets omitted and formulas flattened", async () => {
+  const { mergeExcel } = await import("./merge-excel");
+  const bytes = workbook([
+    { name: "Data", rows: [[3]], edit: sheet => { sheet.A1.f = "1+2"; } },
+    { name: "Private", rows: [["hidden"]], hidden: true },
+  ]);
+  const files = createFileItems(["Order.xlsx", "order.xlsx"].map(name => new File([bytes], name)));
+  const [out] = await mergeExcel(files, () => {});
+  const book = XLSX.read(await out.blob.arrayBuffer());
+  expect(book.SheetNames).toEqual(["Order", "order (2)"]);
+  expect(book.Sheets.Order.A1.v).toBe(3);
+  expect(book.Sheets.Order.A1.f).toBeUndefined();
+  await expect(mergeExcel(files.slice(0, 1), () => {})).rejects.toThrow("two spreadsheets");
+});
