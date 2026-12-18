@@ -34,8 +34,12 @@ export type ImageToolOptions =
   | {
       kind: "screenshot-studio";
       layers: Layer[];
-      frame: "none" | "light" | "dark" | "phone" | "laptop";
-      background: "sky" | "sunset" | "mint" | "solid";
+      frame: "none" | "light" | "dark" | "phone" | "laptop" | "tablet" | "desktop";
+      background: "sky" | "sunset" | "mint" | "solid" | "transparent" | "gradient" | "photo";
+      preset?: SocialSizeId;
+      endColor?: string;
+      angle?: number;
+      backdrop?: HTMLCanvasElement;
       color: string;
       padding: number;
       radius: number;
@@ -162,7 +166,7 @@ export function imageOptionsReady(o: ImageToolOptions): boolean {
         [o.brightness, o.contrast, o.saturation].every((v) => within(v, 0, 200)) &&
         [o.warmth, o.shadows, o.highlights, o.exposure].every((v) => within(v, -100, 100));
     case "screenshot-studio":
-      return within(o.padding, 0, 40) && within(o.radius, 0, 20) && within(o.shadow, 0, 100);
+      return (o.background !== "photo" || !!o.backdrop) && within(o.padding, 0, 40) && within(o.radius, 0, 20) && within(o.shadow, 0, 100);
     case "image-redact":
       return o.boxes.some((b) => b.w >= MIN_HIDE_BOX && b.h >= MIN_HIDE_BOX);
     case "image-watermark":

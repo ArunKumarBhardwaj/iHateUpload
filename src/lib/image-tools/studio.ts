@@ -1,3 +1,4 @@
+import { placeInFrame, SOCIAL_SIZES } from "./layout";
 import type { ImageToolOptions } from "./settings";
 
 type Photo = Extract<ImageToolOptions, { kind: "photo-editor" }>;
@@ -46,13 +47,18 @@ export function frameLayout(w: number, h: number, o: Screenshot) {
   const edge = Math.min(w, h);
   const pad = Math.round(edge * o.padding / 100);
   const bar = o.frame === "light" || o.frame === "dark" ? Math.round(edge * 0.08) : 0;
-  const bezel = Math.round(edge * (o.frame === "phone" ? 0.042 : o.frame === "laptop" ? 0.035 : 0));
+  const bezel = Math.round(edge * (o.frame === "phone" ? 0.042 : o.frame === "tablet" ? 0.055 : o.frame === "desktop" || o.frame === "laptop" ? 0.035 : 0));
   const overhang = o.frame === "laptop" ? Math.round(w * 0.065) : 0;
-  const base = o.frame === "laptop" ? Math.round(edge * 0.055) : 0;
+  const base = Math.round(edge * (o.frame === "desktop" ? 0.22 : o.frame === "laptop" ? 0.055 : 0));
   const radius = edge * o.radius / 100;
-  return {
+  const natural = {
     width: w + 2 * (pad + bezel + overhang),
     height: h + 2 * (pad + bezel) + bar + base,
+  };
+  const { width, height } = SOCIAL_SIZES.find(size => size.id === o.preset) ?? natural;
+  const fit = placeInFrame(natural, { width, height }, "fit");
+  return {
+    width, height, x: fit.x, y: fit.y, scale: fit.width / natural.width,
     pad, bar, radius, bezel, overhang, base,
   };
 }

@@ -267,35 +267,66 @@ const GRADIENTS = {
   mint: ["#064e52", "#0f9786", "#bcf7ce"],
 };
 
-export function frameScreenshot(source: HTMLCanvasElement, o: Options<"screenshot-studio">) {
+export function frameScreenshot(source: HTMLCanvasElement, o: Options<"screenshot-studio">, maxEdge = Infinity) {
   const { width: w, height: h } = source;
-  const { width, height, bar, pad, radius, bezel, overhang, base } = frameLayout(w, h, o);
-  const size = clampCanvasSize(width, height, currentCanvasLimits());
+  const { width, height, x, y, scale, bar, pad, radius, bezel, overhang, base } = frameLayout(w, h, o);
+  const limits = currentCanvasLimits();
+  const size = clampCanvasSize(width, height, { ...limits, maxEdge: Math.min(maxEdge, limits.maxEdge) });
   const { canvas, ctx } = newCanvas(size.width, size.height);
   ctx.save();
   ctx.scale(canvas.width / width, canvas.height / height);
-  if (o.background === "solid") {
+  if (o.background === "photo" && o.backdrop) {
+    const fill = placeInFrame(o.backdrop, { width, height }, "fill");
+    ctx.drawImage(o.backdrop, fill.x, fill.y, fill.width, fill.height);
+  } else if (o.background !== "transparent") {
     ctx.fillStyle = o.color;
-  } else {
-    const gradient = ctx.createLinearGradient(0, 0, width, height);
-    GRADIENTS[o.background].forEach((color, i) => gradient.addColorStop(i / 2, color));
-    ctx.fillStyle = gradient;
+    if (o.background === "gradient") {
+      const radians = (o.angle ?? 45) * Math.PI / 180;
+      const dx = Math.cos(radians), dy = Math.sin(radians);
+      const length = (Math.abs(dx) * width + Math.abs(dy) * height) / 2;
+      const gradient = ctx.createLinearGradient(width / 2 - dx * length, height / 2 - dy * length,
+        width / 2 + dx * length, height / 2 + dy * length);
+      gradient.addColorStop(0, o.color);
+      gradient.addColorStop(1, o.endColor ?? "#6366f1");
+      ctx.fillStyle = gradient;
+    } else if (o.background !== "solid" && o.background !== "photo") {
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      GRADIENTS[o.background].forEach((color, i) => gradient.addColorStop(i / 2, color));
+      ctx.fillStyle = gradient;
+    }
+    ctx.fillRect(0, 0, width, height);
   }
-  ctx.fillRect(0, 0, width, height);
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
   ctx.translate(pad + overhang + bezel, pad + bezel);
   ctx.beginPath();
   const outer = radius + bezel;
   ctx.roundRect(-bezel, -bezel, w + 2 * bezel, h + bar + 2 * bezel,
-    base ? [outer, outer, 0, 0] : outer);
+    o.frame === "laptop" ? [outer, outer, 0, 0] : outer);
   ctx.save();
   ctx.shadowColor = `rgba(12, 15, 30, ${o.shadow / 100})`;
-  ctx.shadowBlur = pad * 0.65 * size.scale;
-  ctx.shadowOffsetY = pad * 0.24 * size.scale;
+  ctx.shadowBlur = pad * 0.65 * size.scale * scale;
+  ctx.shadowOffsetY = pad * 0.24 * size.scale * scale;
   ctx.fillStyle = bezel ? "#17191f" : o.frame === "dark" ? "#23252d" : "#fff";
   ctx.fill();
   ctx.restore();
   if (bezel) {
-    if (base) {
+    if (o.frame === "desktop") {
+      const stand = ctx.createLinearGradient(0, h + bezel, 0, h + bezel + base);
+      stand.addColorStop(0, "#667085");
+      stand.addColorStop(0.8, "#e4e7ec");
+      stand.addColorStop(1, "#98a2b3");
+      ctx.fillStyle = stand;
+      ctx.fillRect(w * 0.44, h + bezel, w * 0.12, base * 0.95);
+      ctx.beginPath();
+      ctx.roundRect(w * 0.34, h + bezel + base * 0.85, w * 0.32, base * 0.15, base * 0.07);
+      ctx.fill();
+    } else if (o.frame === "tablet") {
+      ctx.fillStyle = "#475569";
+      ctx.beginPath();
+      ctx.arc(w / 2, -bezel / 2, bezel * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (base) {
       const metal = ctx.createLinearGradient(0, h + bezel, 0, h + bezel + base);
       metal.addColorStop(0, "#edf1f5");
       metal.addColorStop(0.65, "#a6adb7");

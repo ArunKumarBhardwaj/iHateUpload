@@ -390,3 +390,20 @@ test("fade lifts blacks and softens whites without changing transparency", () =>
   adjustPhoto(pixels, { ...IMAGE_DEFAULTS["photo-editor"], fade: 100 });
   expect([...pixels]).toEqual([51, 51, 51, 255, 204, 204, 204, 80]);
 });
+
+test("export presets center the complete device without distorting the screenshot", () => {
+  for (const frame of ["desktop", "tablet", "phone", "laptop"] as const) {
+    const options = { ...IMAGE_DEFAULTS["screenshot-studio"], frame };
+    for (const [w, h] of [[400, 900], [1600, 900]]) {
+      const natural = frameLayout(w, h, options);
+      for (const preset of ["ig-story", "yt-thumb"] as const) {
+        const box = frameLayout(w, h, { ...options, preset });
+        expect([box.width, box.height]).toEqual(preset === "ig-story" ? [1080, 1920] : [1280, 720]);
+        expect(Math.min(box.x, box.y)).toBeCloseTo(0);
+        expect(natural.width * box.scale + 2 * box.x).toBeCloseTo(box.width);
+        expect(natural.height * box.scale + 2 * box.y).toBeCloseTo(box.height);
+        expect(box.base > 0).toBe(frame === "desktop" || frame === "laptop");
+      }
+    }
+  }
+});
