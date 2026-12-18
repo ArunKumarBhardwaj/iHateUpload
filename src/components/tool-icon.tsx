@@ -558,6 +558,9 @@ const ART: Record<ToolId, ReactNode> = {
   "file-checksum": on(<Folder />, "teal", Hash),
   "image-palette": on(<Picture x={11} y={16} w={62} h={50} turn={-4} tone="orange" />, "pink", Palette),
   "read-qr-code": on(<Picture x={11} y={16} w={62} h={50} turn={-4} />, "violet", QrCode),
+  "excel-to-csv": on(formatPage("XLS", "green"), "teal", "CSV"),
+  "excel-to-json": on(formatPage("XLS", "green"), "orange", "{ }"),
+  "image-to-base64": on(<Picture x={11} y={16} w={62} h={50} turn={-4} />, "dark", "64"),
   "csv-to-json": on(formatPage("CSV", "green"), "orange", "{ }"),
   "json-to-csv": on(formatPage("{ }", "orange"), "green", "CSV"),
 };

@@ -6,7 +6,7 @@ type JsonObject = { [key: string]: Json };
 const isObject = (v: unknown): v is JsonObject => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Header names a person can read, each one once: blanks get their column number, repeats a suffix. */
-function headerNames(cells: string[], width: number): string[] {
+export function headerNames(cells: string[], width: number): string[] {
   const seen = new Map<string, number>();
   return Array.from({ length: width }, (_, i) => {
     const base = cells[i]?.trim() || `column ${i + 1}`;

@@ -118,7 +118,9 @@
             ".tsv",
             ".json",
             ".jsonl",
-            ".ndjson"
+            ".ndjson",
+            "image/x-icon",
+            ".ico"
           ]
         }
       ]
@@ -254,6 +256,9 @@
           ".json",
           ".jsonl",
           ".ndjson"
+        ],
+        "image/x-icon": [
+          ".ico"
         ]
       },
       "launch_type": "single-client"

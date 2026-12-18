@@ -126,6 +126,9 @@ export type ToolId =
   | "file-checksum"
   | "csv-to-json"
   | "json-to-csv"
+  | "excel-to-csv"
+  | "excel-to-json"
+  | "image-to-base64"
   | "read-qr-code"
   | "image-palette"
   | "trim-video"
@@ -3101,6 +3104,77 @@ export const TOOLS: ToolDefinition[] = [
     ],
     showInNav: true,
     kind: "file",
+    ui: "none",
+  },
+  {
+    id: "excel-to-csv",
+    slug: "excel-to-csv",
+    title: "Excel to CSV",
+    shortTitle: "Excel → CSV",
+    description:
+      "Save every sheet of an Excel or OpenDocument file as CSV, with cells as Excel shows them.",
+    accept:
+      ".xlsx,.xls,.xlsm,.xlsb,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.ms-excel.sheet.macroenabled.12,application/vnd.ms-excel.sheet.binary.macroenabled.12,application/vnd.oasis.opendocument.spreadsheet",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to CSV",
+    seoTitle: "Excel to CSV Converter Free — Every Sheet, No Upload",
+    seoDescription:
+      "Convert XLSX, XLS or ODS to CSV in your browser. Every visible sheet becomes its own CSV, dates and amounts stay as Excel shows them, and accents survive. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more spreadsheets.",
+      "Click Convert to CSV.",
+      "Download one CSV per sheet, or all of them as a ZIP.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "excel-to-json",
+    slug: "excel-to-json",
+    title: "Excel to JSON",
+    shortTitle: "Excel → JSON",
+    description:
+      "Turn a spreadsheet into JSON: one object per row, keyed by the header row, one list per sheet.",
+    accept:
+      ".xlsx,.xls,.xlsm,.xlsb,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.ms-excel.sheet.macroenabled.12,application/vnd.ms-excel.sheet.binary.macroenabled.12,application/vnd.oasis.opendocument.spreadsheet",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to JSON",
+    seoTitle: "Excel to JSON Converter Free — No Upload",
+    seoDescription:
+      "Convert XLSX, XLS or ODS to JSON in your browser. The first row names the fields, several sheets give one list each, and IDs keep their leading zeros. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a spreadsheet whose first row holds the column names.",
+      "Click Convert to JSON.",
+      "Copy the JSON or download the .json file.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "image-to-base64",
+    slug: "image-to-base64",
+    title: "Image to Base64",
+    shortTitle: "Image → Base64",
+    description:
+      "Turn a picture into a Base64 data URI, with CSS and HTML ready to paste.",
+    accept: "image/png,image/jpeg,image/gif,image/webp,image/avif,image/bmp,image/svg+xml,image/x-icon,.png,.jpg,.jpeg,.gif,.webp,.avif,.bmp,.svg,.ico",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to Base64",
+    seoTitle: "Image to Base64 Converter Free — No Upload",
+    seoDescription:
+      "Convert PNG, JPG, SVG, WebP or GIF to a Base64 data URI in your browser, with CSS background and HTML img code ready to paste. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a picture, best a small icon or logo.",
+      "Click Convert to Base64.",
+      "Copy the data URI, CSS or HTML.",
+    ],
+    showInNav: true,
+    kind: "image",
     ui: "none",
   },
   {

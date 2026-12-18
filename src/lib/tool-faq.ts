@@ -1890,6 +1890,52 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "With AES-256-GCM. The key is made from your password with 600,000 rounds of PBKDF2-SHA-256, which slows down guessing. The file name is locked inside too.",
     },
   ],
+  "excel-to-csv": [
+    {
+      q: "Is my spreadsheet uploaded?",
+      a: "No. It is read and converted in your browser.",
+    },
+    {
+      q: "What happens to a workbook with several sheets?",
+      a: "Each visible sheet becomes its own CSV, named after the sheet. Hidden and empty sheets are left out.",
+    },
+    {
+      q: "Are dates and amounts kept as I see them?",
+      a: "Yes. Each cell is written the way Excel shows it, like Excel's own Save as CSV UTF-8, so 21-01-2025 or ₹1,200.00 stay that way.",
+    },
+    {
+      q: "Do formulas come across?",
+      a: "Their last saved results do. CSV holds values only, so the formulas themselves are not kept.",
+    },
+  ],
+  "excel-to-json": [
+    {
+      q: "Is my spreadsheet uploaded?",
+      a: "No. It is read and converted in your browser.",
+    },
+    {
+      q: "How is the JSON shaped?",
+      a: "The first row names the fields and every row below becomes one object. One sheet gives a list; several give an object with one list per sheet name.",
+    },
+    {
+      q: "Are numbers and dates real JSON values?",
+      a: "Yes. A number cell gives a number like 1200.5, not the shown \"1,200.50\"; a date gives 2025-01-21; a text cell stays text, so an ID typed as 00123 keeps its zeros.",
+    },
+  ],
+  "image-to-base64": [
+    {
+      q: "Is my image uploaded?",
+      a: "No. It is turned into text in your browser.",
+    },
+    {
+      q: "When should I use a data URI?",
+      a: "For small icons and logos in CSS, HTML or email, where saving a separate request helps. Base64 is about a third bigger than the file, so large photos are better linked normally.",
+    },
+    {
+      q: "Which formats work?",
+      a: "PNG, JPG, GIF, WebP, AVIF, BMP, SVG and ICO. HEIC is left out because browsers cannot show it from a data URI; convert it with HEIC to JPG first.",
+    },
+  ],
   "csv-to-json": [
     {
       q: "Is my file uploaded?",

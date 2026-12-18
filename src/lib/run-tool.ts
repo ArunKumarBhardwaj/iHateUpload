@@ -293,6 +293,12 @@ export async function runTool(
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
     case "extract-zip":
       return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
+    case "excel-to-csv":
+      return import("@/lib/data-convert/process").then((m) => m.processExcelToCsv(files, onProgress));
+    case "excel-to-json":
+      return import("@/lib/data-convert/process").then((m) => m.processExcelToJson(files, onProgress));
+    case "image-to-base64":
+      return import("@/lib/base64-image/process").then((m) => m.processImageToBase64(files, onProgress));
     case "csv-to-json":
       return import("@/lib/data-convert/process").then((m) => m.processCsvToJson(files, onProgress));
     case "json-to-csv":

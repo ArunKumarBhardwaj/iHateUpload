@@ -52,3 +52,55 @@ export function processJsonToCsv(files: FileItem[], onProgress: (ratio: number) 
     return { text: csv, note: `${count(rows, "row")}, ${count(columns, "column")}. Opens in Excel with accents and symbols intact.` };
   });
 }
+
+const safeSheet = (name: string) => name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "sheet";
+
+export async function processExcelToCsv(files: FileItem[], onProgress: (ratio: number) => void): Promise<ResultItem[]> {
+  const { excelToCsv } = await import("./excel");
+  const bases = batchBaseNames(files.map((f) => f.name));
+  const results: ResultItem[] = [];
+  for (const [i, item] of files.entries()) {
+    const sheets = await excelToCsv(await item.file.arrayBuffer()).catch((error: unknown) => {
+      throw new Error(`${item.name}: ${error instanceof Error ? error.message : "could not be read."}`);
+    });
+    for (const { sheet, csv } of sheets) {
+      const blob = new Blob([csv], { type: "text/csv" });
+      results.push({
+        id: crypto.randomUUID(),
+        name: sheets.length === 1 ? `${bases[i]}.csv` : `${bases[i]}-${safeSheet(sheet)}.csv`,
+        size: blob.size,
+        blob,
+        originalSize: item.size,
+        note: sheets.length > 1 ? `Sheet "${sheet}"` : undefined,
+      });
+    }
+    onProgress((i + 1) / files.length);
+  }
+  if (results.length === 1) {
+    const text = (await results[0].blob.text()).replace(/^\uFEFF/, "");
+    if (text.length <= PREVIEW_LIMIT) results[0].previewText = text;
+  }
+  return results;
+}
+
+export async function processExcelToJson(files: FileItem[], onProgress: (ratio: number) => void): Promise<ResultItem[]> {
+  const { excelToJson } = await import("./excel");
+  const bases = batchBaseNames(files.map((f) => f.name));
+  const results: ResultItem[] = [];
+  for (const [i, item] of files.entries()) {
+    const json = await excelToJson(await item.file.arrayBuffer()).catch((error: unknown) => {
+      throw new Error(`${item.name}: ${error instanceof Error ? error.message : "could not be read."}`);
+    });
+    const blob = new Blob([json], { type: "application/json" });
+    results.push({
+      id: crypto.randomUUID(),
+      name: `${bases[i]}.json`,
+      size: blob.size,
+      blob,
+      originalSize: item.size,
+      previewText: files.length === 1 && json.length <= PREVIEW_LIMIT ? json : undefined,
+    });
+    onProgress((i + 1) / files.length);
+  }
+  return results;
+}
