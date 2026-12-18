@@ -86,3 +86,12 @@ copy(nm("zxing-wasm", "dist", "reader", "zxing_reader.wasm"), join(zxing, "zxing
 copy(nm("zxing-wasm", "LICENSE"), join(zxing, "LICENSE"));
 
 console.log("synced WASM assets into public/");
+
+const ai = pub("image-ai");
+mkdirSync(ai, { recursive: true });
+for (const file of ["ort.wasm.min.js", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"]) {
+  copy(nm("onnxruntime-web", "dist", file), join(ai, file));
+}
+copy(nm("@tensorflow/tfjs/dist/tf.min.js"), join(ai, "tf.min.js"));
+for (const scale of ["x2", "x4"]) copy(nm("@upscalerjs/esrgan-slim/models", scale), join(ai, scale));
+copy(nm("@upscalerjs/esrgan-slim/LICENSE"), join(ai, "ESRGAN-LICENSE.txt"));

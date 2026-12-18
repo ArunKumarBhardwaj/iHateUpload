@@ -90,3 +90,4 @@ internal/benchmarks/share-target/out/
 # compress bench outputs
 internal/benchmarks/compress/out/
 internal/benchmarks/compress/corpus/
+/public/image-ai/

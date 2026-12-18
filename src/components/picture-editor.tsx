@@ -75,6 +75,7 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
         return;
       }
       setMode("Outline");
+      setAi(undefined);
       setSource(decoded.canvas);
       setHistory([]);
       setOutline([]);
@@ -90,6 +91,47 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
     if (file) queueMicrotask(() => void open(file));
   }, []);
 
+  const [ai, setAi] = useState<HTMLCanvasElement>();
+  const [status, setStatus] = useState("");
+  const worker = useRef<Worker | null>(null);
+  useEffect(() => () => worker.current?.terminate(), []);
+
+  function stop() {
+    worker.current?.terminate();
+    worker.current = null;
+    setStatus("");
+  }
+
+  function runAi() {
+    if (!source) return;
+    setError("");
+    const input = document.createElement("canvas");
+    input.width = upscale ? source.width : 320;
+    input.height = upscale ? source.height : 320;
+    const ctx = input.getContext("2d")!;
+    ctx.drawImage(source, 0, 0, input.width, input.height);
+    const image = ctx.getImageData(0, 0, input.width, input.height);
+    const task = new Worker("/image-ai/ai.worker.js");
+    worker.current = task;
+    setStatus("Loading the model on this device…");
+    task.onerror = () => { stop(); setError("Could not start the image model. Please reload and try again."); };
+    task.onmessage = ({ data }) => {
+      if (task !== worker.current) return;
+      if (data.progress !== undefined) {
+        setStatus("Enhancing image " + data.progress + "%");
+        return;
+      }
+      stop();
+      if (data.error) { setError(data.error); return; }
+      input.width = data.image.width;
+      input.height = data.image.height;
+      ctx.putImageData(data.image, 0, 0);
+      setAi(input);
+      if (!upscale) setMode("Erase");
+    };
+    task.postMessage({ image, scale }, [image.data.buffer]);
+  }
+
   const scale = upscale ? factor : 1;
   const width = (source?.width ?? 0) * scale;
   const height = (source?.height ?? 0) * scale;
@@ -103,10 +145,15 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
     const ctx = target.getContext("2d")!;
     ctx.imageSmoothingEnabled = smooth;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(source, 0, 0, width, height);
+    ctx.drawImage(upscale && ai ? ai : source, 0, 0, width, height);
+    if (ai && !upscale) {
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.drawImage(ai, 0, 0, width, height);
+      ctx.globalCompositeOperation = "source-over";
+    }
     for (const action of history) draw(ctx, source, action);
     draw(ctx, source, { mode: "Outline", points: outline, width: 0 }, true);
-  }, [source, width, height, smooth, history, outline, tooLarge]);
+  }, [source, ai, upscale, width, height, smooth, history, outline, tooLarge]);
 
   function point(event: PointerEvent<HTMLCanvasElement>): Point {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -114,7 +161,7 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
   }
 
   function start(event: PointerEvent<HTMLCanvasElement>) {
-    if (upscale || !event.isPrimary || event.button !== 0) return;
+    if (status || upscale || !event.isPrimary || event.button !== 0) return;
     if (mode === "Outline") {
       setOutline([...outline, point(event)]);
       return;
@@ -141,15 +188,26 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
     <div className={row}>
       <label className="cursor-pointer rounded-xl bg-primary px-4 py-2 font-medium text-white focus-within:ring-2">
         {busy ? "Opening…" : source ? "Change image" : "Choose image"}
-        <input type="file" className="sr-only" accept="image/*,.heic,.heif" disabled={busy}
+        <input type="file" className="sr-only" accept="image/*,.heic,.heif" disabled={busy || !!status}
           onChange={e => { const file = e.target.files?.[0]; if (file) queueMicrotask(() => void open(file)); e.target.value = ""; }} />
       </label>
       {source && <span className="text-sm text-muted-foreground">{source.width} × {source.height} px</span>}
     </div>
     {source && <>
+      <div className={row} aria-live="polite">
+        {status ? <><span>{status}</span><Button variant="outline" onClick={stop}>Cancel</Button></> :
+          ai ? <Button variant="outline" onClick={() => setAi(undefined)}>Remove AI effect</Button> :
+          upscale && (factor === 3 || source.width * source.height > 1000000 || Math.min(source.width, source.height) < 12 || tooLarge)
+            ? <p className="text-sm">AI works at 2× or 4× on images up to 1 megapixel and at least 12 px per side, within your device limit.</p>
+            : <>
+              <Button onClick={runAi} disabled={!!outline.length}>{upscale ? "Enhance with AI" : "Remove background with AI"}</Button>
+              <span className="text-sm text-muted-foreground">Runs locally · {upscale ? "3 MB" : "16 MB"} initial download</span>
+            </>}
+      </div>
+      <fieldset disabled={!!status} className="min-w-0 space-y-4">
       {upscale ? <div className={row}>
-        {[2, 3, 4].map(n => <Button key={n} aria-pressed={factor === n} variant={factor === n ? "default" : "outline"} onClick={() => setFactor(n)}>{n}×</Button>)}
-        <select className="rounded-lg border p-2" aria-label="Resampling" value={smooth ? "Smooth" : "Pixel art"} onChange={e => setSmooth(e.target.value === "Smooth")}>
+        {[2, 3, 4].map(n => <Button key={n} aria-pressed={factor === n} variant={factor === n ? "default" : "outline"} onClick={() => { setAi(undefined); setFactor(n); }}>{n}×</Button>)}
+        <select disabled={!!ai} className="rounded-lg border p-2" aria-label="Resampling" value={smooth ? "Smooth" : "Pixel art"} onChange={e => setSmooth(e.target.value === "Smooth")}>
           <option>Smooth</option><option>Pixel art</option>
         </select>
         <span className="text-sm">{width} × {height} px</span>
@@ -159,7 +217,7 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
             aria-pressed={item === mode} onClick={() => setMode(item)}>{item}</Button>)}
           <Button variant="outline" disabled={!history.length && !outline.length}
             onClick={() => outline.length ? setOutline(outline.slice(0, -1)) : setHistory(history.slice(0, -1))}>Undo</Button>
-          <Button variant="outline" onClick={() => { setHistory([]); setOutline([]); }}>Reset</Button>
+          <Button variant="outline" onClick={() => { setHistory([]); setOutline([]); setAi(undefined); }}>Reset</Button>
         </div>
         {mode === "Outline" ? <div className={row}>
           <span className="text-sm">Tap around the part to keep. Add at least three points.</span>
@@ -179,6 +237,7 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
         if (blob) downloadBlob(blob, upscale ? "upscaled.png" : "cutout.png");
         else setError("Could not save this image. Try a smaller one.");
       })}>Download PNG</Button>
+      </fieldset>
     </>}
     {error && <p role="alert" className="text-destructive">{error}</p>}
   </section>;
