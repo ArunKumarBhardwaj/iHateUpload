@@ -4,7 +4,7 @@ Free browser tools that never upload your files.
 
 ## Tools
 
-125 tools, listed in `src/lib/tools.ts`:
+145 tools, listed in `src/lib/tools.ts`:
 
 - **PDF**: create, merge, split, compress, edit, annotate, sign, redact, OCR, protect, and convert to and from Word, Excel, PowerPoint, EPUB, images and more
 - **Images**: convert, compress, resize, crop, join, watermark, hide private parts, strip metadata, make GIFs and favicons, read QR codes, pick colour palettes

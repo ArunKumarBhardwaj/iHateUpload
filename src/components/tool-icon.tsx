@@ -549,7 +549,6 @@ const ART: Record<ToolId, ReactNode> = {
   "reverse-audio": on(<Disc />, "pink", Rewind),
 
   // Files
-  "file-hash": on(<Folder />, "teal", Hash),
   "file-compare": on(<Folder />, "orange", FileDiff),
   "duplicate-files": on(<Folder />, "pink", Layers),
   "create-zip": on(<Folder zip />, "green", Plus),

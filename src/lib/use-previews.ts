@@ -23,7 +23,7 @@ export const PAGE_THUMBNAIL_LIMIT = 60;
 
 // File checks read raw bytes in chunks. Decoding a large PDF or photo first defeats that limit.
 export function showsThumbnails(tool: ToolDefinition) {
-  return tool.kind !== "media" && tool.id !== "file-hash" && tool.id !== "file-compare" && tool.id !== "duplicate-files";
+  return tool.kind !== "media" && tool.id !== "file-checksum" && tool.id !== "file-compare" && tool.id !== "duplicate-files";
 }
 
 const isPdfFile = (file: File) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);

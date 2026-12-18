@@ -117,7 +117,6 @@ export type ToolId =
   | "gif-to-pdf"
   | "bmp-to-pdf"
   | "text-to-pdf"
-  | "file-hash"
   | "file-compare"
   | "duplicate-files"
   | "create-zip"
@@ -3078,27 +3077,6 @@ export const TOOLS: ToolDefinition[] = [
       "Add one or more CSV files. The first row is used for the names.",
       "Click Convert to JSON.",
       "Copy the JSON or download the .json file.",
-    ],
-    showInNav: true,
-    kind: "file",
-    ui: "none",
-  },
-  {
-    id: "file-hash",
-    slug: "file-hash",
-    title: "File Hash",
-    shortTitle: "SHA-256 checksum",
-    description: "Calculate a file’s SHA-256 checksum and check it against a trusted value.",
-    accept: "*/*",
-    multiple: false,
-    ordered: false,
-    actionLabel: "Calculate hash",
-    seoTitle: "SHA-256 File Hash and Checksum Verifier Online",
-    seoDescription: "Calculate and verify a SHA-256 checksum for any file in your browser. No upload.",
-    seoHowTo: [
-      "Choose a file.",
-      "Click Calculate hash to get its SHA-256 checksum.",
-      "Copy the hash or paste a trusted checksum to verify the file.",
     ],
     showInNav: true,
     kind: "file",

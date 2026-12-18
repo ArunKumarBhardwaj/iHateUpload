@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ["heic2any"],
   allowedDevOrigins: ["127.0.0.1", "localhost"],
+  async redirects() {
+    // File Hash was folded into File Checksum, which gives SHA-256 plus four more and checks a pasted value.
+    return [{ source: "/tools/file-hash", destination: "/tools/file-checksum", permanent: true }];
+  },
   async headers() {
     return ["/tesseract/:path*", "/tessdata/:path*", "/pdfjs/:path*"].map((source) => ({
       source,

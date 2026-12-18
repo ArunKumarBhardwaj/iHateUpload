@@ -286,7 +286,6 @@ export async function runTool(
       return import("@/lib/privacy-check/process").then((m) => m.processPrivacyCheck(files, onProgress));
     case "pdf-info":
       return import("@/lib/pdf-extra").then((m) => m.processInspectPdf(files, onProgress));
-    case "file-hash":
     case "file-compare":
     case "duplicate-files":
       return import("@/lib/file-tools/check").then((m) => m.checkFiles(id, files, onProgress));

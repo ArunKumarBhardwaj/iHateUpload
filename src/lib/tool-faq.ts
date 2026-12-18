@@ -1824,16 +1824,6 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Hindi and other Indian scripts are drawn with a fitting font. Copying that text out of a PDF can still mix up some joined letters.",
     },
   ],
-  "file-hash": [
-    {
-      q: "Where do I get the expected checksum?",
-      a: "Look for a SHA-256 checksum from the publisher of your download. Paste its 64 hexadecimal characters beside the result. Uppercase and lowercase both work.",
-    },
-    {
-      q: "Does a match mean the file is safe?",
-      a: "A match confirms that the file has the expected contents. You still need to trust the source of the checksum.",
-    },
-  ],
   "file-compare": [
     {
       q: "Do the filenames have to match?",

@@ -43,33 +43,6 @@ function CopyText({ text, label = "Copy text" }: { text: string; label?: string 
   );
 }
 
-function VerifyHash({ hash }: { hash: string }) {
-  const [expected, setExpected] = useState("");
-  const value = expected.trim().toLowerCase();
-  const valid = /^[0-9a-f]{64}$/.test(value);
-  return (
-    <div className="mt-4 border-t border-ink/10 pt-4">
-      <label className="block text-sm font-medium text-ink">
-        Verify SHA-256 checksum
-        <input
-          type="text"
-          autoComplete="off"
-          spellCheck={false}
-          placeholder="Paste the expected checksum"
-          className="mt-2 block w-full rounded-lg border border-ink/20 bg-background px-3 py-2 font-mono text-sm"
-          value={expected}
-          onChange={(event) => setExpected(event.target.value)}
-        />
-      </label>
-      <p role="status" className={value && valid && value !== hash ? "mt-2 text-sm text-destructive" : "mt-2 text-sm text-ink"}>
-        {!value ? "Use the SHA-256 checksum from a trusted source."
-          : !valid ? "Enter 64 hexadecimal characters (0–9 and a–f)."
-          : value === hash ? "Checksums match." : "Checksums do not match."}
-      </p>
-    </div>
-  );
-}
-
 const previewLabels = {
   "file-hash": "SHA-256",
   "file-compare": "Comparison",
@@ -136,12 +109,11 @@ export function ResultPanel({
             <p className="min-w-0 truncate text-xs font-semibold uppercase tracking-[0.14em] text-signal-ink">
               {result.previewKind ? previewLabels[result.previewKind] : texts.length > 1 ? result.name : "Text"}
             </p>
-            <CopyText text={result.previewText ?? ""} label={result.previewKind === "file-hash" ? "Copy hash" : undefined} />
+            <CopyText text={result.previewText ?? ""} />
           </div>
           <p className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed text-ink">
             {result.previewText}
           </p>
-          {result.previewKind === "file-hash" && result.previewText && <VerifyHash hash={result.previewText} />}
         </div>
       ))}
 
