@@ -517,13 +517,13 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
   "background-remover": [
     {
       q: "Is this automatic?",
-      a: "This tool uses a manual outline. For a solid background, try Remove White Background to detect the edge color automatically.",
+      a: "Choose Remove background with AI for automatic subject detection. The model downloads to this device. Use Erase and Restore to fix edges.",
     },
   ],
   "image-upscaler": [
     {
       q: "Does it recover missing detail?",
-      a: "The browser resamples existing pixels. It cannot recover details absent from the original. Maximum dimensions depend on the device.",
+      a: "AI estimates texture and can invent details. It works on images up to one megapixel at 2× or 4×. For exact pixel boundaries, use Pixel art.",
     },
   ],
   "barcode-generator": [
@@ -542,6 +542,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     {
       q: "Will my formulas and styling carry over?",
       a: "Only saved values and number formats are copied. Hidden sheets, charts, macros and styling are omitted. Recalculate and save formulas first. The combined limit is 500,000 cells.",
+    },
+  ],
+  "pdf-studio": [
+    {
+      q: "Which pages are saved?",
+      a: "Save PDF includes all remaining pages. Extract selected creates a separate file with only the checked pages, in the order shown.",
+    },
+  ],
+  "social-image-maker": [
+    {
+      q: "How do photos fit the design?",
+      a: "The picture fills the selected frame and crops from the center. The preview shows the crop.",
+    },
+  ],
+  "collage-maker": [
+    {
+      q: "How do photos fit the design?",
+      a: "Pictures fill each cell with a centered crop. The final row expands to use the available space.",
     },
   ],
   "word-counter": [

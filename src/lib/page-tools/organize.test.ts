@@ -38,3 +38,12 @@ test("a blank first page borrows the next page's size", async () => {
 test("rejects pages that do not exist", async () => {
   await expect(buildOrganized(await donor(), [e("a", 9)])).rejects.toThrow();
 });
+
+test("PDF Studio mixes pages from separate documents with independent turns", async () => {
+  const { studioPdf } = await import("./studio");
+  const a = new File([await (await donor()).save()], "a.pdf");
+  const b = new File([await (await donor()).save()], "b.pdf");
+  const bytes = await studioPdf([{ file: b, index: 1, turn: 90 }, { file: a, index: 0, turn: 0 }]);
+  const pdf = await PDFDocument.load(bytes);
+  expect(pdf.getPages().map(p => [p.getWidth(), p.getRotation().angle])).toEqual([[300, 180], [100, 0]]);
+});

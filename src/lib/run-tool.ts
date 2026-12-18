@@ -129,6 +129,9 @@ export async function runTool(
     case "image-upscaler":
     case "barcode-generator":
     case "base64-to-image":
+    case "pdf-studio":
+    case "social-image-maker":
+    case "collage-maker":
     case "word-counter":
     case "regex-tester":
     case "password-generator":

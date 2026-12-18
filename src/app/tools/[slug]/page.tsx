@@ -21,6 +21,8 @@ import { GradientGenerator } from "@/components/gradient-generator";
 import { JsonFormatter, Base64Converter, DiffChecker, JwtDecoder, CaseConverter } from "@/components/text-tools";
 import { BarcodeGenerator, Base64Image } from "@/components/code-images";
 import { BackgroundRemover, ImageUpscaler } from "@/components/picture-editor";
+import { PdfStudio } from "@/components/pdf-studio";
+import { CollageMaker, SocialMaker } from "@/components/graphic-studio";
 import { WordCounter } from "@/components/word-counter";
 import { RegexTester } from "@/components/regex-tester";
 import { ToolWorkspace } from "@/components/tool-workspace";
@@ -50,6 +52,9 @@ const editors: Partial<Record<ToolId, ComponentType>> = {
   "image-upscaler": ImageUpscaler,
   "barcode-generator": BarcodeGenerator,
   "base64-to-image": Base64Image,
+  "pdf-studio": PdfStudio,
+  "social-image-maker": SocialMaker,
+  "collage-maker": CollageMaker,
   "word-counter": WordCounter,
   "regex-tester": RegexTester,
   "color-picker": ColorPicker,
