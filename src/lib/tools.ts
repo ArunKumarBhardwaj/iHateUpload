@@ -2520,7 +2520,7 @@ export const TOOLS: ToolDefinition[] = [
     ordered: false,
     actionLabel: "Save photo",
     seoTitle: "Free Online Photo Editor — No Upload",
-    seoDescription: "Edit photos privately in your browser. Adjust brightness, contrast, warmth and saturation, then save as PNG, JPG or WebP.",
+    seoDescription: "Edit photos privately in your browser. Compare edits side by side, adjust light and color, add fade or a vignette, then save as PNG, JPG or WebP.",
     seoHowTo: [
       "Choose one or more pictures.",
       "Adjust the photo, draw on the preview or add text and image layers.",

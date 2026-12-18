@@ -17,7 +17,7 @@ import {
   stampText,
 } from "@/lib/image-tools/effects";
 import { SOCIAL_SIZES, placeInFrame, planTiles } from "@/lib/image-tools/layout";
-import type { ImageToolOptions } from "@/lib/image-tools/settings";
+import { neutralPhoto, type ImageToolOptions } from "@/lib/image-tools/settings";
 
 /** Big enough to judge, small enough to redraw while a slider moves. */
 const EDGE = 1000;
@@ -45,6 +45,8 @@ export function hasImagePreview(options: { kind: string }): options is Previewed
     options.kind,
   );
 }
+
+const checkerboard = "repeating-conic-gradient(#e7e7e4 0% 25%, #ffffff 0% 50%) 0 0 / 20px 20px";
 
 type Sources = { key: string; canvases: HTMLCanvasElement[]; scale: number };
 
@@ -126,6 +128,9 @@ export function ImageEffectPreview({ files, options, onOptions, disabled }: {
   const [sources, setSources] = useState<Sources | null>(null);
   const [failedKey, setFailedKey] = useState("");
   const [empty, setEmpty] = useState(false);
+  const original = useRef<HTMLCanvasElement>(null);
+  const [compareKey, setCompareKey] = useState<string | null>(null);
+  const [split, setSplit] = useState(50);
   const [frame, setFrame] = useState(0);
   const host = useRef<HTMLCanvasElement>(null);
 
@@ -145,6 +150,7 @@ export function ImageEffectPreview({ files, options, onOptions, disabled }: {
   useEffect(() => () => sources?.canvases.forEach(freeCanvas), [sources]);
 
   const ready = sources?.key === key ? sources : null;
+  const comparing = options.kind === "photo-editor" && compareKey === ready?.key;
   const delay = options.kind === "gif" && ready && ready.canvases.length > 1 ? options.delayMs : 0;
   useEffect(() => {
     if (!delay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -163,9 +169,16 @@ export function ImageEffectPreview({ files, options, onOptions, disabled }: {
       target.height = drawn.height;
       target.getContext("2d")?.drawImage(drawn, 0, 0);
       freeCanvas(drawn);
+      if (comparing && original.current && options.kind === "photo-editor") {
+        const before = editPhoto(ready.canvases[0], { ...options, ...neutralPhoto, layers: [] });
+        original.current.width = before.width;
+        original.current.height = before.height;
+        original.current.getContext("2d")?.drawImage(before, 0, 0);
+        freeCanvas(before);
+      }
     });
     return () => cancelAnimationFrame(request);
-  }, [ready, options, frame]);
+  }, [ready, options, frame, comparing]);
 
   if (files.length === 0) return null;
   if (failedKey === key) {
@@ -176,6 +189,12 @@ export function ImageEffectPreview({ files, options, onOptions, disabled }: {
     <figure className={studio ? "space-y-2 max-lg:sticky max-lg:top-16 max-lg:z-10 max-lg:bg-card max-lg:py-2" : "space-y-2"}>
       <figcaption className="text-sm font-medium text-ink">
         Preview
+        {options.kind === "photo-editor" && ready && (
+          <button type="button" className="ml-3 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium aria-pressed:bg-signal aria-pressed:text-white"
+            aria-pressed={comparing} onClick={() => setCompareKey(comparing ? null : ready.key)}>
+            Compare
+          </button>
+        )}
         {!together && files.length > 1 ? (
           <span className="font-normal text-muted-foreground"> of the first picture. The same settings apply to all {files.length}.</span>
         ) : files.length > shown.length ? (
@@ -188,19 +207,37 @@ export function ImageEffectPreview({ files, options, onOptions, disabled }: {
             {empty ? "Nothing is left. Lower the tolerance." : "Drawing the preview…"}
           </p>
         )}
-        <canvas
-          ref={host}
-          role="img"
-          aria-label="Preview of the result"
-          className={`max-w-full ${studio ? "max-h-[24dvh] lg:max-h-[34rem]" : "max-h-[34rem]"} ${ready && !empty ? "" : "invisible"}`}
-          style={{
-            // Grey squares stand for see-through, as image editors draw it.
-            background: "repeating-conic-gradient(#e7e7e4 0% 25%, #ffffff 0% 50%) 0 0 / 20px 20px",
-          }}
-        />
+        <div className={comparing ? "relative max-w-full" : "contents"}>
+          <canvas
+            ref={host}
+            role="img"
+            aria-label="Preview of the result"
+            className={`max-w-full ${studio ? "max-h-[24dvh] lg:max-h-[34rem]" : "max-h-[34rem]"} ${ready && !empty ? "" : "invisible"}`}
+            style={{
+              clipPath: comparing ? `inset(0 0 0 ${split}%)` : undefined,
+              // Grey squares stand for see-through, as image editors draw it.
+              background: checkerboard,
+            }}
+          />
+          {comparing && (
+            <>
+              <canvas ref={original} aria-label="Before adjustments" className="absolute inset-0 size-full"
+                style={{ background: checkerboard, clipPath: `inset(0 ${100 - split}% 0 0)` }} />
+              <div className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_3px_black]" style={{ left: split + "%" }} />
+            </>
+          )}
+        </div>
       </div>
+      {comparing && (
+        <label className="flex items-center gap-3 text-xs font-medium">
+          Before
+          <input type="range" min={0} max={100} value={split} aria-label="Comparison position"
+            className="h-8 min-w-0 flex-1 accent-[var(--signal)]" onChange={event => setSplit(Number(event.target.value))} />
+          After
+        </label>
+      )}
     </figure>
-    {studio && ready && (
+    {studio && ready && !comparing && (
       <StudioLayers host={host} layers={options.layers} disabled={disabled}
         onChange={layers => onOptions({ ...options, layers })} />
     )}

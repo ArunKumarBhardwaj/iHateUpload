@@ -4,7 +4,7 @@ import { CheckRow, Choice, ColourField, NumberField, Slider } from "@/components
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SOCIAL_SIZES } from "@/lib/image-tools/layout";
-import { IMAGE_DEFAULTS, type ImageToolOptions, type WatermarkSpot } from "@/lib/image-tools/settings";
+import { neutralPhoto, IMAGE_DEFAULTS, type ImageToolOptions, type WatermarkSpot } from "@/lib/image-tools/settings";
 import { cn } from "@/lib/utils";
 
 const SPOTS: [WatermarkSpot, string][] = [
@@ -301,6 +301,11 @@ export function ImageToolsPanel({
             onPick={(rotation) => onOptions({ ...o, rotation })} />
           <CheckRow label="Flip horizontally" checked={o.flip} disabled={disabled}
             onChange={(flip) => onOptions({ ...o, flip })} />
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium">Light &amp; color</span>
+            <Button type="button" size="sm" variant="ghost" disabled={disabled}
+              onClick={() => onOptions({ ...o, ...neutralPhoto })}>Reset adjustments</Button>
+          </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filters">
             {[
               { name: "Natural", contrast: 100, saturation: 100, warmth: 0 },
@@ -328,6 +333,10 @@ export function ImageToolsPanel({
                 disabled={disabled} onChange={value => onOptions({ ...o, [key]: value })} />
             ))}
           </details>
+          {(["fade", "vignette"] as const).map(key => (
+            <Slider key={key} label={key === "fade" ? "Fade" : "Vignette"} value={o[key] ?? 0}
+              min={0} max={100} disabled={disabled} onChange={value => onOptions({ ...o, [key]: value })} />
+          ))}
           <Choice label="Save as" value={o.format} disabled={disabled}
             items={[["png", "PNG"], ["jpg", "JPG"], ["webp", "WebP"]]}
             onPick={(format) => onOptions({ ...o, format })} />
