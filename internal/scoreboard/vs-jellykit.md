@@ -50,6 +50,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Excel to CSV | Each visible sheet as Excel shows it, BOM and CRLF like Excel's CSV UTF-8 | Hidden and empty sheets left out | ❔ |
 | Excel to JSON | Cell values, not formatting: 1200.5, true, 2025-01-21 | Dates read from Excel's day number, never a local Date, so India's +5:30 cannot shift them (tested in four time zones) | ❔ |
 | Image to Base64 | Data URI, CSS and HTML to paste | Warns above 100 KB, where a normal link loads faster | ❔ |
+| Barcode Reader | zxing-wasm: 1D, 2D and QR, up to 32 codes a picture | Engine served from our origin and kept for offline use; UPC-A shown as printed; books get ISBN-10 | ❔ |
 
 ## Gaps left
 
@@ -60,4 +61,3 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Recent files | Skipped on purpose: we keep no list of files. Starred and recent tools were added 2026-12-13 |
 | AVIF output | No browser writes AVIF from a canvas in every engine |
 | Calculators, text and developer utilities | Skipped on purpose: they take no files, so "no upload" means nothing there |
-| QR code maker, barcode reader | Maker takes no file; barcodes need a bigger decoder (zxing) than jsQR |
