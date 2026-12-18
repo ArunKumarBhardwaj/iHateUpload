@@ -19,6 +19,8 @@ import { MarkdownEditor } from "@/components/markdown-editor";
 import { FileInspector } from "@/components/file-inspector";
 import { GradientGenerator } from "@/components/gradient-generator";
 import { JsonFormatter, Base64Converter, DiffChecker, JwtDecoder, CaseConverter } from "@/components/text-tools";
+import { BarcodeGenerator, Base64Image } from "@/components/code-images";
+import { BackgroundRemover, ImageUpscaler } from "@/components/picture-editor";
 import { WordCounter } from "@/components/word-counter";
 import { RegexTester } from "@/components/regex-tester";
 import { ToolWorkspace } from "@/components/tool-workspace";
@@ -44,6 +46,10 @@ const editors: Partial<Record<ToolId, ComponentType>> = {
   "diff-checker": DiffChecker,
   "jwt-decoder": JwtDecoder,
   "text-case-converter": CaseConverter,
+  "background-remover": BackgroundRemover,
+  "image-upscaler": ImageUpscaler,
+  "barcode-generator": BarcodeGenerator,
+  "base64-to-image": Base64Image,
   "word-counter": WordCounter,
   "regex-tester": RegexTester,
   "color-picker": ColorPicker,

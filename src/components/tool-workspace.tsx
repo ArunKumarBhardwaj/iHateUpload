@@ -349,11 +349,13 @@ export function ToolWorkspace({
     tool.id === "join-audio" ||
     tool.id === "make-gif";
   const fileCountHint =
-    tool.id === "file-compare" && files.length !== 2
-      ? files.length < 2 ? "Add a second file to compare." : "Remove files until only two remain."
-      : tool.id === "duplicate-files" && files.length < 2
-        ? "Add at least two files to find duplicates."
-        : null;
+    tool.id === "merge-excel" && files.length < 2
+      ? "Add at least two spreadsheets."
+      : tool.id === "file-compare" && files.length !== 2
+        ? files.length < 2 ? "Add a second file to compare." : "Remove files until only two remain."
+        : tool.id === "duplicate-files" && files.length < 2
+          ? "Add at least two files to find duplicates."
+          : null;
   const enoughFiles = !fileCountHint && (!needsPair || files.length >= 2);
   const canProcess =
     settled && enoughFiles && optionsReady(options, confirmPassword);

@@ -514,6 +514,36 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Choose camelCase, PascalCase, snake_case or kebab-case for identifiers.",
     },
   ],
+  "background-remover": [
+    {
+      q: "Is this automatic?",
+      a: "This tool uses a manual outline. For a solid background, try Remove White Background to detect the edge color automatically.",
+    },
+  ],
+  "image-upscaler": [
+    {
+      q: "Does it recover missing detail?",
+      a: "The browser resamples existing pixels. It cannot recover details absent from the original. Maximum dimensions depend on the device.",
+    },
+  ],
+  "barcode-generator": [
+    {
+      q: "Why is my code rejected?",
+      a: "Check the length and check digit. EAN-13 accepts 12 digits or 13 with a valid check digit. UPC-A accepts 11 or 12.",
+    },
+  ],
+  "base64-to-image": [
+    {
+      q: "Which images can I decode?",
+      a: "PNG, JPEG, GIF, WebP, AVIF, BMP and ICO are supported when your browser can display them. SVG is excluded.",
+    },
+  ],
+  "merge-excel": [
+    {
+      q: "Will my formulas and styling carry over?",
+      a: "Only saved values and number formats are copied. Hidden sheets, charts, macros and styling are omitted. Recalculate and save formulas first. The combined limit is 500,000 cells.",
+    },
+  ],
   "word-counter": [
     {
       q: "How are characters counted?",

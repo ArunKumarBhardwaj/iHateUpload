@@ -125,6 +125,10 @@ export async function runTool(
     case "diff-checker":
     case "jwt-decoder":
     case "text-case-converter":
+    case "background-remover":
+    case "image-upscaler":
+    case "barcode-generator":
+    case "base64-to-image":
     case "word-counter":
     case "regex-tester":
     case "password-generator":
@@ -293,6 +297,8 @@ export async function runTool(
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
     case "extract-zip":
       return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
+    case "merge-excel":
+      return import("@/lib/data-convert/merge-excel").then(m => m.mergeExcel(files, onProgress));
     case "excel-to-csv":
       return import("@/lib/data-convert/process").then((m) => m.processExcelToCsv(files, onProgress));
     case "excel-to-json":
