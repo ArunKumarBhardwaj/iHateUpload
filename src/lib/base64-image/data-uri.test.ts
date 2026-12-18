@@ -26,3 +26,14 @@ test("the report gives the URI, CSS and HTML ready to paste, and the size cost",
   expect(report).toContain('<img src="data:image/png;base64,AAAA" alt="dot">');
   expect(report).toContain("70 B file, 26 characters");
 });
+
+test("decode image uses bytes over declared MIME and rejects active content", async () => {
+  const { decodeImage } = await import("./decode");
+  const data = btoa("\x89PNG\r\n\x1a\n\0\xff");
+  const { blob, ext } = decodeImage("data:image/jpeg;base64," + data);
+  expect(ext).toBe("png");
+  expect(blob.type).toBe("image/png");
+  expect(new Uint8Array(await blob.arrayBuffer()).at(-1)).toBe(255);
+  expect(() => decodeImage(btoa("<svg></svg>"))).toThrow();
+  expect(() => decodeImage("invalid!")).toThrow();
+});
