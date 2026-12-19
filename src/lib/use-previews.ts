@@ -27,6 +27,9 @@ export function showsThumbnails(tool: ToolDefinition) {
 }
 
 const isPdfFile = (file: File) => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+/** Merge PDF takes pictures too, so a PDF tool's list can hold both. */
+const isPictureFile = (file: File) =>
+  file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif|bmp|dib|avif|hei[cf]|tiff?|svg)$/i.test(file.name);
 
 /**
  * Renders carry the selection they belong to. A map from an older selection is
@@ -81,7 +84,7 @@ export function useFilePreviews(
     void (async () => {
       for (const item of targets) {
         const preview =
-          kind === "pdf" || (kind === "file" && isPdfFile(item.file))
+          (kind === "pdf" && !isPictureFile(item.file)) || (kind === "file" && isPdfFile(item.file))
             ? await pdfPreview(item.file)
             : await imagePreview(item.file);
         if (cancelled) {

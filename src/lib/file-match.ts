@@ -72,8 +72,12 @@ export function toolsForFiles(
       files.every((file) => acceptsFile(tool.accept, file)),
   );
   const rank = (tool: ToolDefinition) => {
-    // Two or more PDFs almost always means "make them one".
-    if (files.length > 1 && tool.id === "merge-pdf") return -1;
+    // Two or more PDFs almost always means "make them one". Merge takes pictures too,
+    // but pictures alone want Image to PDF.
+    if (tool.id === "merge-pdf") {
+      if (!files.some((file) => acceptsFile("application/pdf,.pdf", file))) return FIRST_CHOICES.length;
+      if (files.length > 1) return -1;
+    }
     if (files.length > 1 && tool.id === "batch-image-studio") return -1;
     const index = FIRST_CHOICES.indexOf(tool.id);
     return index === -1 ? FIRST_CHOICES.length : index;

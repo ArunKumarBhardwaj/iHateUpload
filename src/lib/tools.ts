@@ -336,8 +336,8 @@ export const TOOLS: ToolDefinition[] = [
     title: "Merge PDF",
     shortTitle: "Merge PDF",
     description:
-      "Combine multiple PDFs into one file. Order stays as you picked. No upload.",
-    accept: "application/pdf,.pdf",
+      "Combine PDFs, and pictures if you like, into one file. Order stays as you picked. No upload.",
+    accept: `application/pdf,.pdf,${ANY_IMAGE},image/tiff,.tif,.tiff`,
     multiple: true,
     ordered: true,
     actionLabel: "Merge PDFs",
@@ -345,7 +345,7 @@ export const TOOLS: ToolDefinition[] = [
     seoDescription:
       "Merge PDF files online free in your browser. Combine multiple PDFs privately — no upload, no watermark, no signup.",
     seoHowTo: [
-      "Add at least two PDF files in the order you want.",
+      "Add two or more PDFs in the order you want. Photos and scans can go in too.",
       "Click Merge PDFs to combine them locally.",
       "Download the single merged PDF.",
     ],

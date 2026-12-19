@@ -47,7 +47,11 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "How many files do I need?",
-      a: "At least two PDFs. You can add more than two and merge them all into a single file.",
+      a: "At least two. You can add more than two and merge them all into a single file.",
+    },
+    {
+      q: "Can I add photos or scans?",
+      a: "Yes. Each JPG, PNG, HEIC or other picture becomes one page, on the same paper size as your first PDF (A4 or US Letter), the right way up.",
     },
   ],
   "pdf-to-jpg": [

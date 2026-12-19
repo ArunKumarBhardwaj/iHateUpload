@@ -52,6 +52,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Image to Base64 | Data URI, CSS and HTML to paste | Warns above 100 KB, where a normal link loads faster | ❔ |
 | Barcode Reader | zxing-wasm: 1D, 2D and QR, up to 32 codes a picture | Engine served from our origin and kept for offline use; UPC-A shown as printed; books get ISBN-10 | ❔ |
 | Extract RAR & 7Z | libarchive (WASM): RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB, ISO | Worker and WASM from our origin; bad paths cleaned, 2 GB cap like Extract ZIP; locked archives named, not garbled | ❔ |
+| Merge PDF takes pictures | Photos, scans and HEIC go in as pages, in list order | Paper matches the first PDF (A4 or Letter), not the photo's size; EXIF turn applied | ❔ |
 
 ## Gaps left
 

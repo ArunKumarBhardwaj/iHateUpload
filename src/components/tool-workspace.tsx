@@ -86,6 +86,7 @@ const SHRINK_TOOLS = new Set<string>(
 function dropLabel(tool: ToolDefinition) {
   if (tool.id === "extract-zip") return "ZIP files";
   if (tool.id === "extract-rar") return "RAR, 7z or TAR files";
+  if (tool.id === "merge-pdf") return "PDFs or pictures";
   if (tool.id === "decrypt-file") return ".enc files";
   if (tool.kind === "file") return "files";
   if (tool.kind === "media") return tool.accept.startsWith("audio") ? "sounds or videos" : tool.multiple ? "videos" : "a video";
@@ -836,7 +837,9 @@ export function ToolWorkspace({
                       <p className="font-medium text-ink">
                         {tool.kind === "image"
                           ? "Add at least two pictures."
-                          : `Add at least two PDFs to ${tool.id === "merge-pdf" ? "merge" : "mix"}.`}
+                          : tool.id === "merge-pdf"
+                            ? "Add at least two files to merge: PDFs, photos or scans."
+                            : "Add at least two PDFs to mix."}
                       </p>
                     )}
                   </div>

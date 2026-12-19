@@ -49,12 +49,20 @@ test("a ZIP is offered to be opened before it is zipped again", () => {
   expect(toolsForFiles([{ name: "a.zip", type: "application/zip" }])[0].id).toBe("extract-zip");
 });
 
-test("dropped pictures on Merge PDF are set aside, PDFs kept", () => {
+test("Merge PDF keeps dropped pictures as pages; other PDF tools set them aside", () => {
   const merge = TOOLS.find((tool) => tool.id === "merge-pdf")!;
+  const compress = TOOLS.find((tool) => tool.id === "compress-pdf")!;
   const shot = { name: "WhatsApp Image 2026-12-16 at 10.01.jpeg", type: "image/jpeg" };
-  const { kept, skipped } = splitByAccept(merge.accept, [pdf, shot, photo]);
+  expect(splitByAccept(merge.accept, [pdf, shot, photo, heic]).skipped).toEqual([]);
+  const { kept, skipped } = splitByAccept(compress.accept, [pdf, shot, photo]);
   expect(kept).toEqual([pdf]);
   expect(skipped).toEqual([shot, photo]);
-  expect(betterToolFor(merge, skipped)?.id).toBe("image-to-pdf");
-  expect(betterToolFor(merge, [])).toBeUndefined();
+  expect(betterToolFor(compress, skipped)?.id).toBe("image-to-pdf");
+  expect(betterToolFor(compress, [])).toBeUndefined();
+});
+
+test("a PDF with a photo leads with Merge; photos alone do not", () => {
+  expect(toolsForFiles([pdf, photo])[0].id).toBe("merge-pdf");
+  const ids = toolsForFiles([photo, { ...photo, name: "IMG_2043.jpg" }]).map((tool) => tool.id);
+  expect(ids.indexOf("image-to-pdf")).toBeLessThan(ids.indexOf("merge-pdf"));
 });

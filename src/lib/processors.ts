@@ -39,6 +39,7 @@ import {
 } from "@/lib/tool-options";
 import { formatBytes } from "@/lib/utils";
 import { batchBaseNames } from "@/lib/batch";
+import { isPdfBytes, paperFor } from "@/lib/merge-pictures";
 
 type ProgressFn = (ratio: number) => void;
 
@@ -608,24 +609,42 @@ export async function processMergePdf(
   onProgress: ProgressFn,
 ): Promise<ResultItem[]> {
   if (files.length < 2) {
-    throw new Error("Add at least two PDF files to merge.");
+    throw new Error("Add at least two files to merge.");
   }
 
-  const merged = await PDFDocument.create();
-
-  for (let i = 0; i < files.length; i++) {
-    const item = files[i];
-    const bytes = await item.file.arrayBuffer();
-    let donor: PDFDocument;
+  // Only the first 1 KB says what each file is; the PDFs are read one at a time below.
+  const isPdf = await Promise.all(files.map(async (item) => isPdfBytes(new Uint8Array(await item.file.slice(0, 1024).arrayBuffer()))));
+  const readPdf = async (item: FileItem) => {
     try {
-      donor = await PDFDocument.load(bytes, { ignoreEncryption: true });
+      return await PDFDocument.load(await item.file.arrayBuffer(), { ignoreEncryption: true });
     } catch {
-      throw new Error(
-        `"${item.name}" is not a PDF this tool can read. Remove it, or turn pictures into a PDF with Image to PDF first.`,
-      );
+      throw new Error(`"${item.name}" is a damaged PDF this tool cannot read. Try Repair PDF on it first.`);
+    }
+  };
+  // Pictures go on the paper of the first PDF, which is kept to be merged in its turn.
+  const firstAt = isPdf.indexOf(true);
+  const firstPdf = firstAt === -1 ? undefined : await readPdf(files[firstAt]);
+  const page = paperFor(firstPdf && firstPdf.getPageCount() > 0 ? firstPdf.getPage(0).getSize() : undefined);
+
+  const merged = await PDFDocument.create();
+  let pictures = 0;
+  for (const [i, item] of files.entries()) {
+    let donor: PDFDocument;
+    if (i === firstAt && firstPdf) donor = firstPdf;
+    else if (isPdf[i]) donor = await readPdf(item);
+    else {
+      const { processPicturesToPdf } = await import("@/lib/image-pdf/process");
+      let made: ResultItem[];
+      try {
+        made = await processPicturesToPdf([item], () => {}, { kind: "image-pdf", page, margin: "small" });
+      } catch {
+        throw new Error(`"${item.name}" is not a PDF or a picture this tool can read. Remove it to merge the rest.`);
+      }
+      donor = await PDFDocument.load(await made[0].blob.arrayBuffer());
+      pictures++;
     }
     const pages = await merged.copyPages(donor, donor.getPageIndices());
-    for (const page of pages) merged.addPage(page);
+    for (const copied of pages) merged.addPage(copied);
     onProgress((i + 1) / (files.length + 1));
   }
 
@@ -642,6 +661,9 @@ export async function processMergePdf(
       size: blob.size,
       blob,
       originalSize: files.reduce((sum, f) => sum + f.size, 0),
+      note: pictures
+        ? `${pictures === 1 ? "1 picture was" : `${pictures} pictures were`} put on ${page === "a4" ? "A4" : "US Letter"} pages${firstPdf ? " to match the PDFs" : ""}.`
+        : undefined,
     },
   ];
 }
