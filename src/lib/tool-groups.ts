@@ -111,6 +111,7 @@ export const TOOL_GROUPS: {
       "png-to-webp",
       "avif-to-jpg",
       "svg-to-png",
+      "image-to-svg",
       "make-gif",
       "favicon-generator",
     ],

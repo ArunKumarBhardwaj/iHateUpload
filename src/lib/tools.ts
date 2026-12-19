@@ -149,6 +149,7 @@ export type ToolId =
   | "read-qr-code"
   | "read-barcode"
   | "image-palette"
+  | "image-to-svg"
   | "trim-video"
   | "compress-video"
   | "convert-video"
@@ -270,7 +271,8 @@ export type ToolDefinition = {
     | "text-to-pdf"
     | "create-zip"
     | "checksum"
-    | "palette";
+    | "palette"
+    | "trace";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -3355,6 +3357,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "palette",
+  },
+  {
+    id: "image-to-svg",
+    slug: "image-to-svg",
+    title: "Image to SVG",
+    shortTitle: "PNG → SVG",
+    description:
+      "Turn a logo, drawing or icon into a sharp SVG that scales to any size.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Make SVG",
+    seoTitle: "PNG to SVG Converter Free — Trace Images to Vector, No Upload",
+    seoDescription:
+      "Convert PNG or JPG to SVG in your browser. Logos, drawings and icons are traced into clean vector shapes, in colour or black and white. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a logo, drawing or icon.",
+      "Pick colour or black and white.",
+      "Click Make SVG and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "trace",
   },
   {
     id: "read-barcode",

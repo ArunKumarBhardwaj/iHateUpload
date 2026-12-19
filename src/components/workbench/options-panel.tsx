@@ -9,6 +9,7 @@ import {
   CreateZipPanel,
   ChecksumPanel,
   PalettePanel,
+  TracePanel,
   DeletePagesPanel,
   MarginsPanel,
   NewPasswordFields,
@@ -359,6 +360,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Everything goes into one ZIP. Names and contents stay as they are.";
     case "palette":
       return "Colours are picked from a small copy of the picture, so even big photos take a moment.";
+    case "trace":
+      return "Logos, icons and drawings trace best. Photos come out like posters.";
     case "checksum":
       return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
@@ -460,6 +463,9 @@ export function OptionsPanel({
 
     case "palette":
       return <PalettePanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "trace":
+      return <TracePanel options={options} onOptions={onOptions} disabled={disabled} />;
 
     case "checksum":
       return <ChecksumPanel options={options} onOptions={onOptions} disabled={disabled} />;

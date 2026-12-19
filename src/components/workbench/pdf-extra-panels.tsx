@@ -205,6 +205,23 @@ export function PalettePanel({ options: o, onOptions, disabled }: Props<"palette
   );
 }
 
+export function TracePanel({ options: o, onOptions, disabled }: Props<"trace">) {
+  return (
+    <Choice
+      label="Colours"
+      value={o.colours}
+      items={[
+        ["bw", "Black and white"],
+        [4, "4"],
+        [8, "8"],
+        [16, "16"],
+      ]}
+      disabled={disabled}
+      onPick={(colours) => onOptions({ ...o, colours })}
+    />
+  );
+}
+
 export function ChecksumPanel({ options: o, onOptions, disabled }: Props<"checksum">) {
   return (
     <div className="space-y-2">

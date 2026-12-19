@@ -93,6 +93,7 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "png-to-webp": ["resize-image", "convert-image"],
   "avif-to-jpg": ["compress-image", "resize-image", "image-to-pdf"],
   "svg-to-png": ["favicon-generator", "png-to-webp", "image-to-pdf"],
+  "image-to-svg": ["svg-to-png", "svg-to-pdf", "favicon-generator"],
   "delete-pages": ["compress-pdf", "merge-pdf", "protect-pdf"],
   "pdf-booklet": ["compress-pdf"],
   "pdf-margins": ["page-numbers", "compress-pdf", "protect-pdf"],

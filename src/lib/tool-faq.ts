@@ -2078,6 +2078,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Excel guesses the wrong encoding unless the file says it is UTF-8. This CSV starts with that marker, so names like José or Zoë open correctly.",
     },
   ],
+  "image-to-svg": [
+    {
+      q: "Is my image uploaded?",
+      a: "No. It is traced in your browser and never leaves your device.",
+    },
+    {
+      q: "Which pictures trace best?",
+      a: "Logos, icons, signatures and drawings with clear edges and few colours. Photos come out like posters, because every shape gets one flat colour.",
+    },
+    {
+      q: "What does Black and white do?",
+      a: "It keeps only the dark parts as black shapes on a see-through background, ready for a cutting machine, a stamp or a laser.",
+    },
+    {
+      q: "How big can the picture be?",
+      a: "Any size. It is traced at up to 1000 pixels on the long side, and the SVG keeps the picture's original size.",
+    },
+  ],
   "image-palette": [
     {
       q: "Is my image uploaded?",

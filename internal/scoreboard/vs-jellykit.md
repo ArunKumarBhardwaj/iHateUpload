@@ -54,6 +54,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Extract RAR & 7Z | libarchive (WASM): RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB, ISO | Worker and WASM from our origin; bad paths cleaned, 2 GB cap like Extract ZIP; locked archives named, not garbled | ❔ |
 | Merge PDF takes pictures | Photos, scans and HEIC go in as pages, in list order | Paper matches the first PDF (A4 or Letter), not the photo's size; EXIF turn applied | ❔ |
 | Merge Videos | Any mix of clips into one MP4, in list order | Takes the first clip's shape (upright stays upright), others get black bars; silent clips get silence so sound stays in sync | ❔ |
+| Image to SVG | Colour (4, 8, 16) or black-and-white tracing of logos and drawings | Own tracer, no download: edge blends are not counted as colours, corners stay sharp, see-through stays see-through | ❔ |
 
 ## Gaps left
 
