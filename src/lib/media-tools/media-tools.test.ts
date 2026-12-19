@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { blocks, gain, peakOf, removeSilence, resample, stretch, type Piece, type Stream } from "./dsp";
-import { cropRect, evenSize, formatTime, frameTimes, parseTime, shrinkTo, targetBitrate } from "./settings";
+import { MEDIA_DEFAULTS, cropRect, evenSize, formatTime, frameTimes, mediaOptionsReady, parseTime, shrinkTo, targetBitrate } from "./settings";
 
 const RATE = 8000;
 const tone = (seconds: number, hz = 440, level = 0.5) =>
@@ -131,4 +131,13 @@ describe("settings", () => {
     expect(frameTimes({ mode: "every", count: 2, every: 4 }, 10)).toEqual([0, 4, 8]);
     expect(frameTimes({ mode: "every", count: 2, every: 5 }, 10)).toEqual([0, 5]);
   });
+});
+
+test("Change Video Speed can also keep just a part, and refuses an end before the start", () => {
+  const speed = MEDIA_DEFAULTS["video-speed"];
+  expect(speed).toEqual({ kind: "video-speed", speed: 1.5, start: 0, end: null });
+  expect(mediaOptionsReady(speed)).toBe(true);
+  expect(mediaOptionsReady({ ...speed, speed: 1 })).toBe(false);
+  expect(mediaOptionsReady({ ...speed, speed: 1, start: 5 })).toBe(true);
+  expect(mediaOptionsReady({ ...speed, start: 10, end: 4 })).toBe(false);
 });

@@ -13,7 +13,7 @@ export type MediaToolOptions =
   | { kind: "video-crop"; ratio: CropRatio; x: number; y: number }
   | { kind: "video-resize"; side: 1080 | 720 | 480 | 360 }
   | { kind: "video-rotate"; degrees: 0 | 90 | 180 | 270; mirror: boolean }
-  | { kind: "video-speed"; speed: number }
+  | ({ kind: "video-speed"; speed: number } & Range)
   | { kind: "video-gif"; start: number; length: number; width: number; fps: 5 | 10 | 15 | 20 }
   | { kind: "video-frames"; mode: "count" | "every"; count: number; every: number; format: "jpg" | "png" }
   | ({ kind: "audio-convert" } & SoundOut)
@@ -35,7 +35,7 @@ export const MEDIA_DEFAULTS: { [K in MediaUi]: Extract<MediaToolOptions, { kind:
   "video-crop": { kind: "video-crop", ratio: "1:1", x: 50, y: 50 },
   "video-resize": { kind: "video-resize", side: 720 },
   "video-rotate": { kind: "video-rotate", degrees: 90, mirror: false },
-  "video-speed": { kind: "video-speed", speed: 1.5 },
+  "video-speed": { kind: "video-speed", speed: 1.5, start: 0, end: null },
   "video-gif": { kind: "video-gif", start: 0, length: 5, width: 480, fps: 10 },
   "video-frames": { kind: "video-frames", mode: "count", count: 10, every: 5, format: "jpg" },
   "audio-convert": { kind: "audio-convert", ...SOUND },
@@ -61,6 +61,8 @@ export function mediaOptionsReady(o: MediaToolOptions): boolean {
     case "video-rotate":
       return o.degrees !== 0 || o.mirror;
     case "video-speed":
+      // A part of the video at its own speed is a trim, and that is fine too.
+      return (o.speed !== 1 || o.start > 0 || o.end !== null) && (o.end === null || o.end > o.start);
     case "audio-speed":
       return o.speed !== 1;
     case "audio-volume":
@@ -85,7 +87,7 @@ export function mediaOptionsHint(o: MediaToolOptions): string {
     case "video-rotate":
       return "Turning keeps the full quality. Mirroring has to save the video again.";
     case "video-speed":
-      return "Voices keep their normal pitch at any speed.";
+      return "Voices keep their normal pitch at any speed. Set a start or end to keep only that part.";
     case "video-gif":
       return `Pick up to ${MAX_GIF_SECONDS} seconds. Short and narrow keeps the file small.`;
     case "video-frames":

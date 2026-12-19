@@ -65,7 +65,7 @@ export function MediaPreview({
     const player = ref.current;
     if (!player || !o) return;
     const now = Math.round(player.currentTime * 10) / 10;
-    if (o.kind === "video-trim" || o.kind === "audio-trim") {
+    if (o.kind === "video-trim" || o.kind === "audio-trim" || o.kind === "video-speed") {
       if (which === "start") onOptions({ ...o, start: now, end: o.end !== null && o.end <= now ? null : o.end });
       else onOptions({ ...o, end: now, start: o.start >= now ? 0 : o.start });
     }
@@ -136,7 +136,7 @@ export function MediaPreview({
           ) : null}
         </div>
       ) : null}
-      {o && (o.kind === "video-trim" || o.kind === "audio-trim" || o.kind === "video-gif") ? (
+      {o && (o.kind === "video-trim" || o.kind === "audio-trim" || o.kind === "video-speed" || o.kind === "video-gif") ? (
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Button type="button" variant="outline" className="h-10" disabled={disabled} onClick={() => mark("start")}>
             Start here

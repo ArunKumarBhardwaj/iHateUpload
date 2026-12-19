@@ -2298,6 +2298,10 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
   ],
   "change-video-speed": [
     {
+      q: "Can I speed up just one part?",
+      a: "Yes. Set a start and an end, or press Start here and End here while it plays. Only that part is kept, at the new speed.",
+    },
+    {
       q: "Is my video uploaded?",
       a: "No. The work is done in your browser, on your own device, and there is no watermark.",
     },

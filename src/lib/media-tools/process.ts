@@ -8,6 +8,7 @@ import {
   Quality,
   VideoSampleSink,
   VideoSampleSource,
+  canEncodeAudio,
 } from "mediabunny";
 
 import { batchBaseNames } from "@/lib/batch";
@@ -43,6 +44,7 @@ import {
   shrinkTo,
   targetBitrate,
   type MediaToolOptions,
+  type Range,
 } from "./settings";
 
 type Made = { blob: Blob; ext: string; note?: string };
@@ -224,7 +226,7 @@ async function runVideo(m: Opened, o: VideoJob, size: number, onProgress: Progre
     }
 
     case "video-speed":
-      return speedVideo(m, o.speed, natural, onProgress);
+      return speedVideo(m, o.speed, natural, o, onProgress);
 
     case "video-gif": {
       const end = Math.min(o.start + Math.min(o.length, MAX_GIF_SECONDS), m.duration);
@@ -283,8 +285,18 @@ async function videoStills(item: FileItem, base: string, o: Extract<MediaToolOpt
 }
 
 /** Pictures get new times, and the sound is stretched so voices keep their pitch. */
-async function speedVideo(m: Opened, speed: number, natural: { width: number; height: number }, onProgress: Progress): Promise<Made> {
+async function speedVideo(
+  m: Opened,
+  speed: number,
+  natural: { width: number; height: number },
+  range: Range,
+  onProgress: Progress,
+): Promise<Made> {
   const video = m.video!;
+  const from = range.start;
+  const until = range.end === null ? m.duration : Math.min(range.end, m.duration);
+  if (from >= m.duration) throw new Error(`is only ${formatTime(m.duration)} long`);
+  const length = until - from;
   if (!(await video.canDecode())) throw new Error("uses a video type this browser cannot open. Try Chrome, Edge or Safari");
   const to = await videoTarget("mp4", natural);
   const target = new BufferTarget();
@@ -300,14 +312,17 @@ async function speedVideo(m: Opened, speed: number, natural: { width: number; he
   let soundLost = false;
   let voice: AudioSampleSource | null = null;
   if (m.audio) {
-    if (to.audio && (await m.audio.canDecode())) {
-      sound = await soundRange(m);
+    // Without AAC (Firefox, some Linux builds) the sound goes in as Opus, which MP4 also holds.
+    const codec = to.audio ?? ((await canEncodeAudio("opus")) ? ("opus" as const) : undefined);
+    if (codec && (await m.audio.canDecode())) {
+      sound = await soundRange(m, from, range.end === null ? null : until);
       voice = new AudioSampleSource({
-        codec: to.audio,
+        codec,
         quality: new Quality("high"),
         transform: {
           numberOfChannels: Math.min(2, sound.channels),
-          sampleRate: sound.rate === 44100 ? 44100 : 48000,
+          // Opus only runs at 48 kHz.
+          sampleRate: codec === "aac" && sound.rate === 44100 ? 44100 : 48000,
         },
       });
       output.addAudioTrack(voice);
@@ -317,9 +332,10 @@ async function speedVideo(m: Opened, speed: number, natural: { width: number; he
 
   const picturesDone = (async () => {
     let last = -1;
-    for await (const sample of new VideoSampleSink(video).samples()) {
-      const at = Math.max(0, sample.timestamp) / speed;
-      onProgress(Math.min(0.99, sample.timestamp / m.duration));
+    for await (const sample of new VideoSampleSink(video).samples(from, until)) {
+      // The sink starts at the picture showing at `from`, which can begin a little before it.
+      const at = Math.max(0, sample.timestamp - from) / speed;
+      onProgress(Math.min(0.99, (sample.timestamp - from) / length));
       // Faster than 60 pictures a second only makes the file bigger.
       if (last < 0 || at - last >= 1 / 61) {
         last = at;
@@ -362,7 +378,7 @@ async function speedVideo(m: Opened, speed: number, natural: { width: number; he
   return {
     blob: new Blob([target.buffer!], { type: to.format.mimeType }),
     ext: to.format.fileExtension,
-    note: [`Now ${formatTime(m.duration / speed)} long.`, soundLost ? NO_SOUND : ""].filter(Boolean).join(" "),
+    note: [`Now ${formatTime(length / speed)} long.`, soundLost ? NO_SOUND : ""].filter(Boolean).join(" "),
   };
 }
 

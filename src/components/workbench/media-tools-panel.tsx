@@ -299,6 +299,7 @@ export function MediaToolsPanel({
             disabled={disabled}
             onChange={(speed) => onOptions({ ...o, speed })}
           />
+          <RangeFields value={o} disabled={disabled} onChange={(range) => onOptions({ ...o, ...range })} />
         </div>
       );
 
