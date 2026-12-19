@@ -106,6 +106,7 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "compress-video": ["trim-video", "mute-video"],
   "convert-video": ["compress-video", "trim-video"],
   "mute-video": ["trim-video", "compress-video", "video-to-gif"],
+  "merge-video": ["compress-video", "trim-video", "video-to-mp3"],
   "crop-video": ["trim-video", "compress-video"],
   "resize-video": ["trim-video", "mute-video"],
   "rotate-video": ["trim-video", "compress-video"],

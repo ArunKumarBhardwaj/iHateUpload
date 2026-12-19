@@ -335,6 +335,8 @@ export async function runTool(
       return import("@/lib/checksum/process").then((m) => m.processFileChecksum(files, onProgress, options));
     case "encrypt-file":
       return import("@/lib/file-tools/process").then((m) => m.processEncryptFile(files, onProgress, options));
+    case "merge-video":
+      return import("@/lib/media-tools/merge-video").then((m) => m.processMergeVideos(files, onProgress));
     case "mute-video":
       return import("@/lib/media-tools/process").then((m) => m.processMuteVideo(files, onProgress));
     case "trim-video":

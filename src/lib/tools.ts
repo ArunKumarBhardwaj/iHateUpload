@@ -153,6 +153,7 @@ export type ToolId =
   | "compress-video"
   | "convert-video"
   | "mute-video"
+  | "merge-video"
   | "crop-video"
   | "resize-video"
   | "rotate-video"
@@ -3689,6 +3690,29 @@ export const TOOLS: ToolDefinition[] = [
       "Add your videos.",
       "Click Remove sound.",
       "Download the silent copy.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "none",
+  },
+  {
+    id: "merge-video",
+    slug: "merge-video",
+    title: "Merge Videos",
+    shortTitle: "Videos → one file",
+    description:
+      "Join videos into one MP4, in the order you want. Any mix of sizes and formats.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: true,
+    actionLabel: "Merge videos",
+    seoTitle: "Merge Videos Online Free — Join MP4 Clips, No Upload",
+    seoDescription:
+      "Join MP4, MOV and WebM clips into one video in your browser. Phone clips of any size fit together. No watermark, nothing is uploaded.",
+    seoHowTo: [
+      "Add your videos and put them in order.",
+      "Click Merge videos.",
+      "Download one MP4.",
     ],
     showInNav: true,
     kind: "media",

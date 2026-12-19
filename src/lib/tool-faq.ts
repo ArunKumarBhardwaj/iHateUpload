@@ -2386,6 +2386,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Yes. Add the video and you get its sound as a separate file.",
     },
   ],
+  "merge-video": [
+    {
+      q: "Are my videos uploaded?",
+      a: "No. They are joined in your browser with its own video encoder. There is no watermark.",
+    },
+    {
+      q: "Can I join clips of different sizes or formats?",
+      a: "Yes. The merged video takes the first clip's shape, so an upright phone video stays upright. Other clips fit inside it with black bars.",
+    },
+    {
+      q: "Why is it slower than trimming?",
+      a: "Every clip is encoded again so mixed clips play smoothly as one. A minute of 1080p usually takes under a minute on a recent laptop.",
+    },
+    {
+      q: "What size is the result?",
+      a: "Up to 1080p. A 4K first clip is brought down to 1080p to keep the file and the wait reasonable.",
+    },
+  ],
   "join-audio": [
     {
       q: "Are my files uploaded?",

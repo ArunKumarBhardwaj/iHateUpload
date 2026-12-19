@@ -187,12 +187,13 @@ export const TOOL_GROUPS: {
   {
     id: "video",
     title: "Video",
-    description: "Trim, compress, convert, crop or turn a video, or make a GIF or pictures from it.",
+    description: "Trim, compress, convert, join, crop or turn a video, or make a GIF or pictures from it.",
     tools: [
       "trim-video",
       "compress-video",
       "convert-video",
       "mute-video",
+      "merge-video",
       "crop-video",
       "resize-video",
       "rotate-video",

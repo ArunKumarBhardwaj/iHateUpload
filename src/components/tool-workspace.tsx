@@ -83,6 +83,15 @@ const SHRINK_TOOLS = new Set<string>(
   TOOL_GROUPS.find((group) => group.id === "compress")?.tools ?? [],
 );
 
+/** What to say while a tool that joins things has fewer than two. */
+function pairHint(tool: ToolDefinition) {
+  if (tool.id === "merge-pdf") return "Add at least two files to merge: PDFs, photos or scans.";
+  if (tool.id === "merge-video") return "Add at least two videos to merge.";
+  if (tool.id === "join-audio") return "Add at least two sounds.";
+  if (tool.kind === "image") return "Add at least two pictures.";
+  return "Add at least two PDFs to mix.";
+}
+
 function dropLabel(tool: ToolDefinition) {
   if (tool.id === "extract-zip") return "ZIP files";
   if (tool.id === "extract-rar") return "RAR, 7z or TAR files";
@@ -349,6 +358,7 @@ export function ToolWorkspace({
     tool.id === "alternate-mix" ||
     tool.id === "join-images" ||
     tool.id === "join-audio" ||
+    tool.id === "merge-video" ||
     tool.id === "make-gif";
   const fileCountHint =
     tool.id === "merge-excel" && files.length < 2
@@ -368,16 +378,7 @@ export function ToolWorkspace({
     if (needsPair && current.length < 2) {
       setJob({
         status: "error",
-        message:
-          tool.id === "compare-pdfs"
-            ? "Add two PDFs to compare."
-            : tool.id === "alternate-mix"
-              ? "Add at least two PDFs to mix."
-              : tool.kind === "image"
-                ? "Add at least two pictures."
-                : tool.kind === "media"
-                  ? "Add at least two sounds."
-                  : "Add at least two PDF files to merge.",
+        message: tool.id === "compare-pdfs" ? "Add two PDFs to compare." : pairHint(tool),
         files: current,
       });
       return;
@@ -405,7 +406,7 @@ export function ToolWorkspace({
           : "Something went wrong while processing.";
       setJob({ status: "error", message, files: current });
     }
-  }, [job, tool.id, tool.kind, options, needsPair]);
+  }, [job, tool, options, needsPair]);
 
   const reset = () => {
     setJob(idleJob());
@@ -835,11 +836,7 @@ export function ToolWorkspace({
                     {fileCountHint && <p className="font-medium text-ink">{fileCountHint}</p>}
                     {needsPair && tool.id !== "compare-pdfs" && files.length < 2 && (
                       <p className="font-medium text-ink">
-                        {tool.kind === "image"
-                          ? "Add at least two pictures."
-                          : tool.id === "merge-pdf"
-                            ? "Add at least two files to merge: PDFs, photos or scans."
-                            : "Add at least two PDFs to mix."}
+                        {pairHint(tool)}
                       </p>
                     )}
                   </div>

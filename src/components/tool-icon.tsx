@@ -546,6 +546,7 @@ const ART: Record<ToolId, ReactNode> = {
   "compress-video": <Press><FilmStrip x={17} y={25} w={62} h={45} /></Press>,
   "convert-video": on(<FilmStrip y={13} play={0.28} />, "violet", RefreshCw),
   "mute-video": on(<FilmStrip y={13} play={0.28} />, "red", VolumeX),
+  "merge-video": on(<><FilmStrip x={6} y={10} w={60} h={44} play={0.4} /><FilmStrip x={22} y={34} w={60} h={44} play={0.6} /></>, "blue", Plus),
   "crop-video": <><FilmStrip x={21} y={26} w={54} h={44} /><Corners /></>,
   "resize-video": on(<FilmStrip y={13} play={0.28} />, "blue", Scaling),
   "rotate-video": on(<g transform="rotate(-11 47 41)"><FilmStrip y={13} play={0.28} /></g>, "orange", RotateCw),
