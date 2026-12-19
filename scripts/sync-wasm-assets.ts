@@ -5,6 +5,7 @@
  * - tesseract.js: the worker and the three LSTM-only cores (relaxed SIMD, SIMD, plain).
  * - @tesseract.js-data/*: the 4.0.0_best_int models, gzipped. Apache-2.0 (tessdata_best).
  * - zxing-wasm: the barcode reader's WASM. MIT.
+ * - libarchive.js: the RAR/7z worker and its WASM, which it finds beside itself. MIT (libarchive: BSD).
  * - pdfjs-dist: openjpeg.wasm, jbig2.wasm, qcms_bg.wasm and their JS fallbacks, the CMaps,
  *   the standard fonts and the ICC profile.
  */
@@ -13,6 +14,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  ARCHIVE_DIR,
+  LIBARCHIVE_VERSION,
   PDFJS_VERSION,
   PDFJS_DIR,
   TESSDATA_DIR,
@@ -43,8 +46,9 @@ function copy(from: string, to: string) {
 expectVersion("tesseract.js", TESSERACT_VERSION);
 expectVersion("pdfjs-dist", PDFJS_VERSION);
 expectVersion("zxing-wasm", ZXING_VERSION);
+expectVersion("libarchive.js", LIBARCHIVE_VERSION);
 
-for (const dir of ["tesseract", "tessdata", "pdfjs", "zxing"]) rmSync(pub(dir), { recursive: true, force: true });
+for (const dir of ["tesseract", "tessdata", "pdfjs", "zxing", "libarchive"]) rmSync(pub(dir), { recursive: true, force: true });
 
 const tess = pub(TESSERACT_DIR);
 mkdirSync(tess, { recursive: true });
@@ -84,6 +88,11 @@ const zxing = pub(ZXING_DIR);
 mkdirSync(zxing, { recursive: true });
 copy(nm("zxing-wasm", "dist", "reader", "zxing_reader.wasm"), join(zxing, "zxing_reader.wasm"));
 copy(nm("zxing-wasm", "LICENSE"), join(zxing, "LICENSE"));
+
+const archive = pub(ARCHIVE_DIR);
+mkdirSync(archive, { recursive: true });
+for (const file of ["worker-bundle.js", "libarchive.wasm"]) copy(nm("libarchive.js", "dist", file), join(archive, file));
+copy(nm("libarchive.js", "LICENSE"), join(archive, "LICENSE"));
 
 console.log("synced WASM assets into public/");
 

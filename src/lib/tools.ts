@@ -135,6 +135,7 @@ export type ToolId =
   | "duplicate-files"
   | "create-zip"
   | "extract-zip"
+  | "extract-rar"
   | "encrypt-file"
   | "decrypt-file"
   | "file-checksum"
@@ -3234,6 +3235,29 @@ export const TOOLS: ToolDefinition[] = [
       "Choose a ZIP.",
       "Click Open ZIP.",
       "Download single files, or all of them.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "extract-rar",
+    slug: "extract-rar",
+    title: "Extract RAR & 7Z",
+    shortTitle: "Open RAR",
+    description:
+      "Open a RAR, 7z, TAR or GZ file and save the files inside.",
+    accept: "application/vnd.rar,application/x-rar-compressed,application/x-7z-compressed,application/x-tar,application/gzip,application/x-gzip,application/x-bzip2,application/x-xz,application/vnd.ms-cab-compressed,application/x-iso9660-image,.rar,.7z,.tar,.tgz,.gz,.tbz2,.bz2,.txz,.xz,.cab,.iso",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Open archive",
+    seoTitle: "Extract RAR and 7Z Files Online Free — No Upload",
+    seoDescription:
+      "Open RAR, 7z, TAR, GZ and ISO files in your browser and download what is inside. Nothing is uploaded.",
+    seoHowTo: [
+      "Choose a RAR, 7z, TAR or GZ file.",
+      "Click Open archive.",
+      "Download single files, or all of them as a ZIP.",
     ],
     showInNav: true,
     kind: "file",

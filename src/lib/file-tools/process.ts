@@ -8,7 +8,7 @@ type ProgressFn = (ratio: number) => void;
 
 const bytesOf = async (item: FileItem) => new Uint8Array(await item.file.arrayBuffer());
 
-function result(name: string, data: Uint8Array, type: string, originalSize: number, note?: string): ResultItem {
+export function result(name: string, data: Uint8Array, type: string, originalSize: number, note?: string): ResultItem {
   const blob = new Blob([data as BlobPart], { type });
   return { id: crypto.randomUUID(), name, size: blob.size, blob, originalSize, note };
 }

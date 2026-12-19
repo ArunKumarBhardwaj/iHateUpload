@@ -85,6 +85,7 @@ const SHRINK_TOOLS = new Set<string>(
 
 function dropLabel(tool: ToolDefinition) {
   if (tool.id === "extract-zip") return "ZIP files";
+  if (tool.id === "extract-rar") return "RAR, 7z or TAR files";
   if (tool.id === "decrypt-file") return ".enc files";
   if (tool.kind === "file") return "files";
   if (tool.kind === "media") return tool.accept.startsWith("audio") ? "sounds or videos" : tool.multiple ? "videos" : "a video";

@@ -4,11 +4,13 @@
   var TESSDATA_VERSION = "4.0.0_best_int";
   var PDFJS_VERSION = "6.2.108";
   var ZXING_VERSION = "3.1.9";
+  var LIBARCHIVE_VERSION = "2.0.2";
   var TESSERACT_DIR = `/tesseract/${TESSERACT_VERSION}`;
   var TESSDATA_DIR = `/tessdata/${TESSDATA_VERSION}`;
   var PDFJS_DIR = `/pdfjs/${PDFJS_VERSION}`;
   var ZXING_DIR = `/zxing/${ZXING_VERSION}`;
-  var VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing)\//;
+  var ARCHIVE_DIR = `/libarchive/${LIBARCHIVE_VERSION}`;
+  var VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing|libarchive)\//;
 
   // src/lib/offline/needs.ts
   var NEEDS_META = "offline-needs";
@@ -23,6 +25,7 @@
       `${PDFJS_DIR}/iccs/CGATS001Compat-v2-micro.icc`
     ],
     barcode: [`${ZXING_DIR}/zxing_reader.wasm`],
+    archive: [`${ARCHIVE_DIR}/worker-bundle.js`, `${ARCHIVE_DIR}/libarchive.wasm`],
     compress: ["harfbuzz-subset", "mozjpeg_dec", "mozjpeg_enc", "squoosh_resize_bg"].map((name) => `/codecs/${name}.wasm`),
     documents: [
       ...["LiberationSans", "Carlito", "Caladea", "DejaVuCurrency"].flatMap(styles),

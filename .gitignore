@@ -64,6 +64,7 @@ internal/benchmarks/repair/fx/
 /public/tessdata/
 /public/pdfjs/
 /public/zxing/
+/public/libarchive/
 internal/benchmarks/pdf-to-pptx/out/
 internal/benchmarks/pdf-to-pptx/fx/
 internal/benchmarks/live-checks/fx/

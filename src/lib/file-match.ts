@@ -57,6 +57,7 @@ const FIRST_CHOICES: ToolId[] = [
   "convert-audio",
   "trim-audio",
   "extract-zip",
+  "extract-rar",
   "decrypt-file",
 ];
 

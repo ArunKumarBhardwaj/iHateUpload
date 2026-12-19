@@ -306,6 +306,8 @@ export async function runTool(
       return import("@/lib/file-tools/check").then((m) => m.checkFiles(id, files, onProgress));
     case "create-zip":
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
+    case "extract-rar":
+      return import("@/lib/archive/process").then((m) => m.processExtractArchive(files, onProgress));
     case "extract-zip":
       return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
     case "merge-excel":

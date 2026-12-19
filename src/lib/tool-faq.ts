@@ -1929,11 +1929,29 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "Can it open ZIPs with a password?",
-      a: "No. It tells you when a ZIP is locked. RAR and 7z files are not supported.",
+      a: "No. It tells you when a ZIP is locked. For RAR and 7z files, use Extract RAR & 7Z.",
     },
     {
       q: "Are folders kept?",
       a: "Folder names stay in each file's path, so they come back when you download all the files as one ZIP.",
+    },
+  ],
+  "extract-rar": [
+    {
+      q: "Is my archive uploaded?",
+      a: "No. It is opened in your browser with libarchive, the same open-source library many file managers use.",
+    },
+    {
+      q: "Which formats does it open?",
+      a: "RAR (including RAR 5), 7z, TAR, TGZ, GZ, BZ2, XZ, CAB and ISO.",
+    },
+    {
+      q: "Can it open archives with a password?",
+      a: "Not yet. It tells you when an archive is locked instead of giving you broken files.",
+    },
+    {
+      q: "Can it open split archives like part1.rar?",
+      a: "No. Join the parts into one file first, or open the first part if it holds the whole archive.",
     },
   ],
   "encrypt-file": [

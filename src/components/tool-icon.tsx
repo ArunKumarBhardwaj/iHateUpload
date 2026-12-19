@@ -568,6 +568,7 @@ const ART: Record<ToolId, ReactNode> = {
   "duplicate-files": on(<Folder />, "pink", Layers),
   "create-zip": on(<Folder zip />, "green", Plus),
   "extract-zip": <Folder zip><Page x={28} y={9} w={40} h={50} lines={2} /></Folder>,
+  "extract-rar": on(<Folder zip />, "violet", "RAR"),
   "encrypt-file": <><Folder /><Padlock /></>,
   "decrypt-file": <><Folder /><Padlock open /></>,
   "file-checksum": on(<Folder />, "teal", Hash),

@@ -111,11 +111,12 @@ test("the offline notice lists saved pages, newest first", () => {
 
 test("every listed data file exists, and unknown needs are ignored", () => {
   const needs = [...new Set(TOOLS.flatMap(offlineNeeds))];
-  expect(needs.sort()).toEqual(["barcode", "compress", "documents", "form", "ocr", "pdf"]);
+  expect(needs.sort()).toEqual(["archive", "barcode", "compress", "documents", "form", "ocr", "pdf"]);
   // pdfjs, tesseract and tessdata are copied into public/ by the build; their names are checked at the source.
   const source = (file: string) =>
     file
       .replace(/^\/zxing\/[^/]+\//, "node_modules/zxing-wasm/dist/reader/")
+      .replace(/^\/libarchive\/[^/]+\//, "node_modules/libarchive.js/dist/")
       .replace(/^\/pdf\.worker/, "node_modules/pdfjs-dist/legacy/build/pdf.worker")
       .replace(/^\/codecs\//, "public/codecs/")
       .replace(/^\/fonts\//, "public/fonts/")
