@@ -12,13 +12,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Privacy-first file tools: every tool runs in the browser tab. Nothing is uploaded.
 
-Use Poteto Mode for all work in this project. Read `pstack/skills/poteto-mode/SKILL.md` from `cursor/plugins` using the command below. For new tools, check JellyKit’s most-used list and prioritize popular features that iHateUpload lacks.
+Use Poteto Mode for all work in this project. Read `pstack/skills/poteto-mode/SKILL.md` from `cursor/plugins` using the command below. For new tools, check JellyKit’s most-used list and prioritize popular features that iHateUpload lacks. Skip a feature that people already get in one step from their browser, operating system or a common extension, such as screen recording or screenshots. Build what needs a real file tool.
 
 ## Starting a feature
 
 Before writing code, do both of these and say what you chose:
 
-1. **Use pstack** and add a specialist skill when useful. None are installed locally, so read the SKILL.md from GitHub with `gh api repos/<repo>/contents/<path>/SKILL.md --jq .content | base64 -d`:
+1. **Use pstack** and add a specialist skill when useful. None are installed locally, so read the SKILL.md from GitHub with `gh api repos/<repo>/contents/<path>/SKILL.md --jq .content | base64 -d`. If `gh` is refused for that repository, `git clone --depth 1 https://github.com/<repo>` and read the file there:
    - **pstack** by Lauren Tan (poteto), `cursor/plugins`, path `pstack/skills/<name>`. Good for features: `figure-it-out`, `architect`, `tdd`, `principle-prove-it-works`, `show-me-your-work`, `blast-radius`, `unslop`.
    - **Matt Pocock's skills**, `mattpocock/skills`, path `skills/engineering/<name>`. Good for features: `research`, `to-spec`, `implement-spec`, `tdd`, `diagnosing-bugs`, `code-review`.
    - **Anthropic agent skills**, `anthropics/skills`, path `skills/<name>`. Use for file formats and testing: `pdf`, `docx`, `xlsx`, `pptx`, `webapp-testing`, `frontend-design`.
