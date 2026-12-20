@@ -58,6 +58,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Speed and trim together | Change Video Speed takes a start and end | One pass, one encode; sound kept as Opus where the browser has no AAC | ❔ |
 | SRT to VTT, VTT to SRT | Subtitle conversion, times to the millisecond | Reads short VTT times and missing blank lines; speaker tags become "Name:"; text that would break a VTT cue is escaped | ❔ |
 | YAML to JSON, JSON to YAML | Both ways, several documents become a list | Merge keys resolved, alias bombs refused; output quotes yes/on/dates so YAML 1.1 readers agree; errors give line and column in every browser | ❔ |
+| Split CSV | Parts of N rows, header on each | Rows cut from the original text: quotes, separators, BOM and CRLF untouched; stops at 1,000 parts and says how many rows to pick | ❔ |
 
 ## Gaps left
 

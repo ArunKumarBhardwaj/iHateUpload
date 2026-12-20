@@ -10,6 +10,7 @@ import {
   ChecksumPanel,
   PalettePanel,
   TracePanel,
+  SplitCsvPanel,
   DeletePagesPanel,
   MarginsPanel,
   NewPasswordFields,
@@ -362,6 +363,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Colours are picked from a small copy of the picture, so even big photos take a moment.";
     case "trace":
       return "Logos, icons and drawings trace best. Photos come out like posters.";
+    case "split-csv":
+      return "Rows are cut from the file as they are, so quotes and separators stay exactly the same.";
     case "checksum":
       return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
@@ -466,6 +469,9 @@ export function OptionsPanel({
 
     case "trace":
       return <TracePanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "split-csv":
+      return <SplitCsvPanel options={options} onOptions={onOptions} disabled={disabled} />;
 
     case "checksum":
       return <ChecksumPanel options={options} onOptions={onOptions} disabled={disabled} />;

@@ -147,6 +147,7 @@ export type ToolId =
   | "vtt-to-srt"
   | "yaml-to-json"
   | "json-to-yaml"
+  | "split-csv"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -276,7 +277,8 @@ export type ToolDefinition = {
     | "create-zip"
     | "checksum"
     | "palette"
-    | "trace";
+    | "trace"
+    | "split-csv";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -3496,6 +3498,29 @@ export const TOOLS: ToolDefinition[] = [
     kind: "file",
     ui: "none",
   },  {
+    id: "split-csv",
+    slug: "split-csv",
+    title: "Split CSV",
+    shortTitle: "Split a CSV",
+    description:
+      "Cut a big CSV into smaller files of so many rows, with the header on each.",
+    accept: ".csv,.tsv,text/csv,text/tab-separated-values",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Split CSV",
+    seoTitle: "Split CSV File Online Free — Large CSV Splitter, No Upload",
+    seoDescription:
+      "Split a large CSV into smaller files in your browser. Every part keeps the header row, and quoted cells with line breaks stay whole. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a CSV file.",
+      "Pick how many rows go in each file.",
+      "Click Split CSV and download the parts, one by one or as a ZIP.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "split-csv",
+  },
+  {
     id: "yaml-to-json",
     slug: "yaml-to-json",
     title: "YAML to JSON",

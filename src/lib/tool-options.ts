@@ -437,7 +437,8 @@ export type ToolOptions =
   | { kind: "create-zip"; name: string; level: ZipLevel }
   | { kind: "checksum"; expected: string }
   | { kind: "palette"; count: 4 | 6 | 8 | 10 }
-  | { kind: "trace"; colours: "bw" | 4 | 8 | 16 };
+  | { kind: "trace"; colours: "bw" | 4 | 8 | 16 }
+  | { kind: "split-csv"; rows: number };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1136,6 +1137,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "palette", count: 6 };
     case "trace":
       return { kind: "trace", colours: 8 };
+    case "split-csv":
+      return { kind: "split-csv", rows: 1000 };
   }
 }
 
@@ -1149,6 +1152,8 @@ export function optionsReady(
 ): boolean {
   if (isMediaToolOptions(options)) return mediaOptionsReady(options);
   switch (options.kind) {
+    case "split-csv":
+      return Number.isInteger(options.rows) && options.rows >= 1;
     case "compress":
       return (
         options.targetKb === null ||

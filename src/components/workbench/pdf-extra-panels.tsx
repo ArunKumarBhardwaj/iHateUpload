@@ -222,6 +222,28 @@ export function TracePanel({ options: o, onOptions, disabled }: Props<"trace">) 
   );
 }
 
+export function SplitCsvPanel({ options: o, onOptions, disabled }: Props<"split-csv">) {
+  return (
+    <div className="space-y-4">
+      <Choice
+        label="Rows in each file"
+        value={o.rows}
+        items={[
+          [100, "100"],
+          [500, "500"],
+          [1000, "1,000"],
+          [5000, "5,000"],
+          [10000, "10,000"],
+        ]}
+        disabled={disabled}
+        onPick={(rows) => onOptions({ ...o, rows })}
+      />
+      <NumberField label="Or type a number" value={o.rows} min={1} max={10_000_000} whole disabled={disabled} onChange={(rows) => onOptions({ ...o, rows })} />
+      <p className="text-xs text-muted-foreground">The header row is added to every file and is not counted.</p>
+    </div>
+  );
+}
+
 export function ChecksumPanel({ options: o, onOptions, disabled }: Props<"checksum">) {
   return (
     <div className="space-y-2">

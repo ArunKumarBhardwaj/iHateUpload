@@ -2042,6 +2042,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Each file can contain up to 500,000 cells across 16,384 columns. Excel limits each cell to 32,767 characters.",
     },
   ],
+  "split-csv": [
+    {
+      q: "Is my CSV uploaded?",
+      a: "No. It is split in your browser, so customer lists and exports stay on your device.",
+    },
+    {
+      q: "Does every file get the header?",
+      a: "Yes. The first row is put on top of every part and is not counted in the rows per file.",
+    },
+    {
+      q: "Will quoted cells or special characters break?",
+      a: "No. Rows are cut from the file exactly as written, so commas, line breaks inside quotes, accents and Excel's UTF-8 mark all stay the same.",
+    },
+    {
+      q: "How big can the file be?",
+      a: "Hundreds of megabytes work on a laptop. Up to 1,000 parts are made at a time, and Download all gives them as one ZIP.",
+    },
+  ],
   "yaml-to-json": [
     {
       q: "Is my file uploaded?",

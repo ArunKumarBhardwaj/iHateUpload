@@ -1,7 +1,9 @@
 import { batchBaseNames } from "@/lib/batch";
 import type { FileItem, ResultItem } from "@/lib/job";
+import type { ToolOptions } from "@/lib/tool-options";
 
 import { csvToJson, jsonToCsv } from "./csv-json";
+import { splitCsv } from "./split-csv";
 import { jsonToYaml, yamlToJson } from "./yaml-json";
 
 /** Past this, the text is a download only: a huge block of text would freeze the page. */
@@ -66,6 +68,35 @@ export function processJsonToYaml(files: FileItem[], onProgress: (ratio: number)
     text: jsonToYaml(text).yaml,
     note: "Words like yes, on and dates are quoted, so every YAML reader gets the same values back.",
   }));
+}
+
+export async function processSplitCsv(files: FileItem[], onProgress: (ratio: number) => void, options: ToolOptions): Promise<ResultItem[]> {
+  const rows = options.kind === "split-csv" ? options.rows : 1000;
+  const bases = batchBaseNames(files.map((f) => f.name));
+  const results: ResultItem[] = [];
+  for (const [i, item] of files.entries()) {
+    let split: ReturnType<typeof splitCsv>;
+    try {
+      split = splitCsv(await item.file.text(), rows);
+    } catch (error) {
+      throw new Error(`${item.name} ${error instanceof Error ? error.message : "could not be read"}.`);
+    }
+    const ext = /\.tsv$/i.test(item.name) ? "tsv" : "csv";
+    const width = String(split.parts.length).length;
+    split.parts.forEach((part, k) => {
+      const blob = new Blob([part], { type: ext === "tsv" ? "text/tab-separated-values" : "text/csv" });
+      results.push({
+        id: crypto.randomUUID(),
+        name: `${bases[i]}-part-${String(k + 1).padStart(Math.max(2, width), "0")}.${ext}`,
+        size: blob.size,
+        blob,
+        originalSize: k === 0 ? item.size : 0,
+        note: k === 0 ? `${count(split.rows, "row")} in ${count(split.parts.length, "file")}, the header on each.` : undefined,
+      });
+    });
+    onProgress((i + 1) / files.length);
+  }
+  return results;
 }
 
 const safeSheet = (name: string) => name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "sheet";
