@@ -2042,6 +2042,34 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Each file can contain up to 500,000 cells across 16,384 columns. Excel limits each cell to 32,767 characters.",
     },
   ],
+  "srt-to-vtt": [
+    {
+      q: "Are my subtitles uploaded?",
+      a: "No. The file is converted in your browser.",
+    },
+    {
+      q: "Are the times changed?",
+      a: "No. Every start and end is kept to the millisecond. Only the comma before the milliseconds becomes a dot, as VTT needs.",
+    },
+    {
+      q: "Does italic or bold text survive?",
+      a: "Yes. <i>, <b> and <u> work in both formats and are kept as they are.",
+    },
+  ],
+  "vtt-to-srt": [
+    {
+      q: "Are my subtitles uploaded?",
+      a: "No. The file is converted in your browser.",
+    },
+    {
+      q: "What happens to VTT styling and positions?",
+      a: "SRT has no place for them, so positions, colour classes and STYLE blocks are left out. Speaker tags become a name before the line, like Asha: Hello.",
+    },
+    {
+      q: "Can it read VTT times without hours?",
+      a: "Yes. Short times like 01:05.500 are read and written out in full as 00:01:05,500.",
+    },
+  ],
   "csv-to-json": [
     {
       q: "Is my file uploaded?",

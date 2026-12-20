@@ -6,7 +6,7 @@ import { csvToJson, jsonToCsv } from "./csv-json";
 /** Past this, the text is a download only: a huge block of text would freeze the page. */
 const PREVIEW_LIMIT = 200_000;
 
-async function convert(
+export async function convert(
   files: FileItem[],
   onProgress: (ratio: number) => void,
   ext: string,

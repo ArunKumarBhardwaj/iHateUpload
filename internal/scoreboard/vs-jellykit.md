@@ -56,6 +56,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Merge Videos | Any mix of clips into one MP4, in list order | Takes the first clip's shape (upright stays upright), others get black bars; silent clips get silence so sound stays in sync | ❔ |
 | Image to SVG | Colour (4, 8, 16) or black-and-white tracing of logos and drawings | Own tracer, no download: edge blends are not counted as colours, corners stay sharp, see-through stays see-through | ❔ |
 | Speed and trim together | Change Video Speed takes a start and end | One pass, one encode; sound kept as Opus where the browser has no AAC | ❔ |
+| SRT to VTT, VTT to SRT | Subtitle conversion, times to the millisecond | Reads short VTT times and missing blank lines; speaker tags become "Name:"; text that would break a VTT cue is escaped | ❔ |
 
 ## Gaps left
 

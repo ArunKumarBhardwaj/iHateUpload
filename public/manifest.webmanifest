@@ -141,7 +141,11 @@
             ".jsonl",
             ".ndjson",
             "image/x-icon",
-            ".ico"
+            ".ico",
+            "application/x-subrip",
+            ".srt",
+            "text/vtt",
+            ".vtt"
           ]
         }
       ]
@@ -314,6 +318,12 @@
         ],
         "image/x-icon": [
           ".ico"
+        ],
+        "application/x-subrip": [
+          ".srt"
+        ],
+        "text/vtt": [
+          ".vtt"
         ]
       },
       "launch_type": "single-client"

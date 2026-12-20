@@ -321,6 +321,10 @@ export async function runTool(
     case "csv-to-excel":
     case "json-to-excel":
       return import("@/lib/data-convert/to-excel").then((m) => m.processToExcel(id, files, onProgress));
+    case "srt-to-vtt":
+      return import("@/lib/subtitles/process").then((m) => m.processSrtToVtt(files, onProgress));
+    case "vtt-to-srt":
+      return import("@/lib/subtitles/process").then((m) => m.processVttToSrt(files, onProgress));
     case "csv-to-json":
       return import("@/lib/data-convert/process").then((m) => m.processCsvToJson(files, onProgress));
     case "json-to-csv":

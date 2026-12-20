@@ -143,6 +143,8 @@ export type ToolId =
   | "json-to-excel"
   | "csv-to-json"
   | "json-to-csv"
+  | "srt-to-vtt"
+  | "vtt-to-srt"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -3491,7 +3493,53 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "none",
+  },  {
+    id: "srt-to-vtt",
+    slug: "srt-to-vtt",
+    title: "SRT to VTT",
+    shortTitle: "SRT → VTT",
+    description:
+      "Turn SRT subtitles into WebVTT for web players, YouTube and HTML5 video.",
+    accept: ".srt,application/x-subrip",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to VTT",
+    seoTitle: "SRT to VTT Converter Free — Subtitles, No Upload",
+    seoDescription:
+      "Convert SRT subtitle files to WebVTT in your browser. Times stay exact to the millisecond, accents and italics are kept. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more .srt files.",
+      "Click Convert to VTT.",
+      "Copy the text or download the .vtt files.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
   },
+  {
+    id: "vtt-to-srt",
+    slug: "vtt-to-srt",
+    title: "VTT to SRT",
+    shortTitle: "VTT → SRT",
+    description:
+      "Turn WebVTT subtitles into SRT for VLC, Premiere, CapCut and TVs.",
+    accept: ".vtt,text/vtt",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to SRT",
+    seoTitle: "VTT to SRT Converter Free — Subtitles, No Upload",
+    seoDescription:
+      "Convert WebVTT subtitles to SRT in your browser. Speaker names are kept, web-only styling is removed so every player shows clean text. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more .vtt files.",
+      "Click Convert to SRT.",
+      "Copy the text or download the .srt files.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+
   {
     id: "file-compare",
     slug: "file-compare",
