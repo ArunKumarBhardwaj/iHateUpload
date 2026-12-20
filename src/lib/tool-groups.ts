@@ -250,7 +250,7 @@ export const TOOL_GROUPS: {
     id: "files",
     title: "Files & data",
     description: "Zip and unzip, lock any file, check a download, or switch between CSV and JSON.",
-    tools: ["create-zip", "extract-zip", "extract-rar", "encrypt-file", "decrypt-file", "file-inspector", "file-checksum", "file-compare", "duplicate-files", "csv-to-excel", "json-to-excel", "csv-to-json", "json-to-csv", "yaml-to-json", "json-to-yaml", "merge-excel", "split-csv", "excel-to-csv", "excel-to-json"],
+    tools: ["create-zip", "extract-zip", "extract-rar", "encrypt-file", "decrypt-file", "file-inspector", "file-checksum", "file-compare", "duplicate-files", "csv-to-excel", "json-to-excel", "csv-to-json", "json-to-csv", "yaml-to-json", "json-to-yaml", "merge-excel", "merge-csv", "split-csv", "excel-to-csv", "excel-to-json"],
   },
 ];
 

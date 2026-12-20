@@ -59,6 +59,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | SRT to VTT, VTT to SRT | Subtitle conversion, times to the millisecond | Reads short VTT times and missing blank lines; speaker tags become "Name:"; text that would break a VTT cue is escaped | ❔ |
 | YAML to JSON, JSON to YAML | Both ways, several documents become a list | Merge keys resolved, alias bombs refused; output quotes yes/on/dates so YAML 1.1 readers agree; errors give line and column in every browser | ❔ |
 | Split CSV | Parts of N rows, header on each | Rows cut from the original text: quotes, separators, BOM and CRLF untouched; stops at 1,000 parts and says how many rows to pick | ❔ |
+| Merge CSV | Several CSVs into one | Columns lined up by header name (any order or case), blanks for missing columns, optional file-name column, mixed separators, Excel-ready UTF-8; a file with no shared column is flagged | ❔ |
 | Black & White Image | Grey, two-tone or dots | Grey, automatic two-tone level (Otsu) or a manual one, Floyd-Steinberg dots; live preview; keeps size, file type and transparency | ❔ |
 
 ## Gaps left

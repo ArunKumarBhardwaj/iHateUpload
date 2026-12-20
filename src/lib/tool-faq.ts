@@ -2060,6 +2060,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Each file can contain up to 500,000 cells across 16,384 columns. Excel limits each cell to 32,767 characters.",
     },
   ],
+  "merge-csv": [
+    {
+      q: "Are my files uploaded?",
+      a: "No. They are combined in your browser and never leave your device.",
+    },
+    {
+      q: "What if the files have their columns in a different order?",
+      a: "Columns are matched by their header name, so they line up anyway. A column only some files have is kept, with blank cells for the others.",
+    },
+    {
+      q: "Is the header row repeated?",
+      a: "No. The merged file has one header row on top, then the rows of every file in list order.",
+    },
+    {
+      q: "Will it open in Excel?",
+      a: "Yes. It is saved as UTF-8 with the marker Excel looks for, so names like José or Zoë show correctly. Semicolon and tab separated files can be mixed in too.",
+    },
+  ],
   "split-csv": [
     {
       q: "Is my CSV uploaded?",

@@ -440,7 +440,8 @@ export type ToolOptions =
   | { kind: "checksum"; expected: string }
   | { kind: "palette"; count: 4 | 6 | 8 | 10 }
   | { kind: "trace"; colours: "bw" | 4 | 8 | 16 }
-  | { kind: "split-csv"; rows: number };
+  | { kind: "split-csv"; rows: number }
+  | { kind: "merge-csv"; fileColumn: boolean };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1144,6 +1145,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "trace", colours: 8 };
     case "split-csv":
       return { kind: "split-csv", rows: 1000 };
+    case "merge-csv":
+      return { kind: "merge-csv", fileColumn: false };
   }
 }
 
@@ -1159,6 +1162,8 @@ export function optionsReady(
   switch (options.kind) {
     case "split-csv":
       return Number.isInteger(options.rows) && options.rows >= 1;
+    case "merge-csv":
+      return true;
     case "compress":
       return (
         options.targetKb === null ||

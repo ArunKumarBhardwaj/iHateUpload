@@ -363,6 +363,8 @@ export function ToolWorkspace({
   const fileCountHint =
     tool.id === "merge-excel" && files.length < 2
       ? "Add at least two spreadsheets."
+      : tool.id === "merge-csv" && files.length < 2
+        ? "Add at least two CSV files."
       : tool.id === "file-compare" && files.length !== 2
         ? files.length < 2 ? "Add a second file to compare." : "Remove files until only two remain."
         : tool.id === "duplicate-files" && files.length < 2

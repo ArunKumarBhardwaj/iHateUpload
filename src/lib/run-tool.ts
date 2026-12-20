@@ -325,6 +325,8 @@ export async function runTool(
       return import("@/lib/data-convert/to-excel").then((m) => m.processToExcel(id, files, onProgress));
     case "split-csv":
       return import("@/lib/data-convert/process").then((m) => m.processSplitCsv(files, onProgress, options));
+    case "merge-csv":
+      return import("@/lib/data-convert/process").then((m) => m.processMergeCsv(files, onProgress, options));
     case "yaml-to-json":
       return import("@/lib/data-convert/process").then((m) => m.processYamlToJson(files, onProgress));
     case "json-to-yaml":

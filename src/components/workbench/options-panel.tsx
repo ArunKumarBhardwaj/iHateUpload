@@ -42,7 +42,7 @@ import {
   UnlockPanel,
 } from "@/components/workbench/security-panels";
 import { WatermarkPreview } from "@/components/workbench/watermark-preview";
-import { Choice } from "@/components/workbench/controls";
+import { CheckRow, Choice } from "@/components/workbench/controls";
 import { MarkupPanel } from "@/components/workbench/markup-panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -367,6 +367,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Logos, icons and drawings trace best. Photos come out like posters.";
     case "split-csv":
       return "Rows are cut from the file as they are, so quotes and separators stay exactly the same.";
+    case "merge-csv":
+      return "Files are stacked in list order. Columns with the same name line up, even in a different order.";
     case "checksum":
       return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
@@ -488,6 +490,17 @@ export function OptionsPanel({
 
     case "split-csv":
       return <SplitCsvPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "merge-csv":
+      return (
+        <CheckRow
+          label="Add a column with the file name"
+          note="Shows which file each row came from, such as jan.csv or feb.csv."
+          checked={options.fileColumn}
+          disabled={disabled}
+          onChange={(fileColumn) => onOptions({ ...options, fileColumn })}
+        />
+      );
 
     case "checksum":
       return <ChecksumPanel options={options} onOptions={onOptions} disabled={disabled} />;

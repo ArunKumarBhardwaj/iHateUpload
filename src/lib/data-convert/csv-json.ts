@@ -65,7 +65,7 @@ function flatten(record: JsonObject, prefix = "", out: Record<string, string | n
   return out;
 }
 
-const quote = (s: string) => (/[",\r\n]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+export const quote = (s: string) => (/[",\r\n]/.test(s) || /^\s|\s$/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
 function parseJson(text: string): Json {
   function parse(input: string): Json {

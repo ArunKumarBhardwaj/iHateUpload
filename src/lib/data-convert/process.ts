@@ -3,6 +3,7 @@ import type { FileItem, ResultItem } from "@/lib/job";
 import type { ToolOptions } from "@/lib/tool-options";
 
 import { csvToJson, jsonToCsv } from "./csv-json";
+import { mergeCsv } from "./merge-csv";
 import { splitCsv } from "./split-csv";
 import { jsonToYaml, yamlToJson } from "./yaml-json";
 
@@ -149,4 +150,26 @@ export async function processExcelToJson(files: FileItem[], onProgress: (ratio: 
     onProgress((i + 1) / files.length);
   }
   return results;
+}
+
+export async function processMergeCsv(files: FileItem[], onProgress: (ratio: number) => void, options: ToolOptions): Promise<ResultItem[]> {
+  const inputs = [];
+  for (const [i, item] of files.entries()) {
+    inputs.push({ name: item.name, text: await item.file.text() });
+    onProgress(((i + 1) / files.length) * 0.5);
+  }
+  const merged = mergeCsv(inputs, { fileColumn: options.kind === "merge-csv" && options.fileColumn });
+  const blob = new Blob([merged.csv], { type: "text/csv" });
+  onProgress(1);
+  return [
+    {
+      id: crypto.randomUUID(),
+      name: "merged.csv",
+      size: blob.size,
+      blob,
+      originalSize: files.reduce((sum, f) => sum + f.size, 0),
+      note: merged.note,
+      previewText: merged.csv.length <= PREVIEW_LIMIT ? merged.csv.replace(/^\uFEFF/, "") : undefined,
+    },
+  ];
 }

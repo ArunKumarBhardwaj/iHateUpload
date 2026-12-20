@@ -148,6 +148,7 @@ export type ToolId =
   | "yaml-to-json"
   | "json-to-yaml"
   | "split-csv"
+  | "merge-csv"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -281,7 +282,8 @@ export type ToolDefinition = {
     | "checksum"
     | "palette"
     | "trace"
-    | "split-csv";
+    | "split-csv"
+    | "merge-csv";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -3523,7 +3525,8 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "none",
-  },  {
+  },
+  {
     id: "split-csv",
     slug: "split-csv",
     title: "Split CSV",
@@ -3545,6 +3548,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "file",
     ui: "split-csv",
+  },
+  {
+    id: "merge-csv",
+    slug: "merge-csv",
+    title: "Merge CSV",
+    shortTitle: "Combine CSVs",
+    description:
+      "Combine several CSV files into one. Columns are matched by name, so their order does not matter.",
+    accept: ".csv,.tsv,text/csv,text/tab-separated-values",
+    multiple: true,
+    ordered: true,
+    actionLabel: "Merge CSV",
+    seoTitle: "Merge CSV Files Online Free — Combine CSVs, No Upload",
+    seoDescription:
+      "Combine multiple CSV files into one in your browser. Columns are lined up by header name, and you can add a column with each row's file name. Nothing is uploaded.",
+    seoHowTo: [
+      "Add two or more CSV files and put them in order.",
+      "Choose whether to add a column with the file name.",
+      "Click Merge CSV and download one CSV that opens in Excel.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "merge-csv",
   },
   {
     id: "yaml-to-json",
