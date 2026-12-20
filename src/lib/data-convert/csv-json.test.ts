@@ -65,5 +65,5 @@ test("CSV to JSON to CSV gives the same table back", () => {
 });
 
 test("broken JSON names the line it broke on", () => {
-  expect(() => jsonToCsv('[{"a":1},\n{"a":}]')).toThrow(/not valid JSON/);
+  expect(() => jsonToCsv('[{"a":1},\n{"a":}]')).toThrow("This file is not valid JSON. The first mistake is at line 2, column 6.");
 });

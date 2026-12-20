@@ -1,5 +1,7 @@
 import { parseCsv } from "@/lib/doc-render/tables";
 
+import { jsonErrorAt } from "./json-where";
+
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 type JsonObject = { [key: string]: Json };
 
@@ -87,7 +89,8 @@ function parseJson(text: string): Json {
         // Fall through to the first error, which points at the real place.
       }
     }
-    const detail = error instanceof Error ? error.message : "";
+    const at = jsonErrorAt(src);
+    const detail = at ? `The first mistake is at line ${at.line}, column ${at.column}.` : error instanceof Error ? error.message : "";
     throw new Error(`This file is not valid JSON. ${detail}`.trim());
   }
 }

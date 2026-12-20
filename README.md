@@ -4,13 +4,13 @@ Free browser tools that never upload your files.
 
 ## Tools
 
-170 tools, listed in `src/lib/tools.ts`:
+172 tools, listed in `src/lib/tools.ts`:
 
 - **PDF**: create, merge, split, compress, edit, annotate, sign, redact, OCR, protect, and convert to and from Word, Excel, PowerPoint, EPUB, images and more
 - **Images**: convert, compress, resize, crop, join, watermark, hide private parts, strip metadata, make GIFs and favicons, read QR codes and barcodes, pick colour palettes, trace logos to SVG
 - **Video**: convert SRT and VTT subtitles, trim, compress, convert, merge, crop, resize, rotate, mute, change speed, save as GIF, MP3 or pictures
 - **Audio**: convert, trim, join, change volume or speed, remove silence, reverse
-- **Files**: create and extract ZIPs, open RAR, 7z and TAR archives, lock any file with a password, get SHA-256, MD5 and other checksums, convert CSV to JSON and back, Excel to CSV or JSON
+- **Files**: create and extract ZIPs, open RAR, 7z and TAR archives, lock any file with a password, get SHA-256, MD5 and other checksums, convert CSV to JSON and back, YAML to JSON and back, Excel to CSV or JSON
 
 Everything runs client-side. Ask, Translate and Summarize PDF send extracted text to Google Gemini; no tool uploads a file.
 

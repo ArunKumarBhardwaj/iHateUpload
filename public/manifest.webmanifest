@@ -145,7 +145,12 @@
             "application/x-subrip",
             ".srt",
             "text/vtt",
-            ".vtt"
+            ".vtt",
+            "application/yaml",
+            ".yaml",
+            ".yml",
+            "application/x-yaml",
+            "text/yaml"
           ]
         }
       ]
@@ -324,6 +329,18 @@
         ],
         "text/vtt": [
           ".vtt"
+        ],
+        "application/yaml": [
+          ".yaml",
+          ".yml"
+        ],
+        "application/x-yaml": [
+          ".yaml",
+          ".yml"
+        ],
+        "text/yaml": [
+          ".yaml",
+          ".yml"
         ]
       },
       "launch_type": "single-client"

@@ -583,6 +583,8 @@ const ART: Record<ToolId, ReactNode> = {
   "csv-to-excel": on(formatPage("CSV", "orange"), "green", "XLS"),
   "json-to-excel": on(formatPage("JSON", "orange"), "green", "XLS"),
   "csv-to-json": on(formatPage("CSV", "green"), "orange", "{ }"),
+  "yaml-to-json": on(formatPage("YAML", "violet"), "orange", "{ }"),
+  "json-to-yaml": on(formatPage("{ }", "orange"), "violet", "YML"),
   "srt-to-vtt": on(formatPage("SRT", "dark"), "blue", "VTT"),
   "vtt-to-srt": on(formatPage("VTT", "blue"), "dark", "SRT"),
   "json-to-csv": on(formatPage("{ }", "orange"), "green", "CSV"),

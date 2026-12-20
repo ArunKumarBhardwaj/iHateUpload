@@ -145,6 +145,8 @@ export type ToolId =
   | "json-to-csv"
   | "srt-to-vtt"
   | "vtt-to-srt"
+  | "yaml-to-json"
+  | "json-to-yaml"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -3494,6 +3496,52 @@ export const TOOLS: ToolDefinition[] = [
     kind: "file",
     ui: "none",
   },  {
+    id: "yaml-to-json",
+    slug: "yaml-to-json",
+    title: "YAML to JSON",
+    shortTitle: "YAML → JSON",
+    description:
+      "Turn a YAML config, Compose file or Kubernetes manifest into JSON.",
+    accept: ".yaml,.yml,application/yaml,application/x-yaml,text/yaml",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to JSON",
+    seoTitle: "YAML to JSON Converter Free — No Upload",
+    seoDescription:
+      "Convert YAML to JSON in your browser. Anchors and merge keys are resolved, several documents become one list, and errors show the line. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more .yaml or .yml files.",
+      "Click Convert to JSON.",
+      "Copy the JSON or download the .json files.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "json-to-yaml",
+    slug: "json-to-yaml",
+    title: "JSON to YAML",
+    shortTitle: "JSON → YAML",
+    description:
+      "Turn JSON into clean, readable YAML for configs and CI files.",
+    accept: ".json,application/json",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to YAML",
+    seoTitle: "JSON to YAML Converter Free — No Upload",
+    seoDescription:
+      "Convert JSON to YAML in your browser. Values like yes, on and dates are quoted so they stay text in every YAML reader. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more .json files.",
+      "Click Convert to YAML.",
+      "Copy the YAML or download the .yaml files.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
     id: "srt-to-vtt",
     slug: "srt-to-vtt",
     title: "SRT to VTT",

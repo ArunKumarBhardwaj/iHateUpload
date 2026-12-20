@@ -2,6 +2,7 @@ import { batchBaseNames } from "@/lib/batch";
 import type { FileItem, ResultItem } from "@/lib/job";
 
 import { csvToJson, jsonToCsv } from "./csv-json";
+import { jsonToYaml, yamlToJson } from "./yaml-json";
 
 /** Past this, the text is a download only: a huge block of text would freeze the page. */
 const PREVIEW_LIMIT = 200_000;
@@ -51,6 +52,20 @@ export function processJsonToCsv(files: FileItem[], onProgress: (ratio: number) 
     const { csv, rows, columns } = jsonToCsv(text);
     return { text: csv, note: `${count(rows, "row")}, ${count(columns, "column")}. Opens in Excel with accents and symbols intact.` };
   });
+}
+
+export function processYamlToJson(files: FileItem[], onProgress: (ratio: number) => void) {
+  return convert(files, onProgress, "json", "application/json", (text) => {
+    const { json, documents } = yamlToJson(text);
+    return { text: json, note: documents > 1 ? `${documents} documents, kept in order as one JSON list.` : "Comments are left out: JSON has no place for them." };
+  });
+}
+
+export function processJsonToYaml(files: FileItem[], onProgress: (ratio: number) => void) {
+  return convert(files, onProgress, "yaml", "application/yaml", (text) => ({
+    text: jsonToYaml(text).yaml,
+    note: "Words like yes, on and dates are quoted, so every YAML reader gets the same values back.",
+  }));
 }
 
 const safeSheet = (name: string) => name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "sheet";

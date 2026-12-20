@@ -57,6 +57,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Image to SVG | Colour (4, 8, 16) or black-and-white tracing of logos and drawings | Own tracer, no download: edge blends are not counted as colours, corners stay sharp, see-through stays see-through | ❔ |
 | Speed and trim together | Change Video Speed takes a start and end | One pass, one encode; sound kept as Opus where the browser has no AAC | ❔ |
 | SRT to VTT, VTT to SRT | Subtitle conversion, times to the millisecond | Reads short VTT times and missing blank lines; speaker tags become "Name:"; text that would break a VTT cue is escaped | ❔ |
+| YAML to JSON, JSON to YAML | Both ways, several documents become a list | Merge keys resolved, alias bombs refused; output quotes yes/on/dates so YAML 1.1 readers agree; errors give line and column in every browser | ❔ |
 
 ## Gaps left
 

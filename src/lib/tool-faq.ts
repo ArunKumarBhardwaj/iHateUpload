@@ -2042,6 +2042,38 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Each file can contain up to 500,000 cells across 16,384 columns. Excel limits each cell to 32,767 characters.",
     },
   ],
+  "yaml-to-json": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. It is converted in your browser, so secrets in a config never leave your device.",
+    },
+    {
+      q: "Are anchors and merge keys handled?",
+      a: "Yes. &anchors, *aliases and <<: merge keys are filled in, so the JSON holds the full values.",
+    },
+    {
+      q: "What about files with several documents?",
+      a: "Documents split by --- become one JSON list, in order.",
+    },
+    {
+      q: "Do dates and versions change?",
+      a: "No. 2024-01-01 stays the text 2024-01-01. A version written as 1.10 is a number in YAML, so it becomes 1.1: put it in quotes in the YAML to keep it as text.",
+    },
+  ],
+  "json-to-yaml": [
+    {
+      q: "Is my file uploaded?",
+      a: "No. It is converted in your browser.",
+    },
+    {
+      q: "Why are some words in quotes?",
+      a: "Older YAML readers turn yes, no, on, off and dates into true, false or a date. Quoting them keeps them as the text your JSON had, in every reader.",
+    },
+    {
+      q: "Are long lines folded?",
+      a: "No. Every value stays on one line, so nothing changes when it is read back.",
+    },
+  ],
   "srt-to-vtt": [
     {
       q: "Are my subtitles uploaded?",
