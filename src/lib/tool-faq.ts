@@ -2432,6 +2432,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "The video has only the pictures that were filmed, so they are each shown for longer.",
     },
   ],
+  "audio-to-video": [
+    {
+      q: "Are my song and picture uploaded?",
+      a: "No. The video is made in your browser and nothing leaves your device.",
+    },
+    {
+      q: "Do I need a picture?",
+      a: "No. Without one, the song's own cover art is used. If it has none, the title and artist are shown on a dark background.",
+    },
+    {
+      q: "Which shape should I pick?",
+      a: "Wide 16:9 for YouTube, Tall 9:16 for Reels, Shorts and WhatsApp Status, Square for Instagram posts. A picture of another shape sits on a blurred copy of itself, so there are no black bars.",
+    },
+    {
+      q: "Does the sound lose quality?",
+      a: "It is saved as AAC at a high bitrate, the sound format YouTube and phones expect. Firefox has no AAC encoder, so there it is saved as Opus, which also plays inside MP4.",
+    },
+  ],
   "gif-to-mp4": [
     {
       q: "Is my GIF uploaded?",

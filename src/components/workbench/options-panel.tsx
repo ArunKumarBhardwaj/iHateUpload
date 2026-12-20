@@ -369,6 +369,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Rows are cut from the file as they are, so quotes and separators stay exactly the same.";
     case "merge-csv":
       return "Files are stacked in list order. Columns with the same name line up, even in a different order.";
+    case "audio-video":
+      return "Add one sound and one picture. With no picture, the song's own cover art is used.";
     case "checksum":
       return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
@@ -490,6 +492,22 @@ export function OptionsPanel({
 
     case "split-csv":
       return <SplitCsvPanel options={options} onOptions={onOptions} disabled={disabled} />;
+
+    case "audio-video":
+      return (
+        <Choice
+          label="Video shape"
+          value={options.shape}
+          items={[
+            ["picture", "Same as the picture"],
+            ["wide", "Wide 16:9"],
+            ["square", "Square"],
+            ["tall", "Tall 9:16"],
+          ]}
+          disabled={disabled}
+          onPick={(shape) => onOptions({ ...options, shape })}
+        />
+      );
 
     case "merge-csv":
       return (

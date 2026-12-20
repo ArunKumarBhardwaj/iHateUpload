@@ -1,3 +1,4 @@
+import type { VideoShape } from "@/lib/media-tools/audio-video-plan";
 import { markupReady, type MarkupOptions } from "@/lib/markup/model";
 import { TIFF_DEFAULTS, type TiffOptions } from "@/lib/tiff/settings";
 import { batesReady } from "@/lib/bates";
@@ -441,7 +442,8 @@ export type ToolOptions =
   | { kind: "palette"; count: 4 | 6 | 8 | 10 }
   | { kind: "trace"; colours: "bw" | 4 | 8 | 16 }
   | { kind: "split-csv"; rows: number }
-  | { kind: "merge-csv"; fileColumn: boolean };
+  | { kind: "merge-csv"; fileColumn: boolean }
+  | { kind: "audio-video"; shape: VideoShape };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1147,6 +1149,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "split-csv", rows: 1000 };
     case "merge-csv":
       return { kind: "merge-csv", fileColumn: false };
+    case "audio-video":
+      return { kind: "audio-video", shape: "picture" };
   }
 }
 
@@ -1163,6 +1167,7 @@ export function optionsReady(
     case "split-csv":
       return Number.isInteger(options.rows) && options.rows >= 1;
     case "merge-csv":
+    case "audio-video":
       return true;
     case "compress":
       return (

@@ -104,6 +104,7 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "extract-rar": ["merge-pdf", "compress-pdf", "compress-image", "image-to-pdf"],
   "extract-zip": ["merge-pdf", "compress-pdf", "compress-image", "image-to-pdf"],
   "decrypt-file": ["compress-pdf", "compress-image"],
+  "audio-to-video": ["compress-video", "trim-video", "merge-video"],
   "gif-to-mp4": ["compress-video", "trim-video", "change-video-speed"],
   "trim-video": ["compress-video", "video-to-gif", "mute-video", "video-to-mp3"],
   "compress-video": ["trim-video", "mute-video"],

@@ -87,6 +87,7 @@ const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
   "sign-pdf": ["signature-generator"],
   "gif-to-mp4": ["video-to-gif", "compress-video", "trim-video", "make-gif"],
   "video-to-gif": ["gif-to-mp4"],
+  "audio-to-video": ["video-to-mp3", "trim-audio", "compress-video", "merge-video"],
 };
 
 /** Tools for the same kind of file, the ones in the same group first. */

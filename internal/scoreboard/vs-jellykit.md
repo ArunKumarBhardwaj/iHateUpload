@@ -61,6 +61,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Split CSV | Parts of N rows, header on each | Rows cut from the original text: quotes, separators, BOM and CRLF untouched; stops at 1,000 parts and says how many rows to pick | ❔ |
 | Merge CSV | Several CSVs into one | Columns lined up by header name (any order or case), blanks for missing columns, optional file-name column, mixed separators, Excel-ready UTF-8; a file with no shared column is flagged | ❔ |
 | GIF to MP4 | GIF in, H.264 MP4 out | Own GIF reader (partial frames, transparency, all disposal modes, interlacing), each frame keeps its own delay as browsers play it; tiny GIFs enlarged by whole steps so pixels stay sharp | ❔ |
+| Audio to Video | Sound plus a picture into MP4 | Uses the song's own cover art when no picture is added, else a title card; wide, square, tall or the picture's shape, with a blurred fill instead of bars; 3-minute song made in 2.5 s in Chromium | ❔ |
 | Black & White Image | Grey, two-tone or dots | Grey, automatic two-tone level (Otsu) or a manual one, Floyd-Steinberg dots; live preview; keeps size, file type and transparency | ❔ |
 
 ## Gaps left

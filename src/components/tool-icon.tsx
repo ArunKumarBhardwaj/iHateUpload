@@ -561,6 +561,7 @@ const ART: Record<ToolId, ReactNode> = {
   "rotate-video": on(<g transform="rotate(-11 47 41)"><FilmStrip y={13} play={0.28} /></g>, "orange", RotateCw),
   "change-video-speed": on(<FilmStrip y={13} play={0.28} />, "green", Gauge),
   "video-to-gif": on(<FilmStrip y={13} play={0.28} />, "pink", "GIF"),
+  "audio-to-video": <><Disc x={36} y={40} r={27} /><FilmStrip x={36} y={40} w={52} h={40} play={0.4} /></>,
   "gif-to-mp4": imageTo("GIF", "pink", "MP4", "violet"),
   "video-to-images": <><FilmStrip y={13} play={0.28} /><Picture x={38} y={42} w={48} h={40} turn={5} /></>,
 

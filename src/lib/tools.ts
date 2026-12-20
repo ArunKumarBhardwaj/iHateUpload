@@ -150,6 +150,7 @@ export type ToolId =
   | "split-csv"
   | "merge-csv"
   | "gif-to-mp4"
+  | "audio-to-video"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -284,7 +285,8 @@ export type ToolDefinition = {
     | "palette"
     | "trace"
     | "split-csv"
-    | "merge-csv";
+    | "merge-csv"
+    | "audio-video";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -4031,6 +4033,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "none",
+  },
+  {
+    id: "audio-to-video",
+    slug: "audio-to-video",
+    title: "Audio to Video",
+    shortTitle: "MP3 → MP4",
+    description:
+      "Turn a song or voice recording and a picture into an MP4 video for YouTube, WhatsApp or Instagram.",
+    accept: `${SOUND},${ANY_PHOTO}`,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Make video",
+    seoTitle: "MP3 to MP4 Converter Free — Add a Picture to Audio, No Upload",
+    seoDescription:
+      "Make a video from an MP3 and a picture in your browser. Uses the song's cover art if you add no picture. Wide, square or tall for YouTube, Instagram and WhatsApp. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a song or recording, and a picture if you like.",
+      "Pick the video's shape.",
+      "Click Make video and download the MP4.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "audio-video",
   },
   {
     id: "video-to-gif",
