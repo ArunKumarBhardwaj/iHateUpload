@@ -19,6 +19,7 @@ import {
   joinPictures,
   newCanvas,
   roundCorners,
+  blackAndWhite,
   stampText,
 } from "./effects";
 import { gifWriter } from "./gif";
@@ -363,4 +364,9 @@ export async function processGif(files: FileItem[], onProgress: ProgressFn, opti
   return [
     { ...result(files[0], "animation.gif", blob, `${files.length} frames, ${size.width} × ${size.height}, ${seconds} s.`), originalSize: total },
   ];
+}
+
+export function processBlackWhiteImage(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {
+  const o = expect(options, "image-mono");
+  return redraw(files, onProgress, { gray: "grey", bw: "black-white", dither: "dots" }[o.style], null, (c) => blackAndWhite(c, o));
 }

@@ -99,6 +99,7 @@ export const WORKFLOW_TOOLS: readonly WorkflowToolInfo[] = [
   img("watermark-image"),
   img("social-image"),
   img("round-image"),
+  img("black-white-image"),
   img("remove-white-background"),
   img("split-image", { fanOut: true }),
   img("join-images", { scope: "together" }),

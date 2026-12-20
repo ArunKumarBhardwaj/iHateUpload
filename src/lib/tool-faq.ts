@@ -1516,6 +1516,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "The corners are see-through, and JPG cannot store that.",
     },
   ],
+  "black-white-image": [
+    {
+      q: "Is my photo uploaded?",
+      a: "No. It is changed in your browser and never leaves your device.",
+    },
+    {
+      q: "What is the difference between the three looks?",
+      a: "Grey keeps every shade, like a black and white photo. Black and white uses only pure black and pure white, good for scans, signatures and stencils. Dots also uses only black and white, but spreads dots to keep the shading, like a newspaper print.",
+    },
+    {
+      q: "How is the black and white level chosen?",
+      a: "By default it is picked from each picture, at the point that best separates dark from light. Turn that off to set it yourself.",
+    },
+    {
+      q: "Does it change the size or format?",
+      a: "No. Each picture keeps its size and file type, and see-through areas stay see-through.",
+    },
+  ],
   "social-image": [
     {
       q: "Is my photo uploaded?",

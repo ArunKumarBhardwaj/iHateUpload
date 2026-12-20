@@ -93,6 +93,14 @@ export type ImageToolOptions =
       trim: boolean;
     }
   | {
+      kind: "image-mono";
+      style: "gray" | "bw" | "dither";
+      /** Two-tone only: pick the cut from each picture. */
+      auto: boolean;
+      /** Two-tone cut when auto is off, 1-99 percent of full brightness. */
+      level: number;
+    }
+  | {
       kind: "image-round";
       shape: "circle" | "rounded";
       /** Percent of the shorter side, up to 50. */
@@ -155,6 +163,7 @@ export const IMAGE_DEFAULTS: { [K in Kind]: Extract<ImageToolOptions, { kind: K 
     trim: false,
   },
   "image-round": { kind: "image-round", shape: "circle", radius: 12 },
+  "image-mono": { kind: "image-mono", style: "gray", auto: true, level: 50 },
   gif: { kind: "gif", delayMs: 500, width: 480, loop: true, fit: "fit" },
   social: { kind: "social", size: "ig-square", fit: "fill", background: "blur" },
 };
@@ -195,6 +204,8 @@ export function imageOptionsReady(o: ImageToolOptions): boolean {
       return within(o.tolerance, 0, 100);
     case "image-round":
       return within(o.radius, 0, 50);
+    case "image-mono":
+      return o.style !== "bw" || o.auto || within(o.level, 1, 99);
     case "gif":
       return within(o.delayMs, 20, 60000) && whole(o.width, 16, 1920);
     case "image-pdf":
@@ -229,6 +240,8 @@ export function imageOptionsHint(o: ImageToolOptions): string {
       return "Works on plain backgrounds: logos, signatures, product shots on white. It does not cut people out of photos.";
     case "image-round":
       return "The corners become see-through, so the result is a PNG.";
+    case "image-mono":
+      return "Each picture keeps its size and file type. See-through areas stay see-through.";
     case "gif":
       return "Each picture is one frame, in list order. GIFs hold 256 colours per frame, so photos lose some shades.";
     case "social":

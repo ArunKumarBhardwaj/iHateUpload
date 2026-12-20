@@ -1118,6 +1118,7 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
     case "photo-editor":
     case "screenshot-studio":
     case "image-round":
+    case "image-mono":
     case "gif":
     case "social":
       return IMAGE_DEFAULTS[ui];
@@ -1196,6 +1197,7 @@ export function optionsReady(
     case "photo-editor":
     case "screenshot-studio":
     case "image-round":
+    case "image-mono":
     case "gif":
     case "social":
       return imageOptionsReady(options);

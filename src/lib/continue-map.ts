@@ -86,6 +86,7 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "join-images": ["compress-image", "resize-image", "image-to-pdf"],
   "split-image": ["compress-image", "make-gif"],
   "remove-white-background": ["crop-image", "favicon-generator", "png-to-webp"],
+  "black-white-image": ["compress-image", "image-to-pdf"],
   "round-image": ["resize-image", "png-to-webp"],
   "social-image": ["compress-image", "watermark-image"],
   "convert-image": ["compress-image", "resize-image", "image-to-pdf"],

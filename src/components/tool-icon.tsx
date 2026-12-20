@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   Archive,
+  Contrast,
   ArrowDownUp,
   ArrowUpRight,
   Barcode,
@@ -421,6 +422,13 @@ const ART: Record<ToolId, ReactNode> = {
   "png-to-webp": imageTo("PNG", "teal", "WEBP", "violet"),
   "avif-to-jpg": imageTo("AVIF", "pink", "JPG", "yellow"),
   "svg-to-png": imageTo("SVG", "orange", "PNG", "teal"),
+  "black-white-image": on(
+    <g style={{ filter: "grayscale(1)" }}>
+      <Picture x={11} y={16} w={62} h={50} turn={-4} />
+    </g>,
+    "dark",
+    Contrast,
+  ),
   "image-to-svg": imageTo("PNG", "teal", "SVG", "orange"),
   "make-gif": on(<><Picture x={26} y={9} w={50} h={40} /><Picture x={18} y={16} w={50} h={40} /><Picture x={10} y={23} w={50} h={40} /></>, "pink", "GIF"),
   "favicon-generator": (

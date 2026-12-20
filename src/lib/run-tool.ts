@@ -267,6 +267,8 @@ export async function runTool(
       return import("@/lib/image-tools/process").then((m) => m.processPhotoEditor(files, onProgress, options));
     case "screenshot-studio":
       return import("@/lib/image-tools/process").then((m) => m.processScreenshot(files, onProgress, options));
+    case "black-white-image":
+      return import("@/lib/image-tools/process").then((m) => m.processBlackWhiteImage(files, onProgress, options));
     case "round-image":
       return import("@/lib/image-tools/process").then((m) => m.processRoundImage(files, onProgress, options));
     case "social-image":

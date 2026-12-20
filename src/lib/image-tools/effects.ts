@@ -6,6 +6,7 @@ import { drawLayers } from "./layers";
 import { adjustPhoto, frameLayout, photoCrop } from "./studio";
 import { SOCIAL_SIZES, placeInFrame, planJoin } from "./layout";
 import { cutColour, edgeColour, hexToRgb, mosaicGrid, visibleBox } from "./pixels";
+import { toMono } from "./mono";
 import type { ImageToolOptions } from "./settings";
 import { clampCanvasSize, currentCanvasLimits } from "@/lib/pdf-image";
 
@@ -189,6 +190,15 @@ export function cutBackground(source: HTMLCanvasElement, o: Options<"image-cutou
   trimmed.ctx.drawImage(canvas, -box.x, -box.y);
   freeCanvas(canvas);
   return trimmed.canvas;
+}
+
+export function blackAndWhite(source: HTMLCanvasElement, o: Options<"image-mono">) {
+  const { canvas, ctx } = copyOf(source);
+  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const level = o.auto ? null : Math.round((o.level / 100) * 255);
+  toMono(image.data, canvas.width, canvas.height, o.style, level);
+  ctx.putImageData(image, 0, 0);
+  return canvas;
 }
 
 export function roundCorners(source: HTMLCanvasElement, o: Options<"image-round">) {

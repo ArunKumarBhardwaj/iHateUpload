@@ -480,6 +480,41 @@ export function ImageToolsPanel({
         </div>
       );
 
+    case "image-mono":
+      return (
+        <div className="space-y-4">
+          <Choice
+            label="Look"
+            value={o.style}
+            items={[
+              ["gray", "Grey"],
+              ["bw", "Black and white"],
+              ["dither", "Dots"],
+            ]}
+            disabled={disabled}
+            onPick={(style) => onOptions({ ...o, style })}
+          />
+          {o.style === "bw" ? (
+            <>
+              <CheckRow
+                label="Pick the level for me"
+                note="Splits dark from light for each picture."
+                checked={o.auto}
+                disabled={disabled}
+                onChange={(auto) => onOptions({ ...o, auto })}
+              />
+              {o.auto ? null : (
+                <Slider label="Darkness" value={o.level} min={1} max={99} disabled={disabled} onChange={(level) => onOptions({ ...o, level })} />
+              )}
+            </>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              {o.style === "gray" ? "Every shade is kept, like a black and white photo." : "Only black and white dots, spread to keep the shading."}
+            </p>
+          )}
+        </div>
+      );
+
     case "gif":
       return (
         <div className="space-y-4">

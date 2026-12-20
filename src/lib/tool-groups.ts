@@ -89,6 +89,7 @@ export const TOOL_GROUPS: {
       "join-images",
       "split-image",
       "round-image",
+      "black-white-image",
       "read-qr-code",
       "read-barcode",
       "image-palette",

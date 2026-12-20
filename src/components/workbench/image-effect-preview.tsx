@@ -14,6 +14,7 @@ import {
   joinPictures,
   newCanvas,
   roundCorners,
+  blackAndWhite,
   stampText,
 } from "@/lib/image-tools/effects";
 import { SOCIAL_SIZES, placeInFrame, planTiles } from "@/lib/image-tools/layout";
@@ -33,6 +34,7 @@ export type PreviewedOptions = Extract<
       | "photo-editor"
       | "screenshot-studio"
       | "image-round"
+      | "image-mono"
       | "social"
       | "image-split"
       | "image-join"
@@ -41,7 +43,7 @@ export type PreviewedOptions = Extract<
 >;
 
 export function hasImagePreview(options: { kind: string }): options is PreviewedOptions {
-  return ["photo-editor", "screenshot-studio", "image-watermark", "image-cutout", "image-round", "social", "image-split", "image-join", "gif"].includes(
+  return ["photo-editor", "screenshot-studio", "image-watermark", "image-cutout", "image-round", "image-mono", "social", "image-split", "image-join", "gif"].includes(
     options.kind,
   );
 }
@@ -101,6 +103,8 @@ function render(o: PreviewedOptions, sources: Sources, frame: number): HTMLCanva
       return frameScreenshot(first, o, EDGE);
     case "image-round":
       return roundCorners(first, o);
+    case "image-mono":
+      return blackAndWhite(first, o);
     case "social": {
       const size = SOCIAL_SIZES.find((s) => s.id === o.size) ?? SOCIAL_SIZES[0];
       return fitToSocial(first, o, Math.min(1, EDGE / Math.max(size.width, size.height)));

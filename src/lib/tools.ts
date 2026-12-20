@@ -155,6 +155,7 @@ export type ToolId =
   | "read-barcode"
   | "image-palette"
   | "image-to-svg"
+  | "black-white-image"
   | "trim-video"
   | "compress-video"
   | "convert-video"
@@ -264,6 +265,7 @@ export type ToolDefinition = {
     | "photo-editor"
     | "screenshot-studio"
     | "image-round"
+    | "image-mono"
     | "gif"
     | "social"
     | "delete-pages"
@@ -3386,6 +3388,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "trace",
+  },
+  {
+    id: "black-white-image",
+    slug: "black-white-image",
+    title: "Black & White Image",
+    shortTitle: "Grey or two-tone",
+    description:
+      "Turn a colour photo into black and white: soft greys, pure two-tone, or a dotted print look.",
+    accept: ANY_PHOTO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Make black & white",
+    seoTitle: "Black and White Image Converter Free — Grayscale Photo, No Upload",
+    seoDescription:
+      "Convert a photo to black and white or grayscale online free. Choose soft greys, pure black and white, or dots. Runs in your browser, nothing is uploaded.",
+    seoHowTo: [
+      "Add your pictures.",
+      "Pick grey, black and white, or dots.",
+      "Click Make black & white and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-mono",
   },
   {
     id: "read-barcode",

@@ -439,6 +439,7 @@ export function OptionsPanel({
     case "photo-editor":
     case "screenshot-studio":
     case "image-round":
+    case "image-mono":
     case "gif":
     case "social":
       return <ImageToolsPanel options={options} onOptions={onOptions} disabled={disabled} />;
