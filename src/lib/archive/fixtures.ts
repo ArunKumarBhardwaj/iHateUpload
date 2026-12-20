@@ -83,3 +83,69 @@ export function sevenZip(entries: Entry[]): Uint8Array {
     .u8(0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c, 0x00, 0x04)
     .u32(crc32(start)).raw(start).raw(packed.bytes).raw(header).bytes;
 }
+
+/**
+ * RAR 5, stored and locked with a password the way WinRAR does it: AES-256-CBC with a key from
+ * PBKDF2-HMAC-SHA256, plus the 12-byte password check. `lockNames` also encrypts every header
+ * (WinRAR's "Encrypt file names"). Follows the RAR 5.0 archive format notes on rarlab.com.
+ */
+export async function rar5Locked(entries: Entry[], password: string, lockNames = false): Promise<Uint8Array> {
+  const { createCipheriv, createHash, pbkdf2Sync, randomBytes } = await import("node:crypto");
+  const LG2 = 15;
+  const salt = randomBytes(16);
+  const pw = Buffer.from(password, "utf8");
+  const key = pbkdf2Sync(pw, salt, 2 ** LG2, 32, "sha256");
+  const v2 = pbkdf2Sync(pw, salt, 2 ** LG2 + 32, 32, "sha256");
+  const check = new Uint8Array(8);
+  for (let i = 0; i < 32; i++) check[i % 8] ^= v2[i];
+  const checkSum = createHash("sha256").update(check).digest().subarray(0, 4);
+  const aes = (data: Uint8Array, iv: Uint8Array) => {
+    const padded = new Uint8Array(Math.ceil(data.length / 16) * 16);
+    padded.set(data);
+    const c = createCipheriv("aes-256-cbc", key, iv).setAutoPadding(false);
+    return new Uint8Array(Buffer.concat([c.update(padded), c.final()]));
+  };
+
+  const vint = (n: number) => {
+    const out: number[] = [];
+    do {
+      out.push((n & 0x7f) | (n >= 0x80 ? 0x80 : 0));
+      n = Math.floor(n / 0x80);
+    } while (n > 0);
+    return out;
+  };
+  /** CRC32, header size, then the body (type onward); data, when there is any, follows it. */
+  const header = (body: number[]) => {
+    const sized = [...vint(body.length), ...body];
+    return new Bytes().u32(crc32(Uint8Array.from(sized))).u8(...sized).bytes;
+  };
+  const out = new Bytes().u8(0x52, 0x61, 0x72, 0x21, 0x1a, 0x07, 0x01, 0x00);
+  const put = (h: Uint8Array) => {
+    if (!lockNames) return out.raw(h);
+    const iv = randomBytes(16);
+    return out.raw(iv).raw(aes(h, iv));
+  };
+  if (lockNames) {
+    // Archive encryption header: version 0 (AES-256), flag 1 (password check present).
+    out.raw(header([4, 0, 0, 1, LG2, ...salt, ...check, ...checkSum]));
+  }
+  put(header([1, 0, 0]));
+  for (const { path, data } of entries) {
+    const iv = randomBytes(16);
+    const packed = aes(data, iv);
+    const crypt = [0x01, 0, 0x01, LG2, ...salt, ...iv, ...check, ...checkSum];
+    const extra = [...vint(crypt.length), ...crypt];
+    const name = utf8(path);
+    // Flags: extra area and data area. File flags 0x4: CRC32 present. Method 0 (store), Unix host.
+    const body = [
+      2, 0x03, ...vint(extra.length), ...vint(packed.length),
+      0x04, ...vint(data.length), ...vint(0o644),
+      ...new Bytes().u32(crc32(data)).bytes,
+      0, 1, ...vint(name.length), ...name, ...extra,
+    ];
+    put(header(body));
+    out.raw(packed);
+  }
+  put(header([5, 0, 0]));
+  return out.bytes;
+}

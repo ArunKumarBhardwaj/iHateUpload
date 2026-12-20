@@ -8,12 +8,14 @@ export const TESSDATA_VERSION = "4.0.0_best_int";
 export const PDFJS_VERSION = "6.2.108";
 export const ZXING_VERSION = "3.1.9";
 export const LIBARCHIVE_VERSION = "2.0.2";
+export const SEVEN_ZIP_VERSION = "1.2.0";
 
 export const TESSERACT_DIR = `/tesseract/${TESSERACT_VERSION}`;
 export const TESSDATA_DIR = `/tessdata/${TESSDATA_VERSION}`;
 export const PDFJS_DIR = `/pdfjs/${PDFJS_VERSION}`;
 export const ZXING_DIR = `/zxing/${ZXING_VERSION}`;
 export const ARCHIVE_DIR = `/libarchive/${LIBARCHIVE_VERSION}`;
+export const SEVEN_ZIP_DIR = `/7z-wasm/${SEVEN_ZIP_VERSION}`;
 
 /** Every language a tool offers: OCR_LANGUAGES and SCAN_LANGUAGES together. */
 export const TESSDATA_LANGUAGES = [
@@ -22,4 +24,4 @@ export const TESSDATA_LANGUAGES = [
 ] as const;
 
 /** Version-pinned paths the service worker may serve from cache before the network. */
-export const VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing|libarchive)\//;
+export const VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing|libarchive|7z-wasm)\//;

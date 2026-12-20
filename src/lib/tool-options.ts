@@ -135,6 +135,8 @@ export type ToolOptions =
   | { kind: "none" }
   | ({ kind: "convert-doc" } & DocConvertOptions)
   | { kind: "password"; password: string }
+  /** Extract ZIP and Extract RAR: empty unless the archive is locked. */
+  | { kind: "archive-password"; password: string }
   | { kind: "password-confirm"; password: string }
   | {
       kind: "protect";
@@ -848,6 +850,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "convert-doc", ...defaultDocOptions("pptx") };
     case "password":
       return { kind: "password", password: "" };
+    case "archive-password":
+      return { kind: "archive-password", password: "" };
     case "password-confirm":
       return { kind: "password-confirm", password: "" };
     case "rotate":
@@ -1162,6 +1166,7 @@ export function optionsReady(
           options.targetKb <= PDF_TARGET_KB_MAX)
       );
     case "none":
+    case "archive-password":
     case "convert-doc":
     case "crop":
     case "ocr":

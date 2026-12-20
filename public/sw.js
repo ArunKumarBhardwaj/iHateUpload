@@ -5,12 +5,14 @@
   var PDFJS_VERSION = "6.2.108";
   var ZXING_VERSION = "3.1.9";
   var LIBARCHIVE_VERSION = "2.0.2";
+  var SEVEN_ZIP_VERSION = "1.2.0";
   var TESSERACT_DIR = `/tesseract/${TESSERACT_VERSION}`;
   var TESSDATA_DIR = `/tessdata/${TESSDATA_VERSION}`;
   var PDFJS_DIR = `/pdfjs/${PDFJS_VERSION}`;
   var ZXING_DIR = `/zxing/${ZXING_VERSION}`;
   var ARCHIVE_DIR = `/libarchive/${LIBARCHIVE_VERSION}`;
-  var VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing|libarchive)\//;
+  var SEVEN_ZIP_DIR = `/7z-wasm/${SEVEN_ZIP_VERSION}`;
+  var VERSIONED_ASSET = /^\/(?:tesseract|tessdata|pdfjs|zxing|libarchive|7z-wasm)\//;
 
   // src/lib/offline/needs.ts
   var NEEDS_META = "offline-needs";
@@ -26,6 +28,7 @@
     ],
     barcode: [`${ZXING_DIR}/zxing_reader.wasm`],
     archive: [`${ARCHIVE_DIR}/worker-bundle.js`, `${ARCHIVE_DIR}/libarchive.wasm`],
+    "7z": [`${SEVEN_ZIP_DIR}/7zz.es6.js`, `${SEVEN_ZIP_DIR}/7zz.wasm`],
     compress: ["harfbuzz-subset", "mozjpeg_dec", "mozjpeg_enc", "squoosh_resize_bg"].map((name) => `/codecs/${name}.wasm`),
     documents: [
       ...["LiberationSans", "Carlito", "Caladea", "DejaVuCurrency"].flatMap(styles),

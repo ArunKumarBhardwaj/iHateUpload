@@ -1951,7 +1951,7 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "Can it open ZIPs with a password?",
-      a: "No. It tells you when a ZIP is locked. For RAR and 7z files, use Extract RAR & 7Z.",
+      a: "Yes. Type the password in Password before you open it. Both the old ZIP lock and AES-256 work, and the password never leaves the tab.",
     },
     {
       q: "Are folders kept?",
@@ -1961,7 +1961,7 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
   "extract-rar": [
     {
       q: "Is my archive uploaded?",
-      a: "No. It is opened in your browser with libarchive, the same open-source library many file managers use.",
+      a: "No. It is opened in your browser with libarchive, the same open-source library many file managers use. Locked archives are opened with 7-Zip, also in your browser.",
     },
     {
       q: "Which formats does it open?",
@@ -1969,7 +1969,7 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
     },
     {
       q: "Can it open archives with a password?",
-      a: "Not yet. It tells you when an archive is locked instead of giving you broken files.",
+      a: "Yes. Type the password in Password, then open the archive. RAR, RAR 5 and 7z work, also when the file names are hidden. The password never leaves the tab.",
     },
     {
       q: "Can it open split archives like part1.rar?",

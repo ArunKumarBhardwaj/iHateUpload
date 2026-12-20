@@ -207,6 +207,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return `Nothing to set up. Press ${actionLabel} and the work runs right here in this tab.`;
     case "password":
       return "Type the password the file was locked with. It never leaves the tab.";
+    case "archive-password":
+      return `Most archives need nothing here. Press ${actionLabel}. If one is locked, type its password first. It never leaves the tab.`;
     case "password-confirm":
       return "Choose a password. To open the file again, come back to Decrypt a File here and type it. It cannot be recovered.";
     case "protect":
@@ -410,6 +412,19 @@ export function OptionsPanel({
 
     case "convert-doc":
       return <ConvertOptions options={options} onOptions={onOptions} disabled={disabled} files={files} />;
+
+    case "archive-password":
+      return (
+        <PasswordField
+          id="archive-password"
+          label="Password"
+          value={options.password}
+          onChange={(password) => onOptions({ kind: "archive-password", password })}
+          disabled={disabled}
+          placeholder="Only if the archive is locked"
+          autoComplete="off"
+        />
+      );
 
     case "password":
       return (

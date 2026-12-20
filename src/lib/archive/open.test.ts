@@ -1,8 +1,35 @@
 import { describe, expect, test } from "bun:test";
+import SevenZip from "7z-wasm";
 import { Archive } from "libarchive.js/dist/libarchive-node.mjs";
 
-import { crc32, rar4, sevenZip } from "./fixtures";
-import { ArchiveError, openArchive } from "./open";
+import { openZip, ZIP_LOCKED } from "@/lib/file-tools/zip";
+
+import { crc32, rar4, rar5Locked, sevenZip } from "./fixtures";
+import { ArchiveError, openArchive, type OpenLocked } from "./open";
+import { extractWithSevenZip } from "./seven";
+
+/** The same 7-Zip and the same steps as the browser worker, with the file copied in instead of mounted. */
+const nodeSevenZip: OpenLocked = async (file, password, limit) => {
+  const log: string[] = [];
+  const z = await SevenZip({ print: (l: string) => log.push(l), printErr: (l: string) => log.push(l) });
+  z.FS.mkdir("/in");
+  z.FS.writeFile(`/in/${file.name}`, new Uint8Array(await file.arrayBuffer()));
+  return extractWithSevenZip(z, log, `/in/${file.name}`, "/out", password, limit);
+};
+
+/** Builds a locked archive with 7-Zip itself; `-mhe=on` also hides the file names. */
+async function lockedWith7z(name: string, files: { path: string; data: Uint8Array }[], password: string, flags: string[]) {
+  const z = await SevenZip({ print: () => {}, printErr: () => {} });
+  for (const f of files) {
+    const dirs = f.path.split("/").slice(0, -1);
+    dirs.forEach((_, i) => z.FS.analyzePath(`/src/${dirs.slice(0, i + 1).join("/")}`).exists || z.FS.mkdirTree(`/src/${dirs.slice(0, i + 1).join("/")}`));
+    z.FS.mkdirTree("/src");
+    z.FS.writeFile(`/src/${f.path}`, f.data);
+  }
+  z.FS.chdir("/src");
+  expect(z.callMain(["a", `/${name}`, ".", `-p${password}`, "-y", ...flags])).toBe(0);
+  return z.FS.readFile(`/${name}`);
+}
 
 const enc = new TextEncoder();
 const entries = [
@@ -10,7 +37,9 @@ const entries = [
   { path: "Report/images/chart.bin", data: new Uint8Array(4096).map((_, i) => i % 251) },
   { path: "readme.md", data: enc.encode("# Hello, Zoë") },
 ];
-const opened = (bytes: Uint8Array, name: string, limit?: number) => openArchive(Archive, new File([bytes as BlobPart], name), limit);
+const opened = (bytes: Uint8Array, name: string, limit?: number, password?: string) =>
+  openArchive(Archive, new File([bytes as BlobPart], name), { limit, password, openLocked: nodeSevenZip });
+const reason = (p: Promise<unknown>) => p.then(() => "opened", (e: unknown) => (e instanceof ArchiveError ? e.reason : String(e)));
 const asText = (files: { name: string; data: Uint8Array }[]) =>
   files.map((f) => ({ name: f.name, crc: crc32(f.data), size: f.data.length })).sort((a, b) => a.name.localeCompare(b.name));
 const expected = asText(entries.map((e) => ({ name: e.path, data: e.data })));
@@ -65,4 +94,41 @@ test("a damaged archive with the right first bytes is refused, not crashed on", 
   const error = await opened(bytes, "broken.rar").catch((e: unknown) => e);
   expect(error).toBeInstanceOf(ArchiveError);
   expect(["unreadable", "empty"]).toContain((error as ArchiveError).reason);
+});
+
+describe("locked archives open with the right password and say which step failed", () => {
+  const PASSWORD = "pässwörd 7";
+  const locked: [string, string, () => Promise<Uint8Array>][] = [
+    ["RAR 5", "locked.rar", () => rar5Locked(entries, PASSWORD)],
+    ["RAR 5 with hidden names", "names.rar", () => rar5Locked(entries, PASSWORD, true)],
+    ["7z with hidden names", "locked.7z", () => lockedWith7z("locked.7z", entries, PASSWORD, ["-mhe=on"])],
+    ["7z", "plain-names.7z", () => lockedWith7z("plain-names.7z", entries, PASSWORD, [])],
+  ];
+  for (const [label, name, build] of locked) {
+    test(label, async () => {
+      const bytes = await build();
+      expect(await reason(opened(bytes, name))).toBe("password");
+      expect(await reason(opened(bytes, name, undefined, "wrong"))).toBe("wrong-password");
+      expect(await reason(opened(bytes, name, 10, PASSWORD))).toBe("too-big");
+      expect(asText(await opened(bytes, name, undefined, PASSWORD))).toEqual(expected);
+    }, 30000);
+  }
+
+  test("a password typed for an archive that has none does no harm", async () => {
+    expect(asText(await opened(rar4(entries), "pack.rar", undefined, "anything"))).toEqual(expected);
+  });
+});
+
+describe("Extract ZIP hands locked ZIPs to 7-Zip", () => {
+  for (const [label, method] of [["AES-256", "AES256"], ["ZipCrypto", "ZipCrypto"]] as const) {
+    test(label, async () => {
+      const zip = await lockedWith7z(`${method}.zip`, entries, "secret", [`-mem=${method}`]);
+      await expect(openZip(zip)).rejects.toThrow(ZIP_LOCKED);
+      const file = new File([zip as BlobPart], "locked.zip");
+      expect(await reason(nodeSevenZip(file, "nope", 1e9))).toBe("wrong-password");
+      const files = await nodeSevenZip(file, "secret", 1e9);
+      const read = await Promise.all(files.map(async (f) => ({ name: f.path, data: await f.bytes() })));
+      expect(asText(read)).toEqual(expected);
+    }, 30000);
+  }
 });

@@ -11,7 +11,7 @@ export type ArchiveModule = {
 
 export class ArchiveError extends Error {
   constructor(
-    readonly reason: "password" | "unreadable" | "too-big" | "empty",
+    readonly reason: "password" | "wrong-password" | "unreadable" | "too-big" | "empty",
     message: string,
   ) {
     super(message);
@@ -21,10 +21,19 @@ export class ArchiveError extends Error {
 /** Same cap as Extract ZIP: an archive can claim small and unpack huge. */
 export const MAX_UNPACKED = 2 * 1024 * 1024 * 1024;
 
+/** One file out of an archive, read only when it is wanted. */
+export type Unpacked = { path: string; size: number; bytes: () => Promise<Uint8Array> };
+
+/**
+ * The second reader, 7-Zip: it opens locked RAR, 7z and ZIP, and some archives libarchive cannot.
+ * `password` is null when the person typed none.
+ */
+export type OpenLocked = (file: File, password: string | null, limit: number) => Promise<Unpacked[]>;
+
 /** extractFiles gives folders as nested objects with File leaves; flatten to clean paths. */
-function flatten(node: unknown, prefix: string, out: { path: string; file: File }[]) {
+function flatten(node: unknown, prefix: string, out: Unpacked[]) {
   if (node instanceof File) {
-    out.push({ path: prefix, file: node });
+    out.push({ path: prefix, size: node.size, bytes: async () => new Uint8Array(await node.arrayBuffer()) });
     return;
   }
   if (node && typeof node === "object") {
@@ -59,36 +68,50 @@ export const SNIFF_BYTES = 0x9010;
 
 const unreadable = () => new ArchiveError("unreadable", "is not an archive this tool can open, or it is damaged");
 
+const locked = () => new ArchiveError("password", "is locked with a password. Type it in Password and try again");
+
+/**
+ * libarchive reads the archive unless a password was typed. A locked archive with no password is
+ * stopped there; anything libarchive cannot read, or finds no files in, gets a second try with 7-Zip.
+ */
 export async function openArchive(
   lib: ArchiveModule,
   file: File,
-  limit = MAX_UNPACKED,
+  { password = "", openLocked, limit = MAX_UNPACKED }: { password?: string; openLocked: OpenLocked; limit?: number },
 ): Promise<{ name: string; data: Uint8Array }[]> {
   if (!looksLikeArchive(new Uint8Array(await file.slice(0, SNIFF_BYTES).arrayBuffer()))) throw unreadable();
+  if (password) return unpack(await openLocked(file, password, limit), limit);
   let tree: unknown;
   let archive: Awaited<ReturnType<ArchiveModule["open"]>> | undefined;
+  let fallback = false;
   try {
     archive = await lib.open(file);
-    if (await archive.hasEncryptedData()) {
-      throw new ArchiveError("password", "has a password. Password-protected archives cannot be opened here yet");
-    }
+    if (await archive.hasEncryptedData()) throw locked();
     tree = await archive.extractFiles();
   } catch (error) {
-    throw error instanceof ArchiveError ? error : unreadable();
+    if (error instanceof ArchiveError) throw error;
+    fallback = true;
   } finally {
     // Each open starts a worker holding the whole archive; let it go once the files are out.
     await archive?.close?.().catch(() => {});
   }
-  const found: { path: string; file: File }[] = [];
+  const found: Unpacked[] = [];
   flatten(tree, "", found);
+  // libarchive skips the locked files of a RAR 5 without a word, so nothing found earns a second look too.
+  if (fallback || found.length === 0) return unpack(await openLocked(file, null, limit), limit);
+  return unpack(found, limit);
+}
+
+/** Clean paths, the size cap and the empty check, the same for both readers. */
+export async function unpack(found: Unpacked[], limit: number) {
   const files = found.map((f) => ({ ...f, path: safePath(f.path) })).filter((f) => f.path);
   if (files.length === 0) throw new ArchiveError("empty", "has no files in it, or it is damaged");
   let total = 0;
   const out: { name: string; data: Uint8Array }[] = [];
   for (const f of files) {
-    total += f.file.size;
+    total += f.size;
     if (total > limit) throw new ArchiveError("too-big", "unpacks to more than this tab can hold");
-    out.push({ name: f.path, data: new Uint8Array(await f.file.arrayBuffer()) });
+    out.push({ name: f.path, data: await f.bytes() });
   }
   return out;
 }

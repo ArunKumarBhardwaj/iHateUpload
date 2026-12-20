@@ -205,6 +205,7 @@ export type ToolDefinition = {
     | "epub-to-pdf"
     | "pptx-to-pdf"
     | "password"
+    | "archive-password"
     | "password-confirm"
     | "rotate"
     | "split"
@@ -3241,7 +3242,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Open ZIP",
     seoTitle: "Extract ZIP File Online Free — No Upload",
     seoDescription:
-      "Open a ZIP file in your browser and download the files you need. Nothing is uploaded.",
+      "Open a ZIP file in your browser and download the files you need, even a password-protected ZIP. Nothing is uploaded.",
     seoHowTo: [
       "Choose a ZIP.",
       "Click Open ZIP.",
@@ -3249,7 +3250,7 @@ export const TOOLS: ToolDefinition[] = [
     ],
     showInNav: true,
     kind: "file",
-    ui: "none",
+    ui: "archive-password",
   },
   {
     id: "extract-rar",
@@ -3264,7 +3265,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Open archive",
     seoTitle: "Extract RAR and 7Z Files Online Free — No Upload",
     seoDescription:
-      "Open RAR, 7z, TAR, GZ and ISO files in your browser and download what is inside. Nothing is uploaded.",
+      "Open RAR, 7z, TAR, GZ and ISO files in your browser and download what is inside, password-protected ones too. Nothing is uploaded.",
     seoHowTo: [
       "Choose a RAR, 7z, TAR or GZ file.",
       "Click Open archive.",
@@ -3272,7 +3273,7 @@ export const TOOLS: ToolDefinition[] = [
     ],
     showInNav: true,
     kind: "file",
-    ui: "none",
+    ui: "archive-password",
   },
   {
     id: "encrypt-file",

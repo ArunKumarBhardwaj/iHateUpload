@@ -309,9 +309,9 @@ export async function runTool(
     case "create-zip":
       return import("@/lib/file-tools/process").then((m) => m.processCreateZip(files, onProgress, options));
     case "extract-rar":
-      return import("@/lib/archive/process").then((m) => m.processExtractArchive(files, onProgress));
+      return import("@/lib/archive/process").then((m) => m.processExtractArchive(files, onProgress, options));
     case "extract-zip":
-      return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress));
+      return import("@/lib/file-tools/process").then((m) => m.processExtractZip(files, onProgress, options));
     case "merge-excel":
       return import("@/lib/data-convert/merge-excel").then(m => m.mergeExcel(files, onProgress));
     case "excel-to-csv":

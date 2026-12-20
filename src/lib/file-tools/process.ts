@@ -2,7 +2,7 @@
 import type { FileItem, ResultItem } from "@/lib/job";
 import type { ToolOptions } from "@/lib/tool-options";
 import { lockFile, unlockFile } from "./crypt";
-import { makeZip, openZip, safePath, uniqueName } from "./zip";
+import { JUNK, makeZip, MAX_UNPACKED, openZip, safePath, uniqueName, ZIP_LOCKED } from "./zip";
 
 type ProgressFn = (ratio: number) => void;
 
@@ -44,13 +44,20 @@ export async function processCreateZip(files: FileItem[], onProgress: ProgressFn
   ];
 }
 
-export async function processExtractZip(files: FileItem[], onProgress: ProgressFn) {
+export async function processExtractZip(files: FileItem[], onProgress: ProgressFn, options: ToolOptions) {
+  const password = options.kind === "archive-password" ? options.password : "";
   const taken = new Set<string>();
   const results: ResultItem[] = [];
   for (const [i, item] of files.entries()) {
     let opened;
     try {
-      opened = await openZip(await bytesOf(item), (r) => onProgress((i + r) / files.length));
+      opened = await openZip(await bytesOf(item), (r) => onProgress((i + r) / files.length)).catch(async (error: unknown) => {
+        if (!password || !(error instanceof Error) || error.message !== ZIP_LOCKED) throw error;
+        // JSZip cannot decrypt; 7-Zip opens both the old ZipCrypto and AES.
+        const [{ unpack }, { openWithSevenZip }] = await Promise.all([import("@/lib/archive/open"), import("@/lib/archive/seven-client")]);
+        const found = await openWithSevenZip(item.file, password, MAX_UNPACKED);
+        return unpack(found.filter((f) => !JUNK.test(f.path)), MAX_UNPACKED);
+      });
     } catch (error) {
       throw new Error(`${item.name} ${error instanceof Error ? error.message : "could not be opened"}.`);
     }

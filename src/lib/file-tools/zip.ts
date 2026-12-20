@@ -74,7 +74,10 @@ function unpack(entry: JSZip.JSZipObject, room: number): Promise<Uint8Array> {
   });
 }
 
-const JUNK = /(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$)/i;
+/** What openZip throws for a locked ZIP; Extract ZIP then hands it to 7-Zip if a password was typed. */
+export const ZIP_LOCKED = "is locked with a password. Type it in Password and try again";
+
+export const JUNK = /(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$)/i;
 
 export async function openZip(
   data: Uint8Array,
@@ -99,7 +102,7 @@ export async function openZip(
     archive = await JSZip.loadAsync(data);
   } catch (error) {
     const locked = error instanceof Error && /encrypt/i.test(error.message);
-    throw new Error(locked ? "has a password, which this tool cannot open" : "is not a ZIP, or it is damaged");
+    throw new Error(locked ? ZIP_LOCKED : "is not a ZIP, or it is damaged");
   }
   const entries = Object.values(archive.files).filter((e) => !e.dir && !JUNK.test(e.name));
   const taken = new Set<string>();
