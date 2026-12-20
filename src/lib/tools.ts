@@ -149,6 +149,7 @@ export type ToolId =
   | "json-to-yaml"
   | "split-csv"
   | "merge-csv"
+  | "gif-to-mp4"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -4007,6 +4008,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "media",
     ui: "video-speed",
+  },
+  {
+    id: "gif-to-mp4",
+    slug: "gif-to-mp4",
+    title: "GIF to MP4",
+    shortTitle: "GIF → MP4",
+    description:
+      "Turn an animated GIF into an MP4 video that is much smaller and plays everywhere.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Make MP4",
+    seoTitle: "GIF to MP4 Converter Free — No Upload, No Watermark",
+    seoDescription:
+      "Convert animated GIFs to MP4 in your browser for WhatsApp, Instagram and X. Every frame keeps its timing, and nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more GIFs.",
+      "Click Make MP4.",
+      "Download the videos.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
   },
   {
     id: "video-to-gif",

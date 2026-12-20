@@ -2432,6 +2432,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "The video has only the pictures that were filmed, so they are each shown for longer.",
     },
   ],
+  "gif-to-mp4": [
+    {
+      q: "Is my GIF uploaded?",
+      a: "No. It is turned into a video in your browser and never leaves your device.",
+    },
+    {
+      q: "Why make an MP4 from a GIF?",
+      a: "An MP4 is often ten times smaller, shows millions of colours instead of 256, and WhatsApp, Instagram and X take it as a normal video.",
+    },
+    {
+      q: "Does the MP4 loop?",
+      a: "MP4 has no loop setting of its own. X, Instagram and WhatsApp loop short clips by themselves, and video players have a repeat button.",
+    },
+    {
+      q: "What happens to see-through parts and tiny GIFs?",
+      a: "See-through parts become white, since video has no transparency. Small GIFs are enlarged by whole steps, so their pixels stay sharp, and big ones are scaled down to 1920 pixels.",
+    },
+  ],
   "video-to-gif": [
     {
       q: "Is my video uploaded?",

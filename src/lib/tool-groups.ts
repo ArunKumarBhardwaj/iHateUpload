@@ -201,6 +201,7 @@ export const TOOL_GROUPS: {
       "rotate-video",
       "change-video-speed",
       "video-to-gif",
+      "gif-to-mp4",
       "video-to-images",
       "srt-to-vtt",
       "vtt-to-srt",

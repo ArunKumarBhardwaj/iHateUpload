@@ -360,6 +360,8 @@ export async function runTool(
     case "convert-video":
     case "crop-video":
     case "resize-video":
+    case "gif-to-mp4":
+      return import("@/lib/gif/to-video").then((m) => m.processGifToMp4(files, onProgress));
     case "rotate-video":
     case "change-video-speed":
     case "video-to-gif":
