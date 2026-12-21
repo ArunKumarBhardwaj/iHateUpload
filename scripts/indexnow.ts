@@ -79,18 +79,28 @@ for (const url of urls) console.log(`  ${url}`);
 if (urls.length === 0 || flag("--dry")) process.exit(0);
 
 const origin = new URL(urls[0]);
+// Any one engine shares submissions with the others. Bing's own endpoint is tried second because its
+// error messages say more.
+const ENDPOINTS = ["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"];
+let failed = false;
 for (let i = 0; i < urls.length; i += 10000) {
-  const res = await fetch("https://api.indexnow.org/indexnow", {
-    method: "POST",
-    headers: { "content-type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: origin.host,
-      key: now.key,
-      keyLocation: `${origin.origin}/${now.key}.txt`,
-      urlList: urls.slice(i, i + 10000),
-    }),
+  const body = JSON.stringify({
+    host: origin.host,
+    key: now.key,
+    keyLocation: `${origin.origin}/${now.key}.txt`,
+    urlList: urls.slice(i, i + 10000),
   });
-  console.log(`IndexNow answered ${res.status} ${res.statusText}`);
-  // 200 and 202 are accepted; 422 means the URLs do not match the key's host, 403 that the key file was not found.
-  if (res.status !== 200 && res.status !== 202) process.exit(1);
+  let accepted = false;
+  for (const endpoint of ENDPOINTS) {
+    const res = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+    const said = (await res.text()).slice(0, 500);
+    console.log(`${endpoint} answered ${res.status} ${res.statusText}${said ? `: ${said}` : ""}`);
+    // 200 and 202 are accepted; 403 means the key file could not be checked, 422 that a URL is off the key's host.
+    if (res.status === 200 || res.status === 202) {
+      accepted = true;
+      break;
+    }
+  }
+  failed ||= !accepted;
 }
+if (failed) process.exit(1);
