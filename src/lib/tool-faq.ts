@@ -2454,6 +2454,78 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. The video and the song are read and joined in this browser tab. Nothing is sent anywhere.",
     },
   ],
+  "resize-gif": [
+    {
+      q: "Does the GIF keep moving after resizing?",
+      a: "Yes. Every frame is resized the same way and keeps its own timing. The GIF loops as many times as before, and see-through parts stay see-through.",
+    },
+    {
+      q: "Will a larger GIF look blurry?",
+      a: "No. Making a GIF larger copies each pixel into a bigger block, so pixel art and text keep hard edges. Making it smaller averages pixels, so it looks smooth.",
+    },
+    {
+      q: "Can I set an exact size?",
+      a: "Pick Exact width and type the width in pixels. The height follows, so the picture is not stretched.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. They are read and written in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
+  "gif-speed": [
+    {
+      q: "How much faster or slower can a GIF go?",
+      a: "From a quarter of its speed to four times as fast. Every frame's time is divided or multiplied, and the GIF still loops.",
+    },
+    {
+      q: "Why does a very fast GIF have fewer frames?",
+      a: "Browsers play any frame shorter than 20 milliseconds at a tenth of a second, which would make it slower, not faster. Frames that would be that short are merged, so the GIF really plays at the speed you picked.",
+    },
+    {
+      q: "Does the total time come out right?",
+      a: "Yes. GIF stores time in steps of 10 milliseconds; the rounding is carried from frame to frame, so a long GIF does not drift.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. Everything happens in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
+  "reverse-gif": [
+    {
+      q: "What is a boomerang GIF?",
+      a: "It plays forwards and then backwards, so the loop has no jump back to the start. The first and last frames are shown once at each turn, not twice.",
+    },
+    {
+      q: "Is the timing kept?",
+      a: "Yes. Each frame keeps how long it shows, and the GIF loops as many times as before. See-through parts stay see-through.",
+    },
+    {
+      q: "Is there a size limit?",
+      a: "Reversing holds every frame at once, so very long or very large GIFs can be refused on phones. Make it smaller with Resize GIF first.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. Everything happens in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
+  "split-gif": [
+    {
+      q: "Are the frames the full picture or only the changed parts?",
+      a: "The full picture, exactly as it shows at that moment of the animation. Many GIFs store only what changed; those parts are put together for you.",
+    },
+    {
+      q: "Why PNG and not JPG?",
+      a: "PNG keeps every pixel and see-through parts. Turn them into JPG afterwards with PNG to JPG if you need smaller files.",
+    },
+    {
+      q: "Can I get them all at once?",
+      a: "Yes. Download all saves one ZIP with the frames numbered in order. Each frame also notes when it shows and for how long.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. The GIF is split in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
   "compress-gif": [
     {
       q: "Will my GIF still move?",

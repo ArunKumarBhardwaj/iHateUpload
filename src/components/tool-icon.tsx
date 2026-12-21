@@ -303,6 +303,10 @@ const ART: Record<ToolId, ReactNode> = {
   // Smaller
   "compress-pdf": <Press><Page x={26} y={21} w={44} h={54} /></Press>,
   "compress-image": <Press><Picture x={18} y={25} w={60} h={46} /></Press>,
+  "resize-gif": on(<Picture x={10} y={9} w={62} h={62} label="GIF" tone="pink" />, "blue", Scaling),
+  "gif-speed": on(<Picture x={10} y={9} w={62} h={62} label="GIF" tone="pink" />, "green", Gauge),
+  "reverse-gif": on(<Picture x={10} y={9} w={62} h={62} label="GIF" tone="pink" />, "violet", Rewind),
+  "split-gif": on(<Picture x={10} y={9} w={62} h={62} label="GIF" tone="pink" />, "teal", Scissors),
   "compress-gif": <Press><Picture x={18} y={25} w={60} h={46} label="GIF" tone="pink" /></Press>,
   "compress-to-size": on(photo, "green", "KB"),
   "batch-image-studio": on(photo, "teal", "ZIP"),

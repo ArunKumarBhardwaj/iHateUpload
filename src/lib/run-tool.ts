@@ -370,6 +370,20 @@ export async function runTool(
       return import("@/lib/media-tools/add-audio").then((m) =>
         m.processAddAudio(files, onProgress, options.kind === "add-audio" ? options : { keep: false, loop: true }),
       );
+    case "resize-gif":
+      return import("@/lib/gif/edit-tool").then((m) =>
+        m.processResizeGif(files, onProgress, options.kind === "resize-gif" ? options : { percent: 50, width: 480 }),
+      );
+    case "gif-speed":
+      return import("@/lib/gif/edit-tool").then((m) =>
+        m.processGifSpeed(files, onProgress, options.kind === "gif-speed" ? options : { speed: 2 }),
+      );
+    case "reverse-gif":
+      return import("@/lib/gif/edit-tool").then((m) =>
+        m.processReverseGif(files, onProgress, options.kind === "reverse-gif" ? options : { boomerang: false }),
+      );
+    case "split-gif":
+      return import("@/lib/gif/edit-tool").then((m) => m.processSplitGif(files, onProgress));
     case "compress-gif":
       return import("@/lib/gif/compress-tool").then((m) =>
         m.processCompressGif(

@@ -108,6 +108,22 @@ export function shrinkRgba(src: Uint8ClampedArray, w: number, h: number, nw: num
   return out;
 }
 
+/** Nearest-pixel enlargement: pixel art and text stay sharp instead of turning to mush. */
+export function growRgba(src: Uint8ClampedArray, w: number, h: number, nw: number, nh: number): Uint8ClampedArray<ArrayBuffer> {
+  const out = new Uint8ClampedArray(nw * nh * 4);
+  const out32 = new Uint32Array(out.buffer);
+  const src32 = new Uint32Array(src.buffer, src.byteOffset, w * h);
+  for (let y = 0; y < nh; y++) {
+    const row = Math.min(h - 1, Math.floor(((y + 0.5) * h) / nh)) * w;
+    for (let x = 0; x < nw; x++) out32[y * nw + x] = src32[row + Math.min(w - 1, Math.floor(((x + 0.5) * w) / nw))];
+  }
+  return out;
+}
+
+/** Smaller pictures are averaged, larger ones enlarged pixel by pixel. */
+export const resizeRgba = (src: Uint8ClampedArray, w: number, h: number, nw: number, nh: number) =>
+  nw <= w && nh <= h ? shrinkRgba(src, w, h, nw, nh) : growRgba(src, w, h, nw, nh);
+
 const u16 = (n: number) => [n & 255, (n >> 8) & 255];
 const key15 = (d: Uint8ClampedArray, i: number) => ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3);
 
@@ -284,7 +300,7 @@ export async function packFrames(
       pending.delayMs += frame.delayMs;
       continue;
     }
-    const rgba = shrink ? shrinkRgba(frame.rgba, from.width, from.height, width, height) : frame.rgba.slice();
+    const rgba = shrink ? resizeRgba(frame.rgba, from.width, from.height, width, height) : frame.rgba.slice();
     // A frame that looks the same as the one before only adds to its time.
     if (pending && sameWithin(pending.rgba, rgba, level.tolerance)) {
       pending.delayMs += frame.delayMs;

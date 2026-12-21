@@ -151,6 +151,10 @@ export type ToolId =
   | "merge-csv"
   | "gif-to-mp4"
   | "compress-gif"
+  | "resize-gif"
+  | "gif-speed"
+  | "reverse-gif"
+  | "split-gif"
   | "audio-to-video"
   | "add-audio-to-video"
   | "excel-to-csv"
@@ -290,7 +294,10 @@ export type ToolDefinition = {
     | "merge-csv"
     | "audio-video"
     | "compress-gif"
-    | "add-audio";
+    | "add-audio"
+    | "resize-gif"
+    | "gif-speed"
+    | "reverse-gif";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -4083,6 +4090,98 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "compress-gif",
+  },
+  {
+    id: "resize-gif",
+    slug: "resize-gif",
+    title: "Resize GIF",
+    shortTitle: "Resize GIF",
+    description:
+      "Make an animated GIF smaller or larger and keep every frame moving. Pick a percentage or an exact width.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Resize GIF",
+    seoTitle: "Resize GIF Online Free — Change GIF Size, No Upload",
+    seoDescription:
+      "Resize animated GIFs in your browser by percentage or exact width. Every frame, its timing and see-through parts are kept. Free, nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more animated GIFs.",
+      "Pick a percentage or type an exact width.",
+      "Click Resize GIF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "resize-gif",
+  },
+  {
+    id: "gif-speed",
+    slug: "gif-speed",
+    title: "Change GIF Speed",
+    shortTitle: "GIF speed",
+    description:
+      "Speed up or slow down an animated GIF. Every frame keeps its place, and the GIF still loops.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Change speed",
+    seoTitle: "Change GIF Speed Online — Speed Up or Slow Down a GIF",
+    seoDescription:
+      "Make an animated GIF faster or slower in your browser, from a quarter speed to four times. Frames too fast for browsers are merged. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more animated GIFs.",
+      "Pick how much faster or slower.",
+      "Click Change speed and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "gif-speed",
+  },
+  {
+    id: "reverse-gif",
+    slug: "reverse-gif",
+    title: "Reverse GIF",
+    shortTitle: "Reverse GIF",
+    description:
+      "Play an animated GIF backwards, or forwards and then back as a boomerang loop.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Reverse GIF",
+    seoTitle: "Reverse GIF Online Free — Play GIF Backwards, No Upload",
+    seoDescription:
+      "Reverse an animated GIF in your browser, or make a boomerang that plays forwards and then back. Timing and transparency are kept. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more animated GIFs.",
+      "Choose backwards or boomerang.",
+      "Click Reverse GIF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "reverse-gif",
+  },
+  {
+    id: "split-gif",
+    slug: "split-gif",
+    title: "Split GIF into Frames",
+    shortTitle: "GIF → frames",
+    description:
+      "Save every frame of an animated GIF as a PNG picture, see-through parts included.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Split GIF",
+    seoTitle: "Split GIF into Frames — GIF to PNG Images, Free",
+    seoDescription:
+      "Save every frame of an animated GIF as a PNG, exactly as it shows in the animation, with its timing noted. Download them as a ZIP. Nothing is uploaded.",
+    seoHowTo: [
+      "Add an animated GIF.",
+      "Click Split GIF.",
+      "Download the frames one by one or as a ZIP.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "none",
   },
   {
     id: "audio-to-video",

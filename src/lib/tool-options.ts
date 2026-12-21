@@ -446,7 +446,11 @@ export type ToolOptions =
   | { kind: "merge-csv"; fileColumn: boolean }
   | { kind: "audio-video"; shape: VideoShape }
   | { kind: "compress-gif"; strength: GifStrength; scale: number; dropFrames: boolean }
-  | { kind: "add-audio"; keep: boolean; loop: boolean };
+  | { kind: "add-audio"; keep: boolean; loop: boolean }
+  /** `percent` 0 means the exact `width`. */
+  | { kind: "resize-gif"; percent: number; width: number }
+  | { kind: "gif-speed"; speed: number }
+  | { kind: "reverse-gif"; boomerang: boolean };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1158,6 +1162,12 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "compress-gif", strength: "medium", scale: 100, dropFrames: false };
     case "add-audio":
       return { kind: "add-audio", keep: false, loop: true };
+    case "resize-gif":
+      return { kind: "resize-gif", percent: 50, width: 480 };
+    case "gif-speed":
+      return { kind: "gif-speed", speed: 2 };
+    case "reverse-gif":
+      return { kind: "reverse-gif", boomerang: false };
   }
 }
 
@@ -1176,7 +1186,11 @@ export function optionsReady(
     case "merge-csv":
     case "audio-video":
     case "add-audio":
+    case "gif-speed":
+    case "reverse-gif":
       return true;
+    case "resize-gif":
+      return options.percent > 0 || (Number.isInteger(options.width) && options.width >= 1 && options.width <= 4000);
     case "compress-gif":
       return [100, 75, 50].includes(options.scale);
     case "compress":

@@ -87,7 +87,11 @@ const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
   "sign-pdf": ["signature-generator"],
   "gif-to-mp4": ["video-to-gif", "compress-gif", "compress-video", "trim-video", "make-gif"],
   "video-to-gif": ["compress-gif", "gif-to-mp4"],
-  "compress-gif": ["gif-to-mp4", "video-to-gif", "make-gif", "compress-image"],
+  "compress-gif": ["resize-gif", "gif-to-mp4", "gif-speed", "video-to-gif", "make-gif"],
+  "resize-gif": ["compress-gif", "gif-speed", "reverse-gif", "split-gif", "resize-image"],
+  "gif-speed": ["reverse-gif", "resize-gif", "compress-gif", "gif-to-mp4", "change-video-speed"],
+  "reverse-gif": ["gif-speed", "resize-gif", "compress-gif", "split-gif", "reverse-audio"],
+  "split-gif": ["make-gif", "resize-gif", "video-to-images", "compress-gif", "split-image"],
   "audio-to-video": ["video-to-mp3", "trim-audio", "compress-video", "merge-video"],
   "add-audio-to-video": ["mute-video", "trim-audio", "audio-to-video", "video-to-mp3", "compress-video"],
 };

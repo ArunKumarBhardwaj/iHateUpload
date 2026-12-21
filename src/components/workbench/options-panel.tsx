@@ -42,7 +42,7 @@ import {
   UnlockPanel,
 } from "@/components/workbench/security-panels";
 import { WatermarkPreview } from "@/components/workbench/watermark-preview";
-import { CheckRow, Choice } from "@/components/workbench/controls";
+import { CheckRow, Choice, NumberField } from "@/components/workbench/controls";
 import { MarkupPanel } from "@/components/workbench/markup-panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -371,6 +371,12 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Files are stacked in list order. Columns with the same name line up, even in a different order.";
     case "audio-video":
       return "Add one sound and one picture. With no picture, the song's own cover art is used.";
+    case "resize-gif":
+      return "Every frame is resized the same way. Smaller GIFs are smoothed; larger ones keep hard pixel edges.";
+    case "gif-speed":
+      return "Browsers cannot play a frame faster than 20 ms, so very fast GIFs drop in-between frames to keep the speed.";
+    case "reverse-gif":
+      return "Boomerang plays forwards and then back, so the loop has no jump.";
     case "add-audio":
       return "Add one video and one song or recording. The video's pictures are copied as they are, so nothing is lost.";
     case "compress-gif":
@@ -510,6 +516,70 @@ export function OptionsPanel({
           ]}
           disabled={disabled}
           onPick={(shape) => onOptions({ ...options, shape })}
+        />
+      );
+
+    case "resize-gif":
+      return (
+        <div className="space-y-5">
+          <Choice
+            label="New size"
+            value={options.percent}
+            items={[
+              [25, "25%"],
+              [50, "50%"],
+              [75, "75%"],
+              [150, "150%"],
+              [200, "200%"],
+              [0, "Exact width"],
+            ]}
+            disabled={disabled}
+            onPick={(percent) => onOptions({ ...options, percent })}
+          />
+          {options.percent === 0 && (
+            <NumberField
+              label="Width in pixels"
+              value={options.width}
+              min={1}
+              max={4000}
+              whole
+              disabled={disabled}
+              onChange={(width) => onOptions({ ...options, width })}
+            />
+          )}
+        </div>
+      );
+
+    case "gif-speed":
+      return (
+        <Choice
+          label="Speed"
+          value={options.speed}
+          items={[
+            [0.25, "¼×"],
+            [0.5, "½×"],
+            [0.75, "¾×"],
+            [1.5, "1.5×"],
+            [2, "2×"],
+            [3, "3×"],
+            [4, "4×"],
+          ]}
+          disabled={disabled}
+          onPick={(speed) => onOptions({ ...options, speed })}
+        />
+      );
+
+    case "reverse-gif":
+      return (
+        <Choice
+          label="Play"
+          value={options.boomerang ? "boomerang" : "back"}
+          items={[
+            ["back", "Backwards"],
+            ["boomerang", "Boomerang"],
+          ]}
+          disabled={disabled}
+          onPick={(pick) => onOptions({ ...options, boomerang: pick === "boomerang" })}
         />
       );
 
