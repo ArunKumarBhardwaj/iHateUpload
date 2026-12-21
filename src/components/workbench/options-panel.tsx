@@ -379,6 +379,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Boomerang plays forwards and then back, so the loop has no jump.";
     case "add-audio":
       return "Add one video and one song or recording. The video's pictures are copied as they are, so nothing is lost.";
+    case "burn-subtitles":
+      return "The words become part of the picture, so they show everywhere but cannot be turned off.";
     case "compress-gif":
       return "Medium looks the same to most eyes. If the GIF is still too big for the upload limit, make it smaller or drop frames.";
     case "checksum":
@@ -581,6 +583,43 @@ export function OptionsPanel({
           disabled={disabled}
           onPick={(pick) => onOptions({ ...options, boomerang: pick === "boomerang" })}
         />
+      );
+
+    case "burn-subtitles":
+      return (
+        <div className="space-y-5">
+          <Choice
+            label="Text size"
+            value={options.size}
+            items={[
+              ["small", "Small"],
+              ["medium", "Medium"],
+              ["large", "Large"],
+            ]}
+            disabled={disabled}
+            onPick={(size) => onOptions({ ...options, size })}
+          />
+          <Choice
+            label="Place"
+            value={options.place}
+            items={[
+              ["bottom", "Bottom"],
+              ["top", "Top"],
+            ]}
+            disabled={disabled}
+            onPick={(place) => onOptions({ ...options, place })}
+          />
+          <Choice
+            label="Style"
+            value={options.look}
+            items={[
+              ["outline", "White, black outline"],
+              ["box", "White on dark box"],
+            ]}
+            disabled={disabled}
+            onPick={(look) => onOptions({ ...options, look })}
+          />
+        </div>
       );
 
     case "add-audio":

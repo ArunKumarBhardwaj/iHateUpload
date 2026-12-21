@@ -200,6 +200,7 @@ export const TOOL_GROUPS: {
       "convert-video",
       "mute-video",
       "add-audio-to-video",
+      "add-subtitles-to-video",
       "merge-video",
       "crop-video",
       "resize-video",

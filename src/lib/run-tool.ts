@@ -365,6 +365,14 @@ export async function runTool(
       return import("@/lib/media-tools/add-audio").then((m) =>
         m.processAddAudio(files, onProgress, options.kind === "add-audio" ? options : { keep: false, loop: true }),
       );
+    case "add-subtitles-to-video":
+      return import("@/lib/subtitles/burn-tool").then((m) =>
+        m.processAddSubtitles(
+          files,
+          onProgress,
+          options.kind === "burn-subtitles" ? options : { size: "medium", place: "bottom", look: "outline" },
+        ),
+      );
     case "resize-gif":
       return import("@/lib/gif/edit-tool").then((m) =>
         m.processResizeGif(files, onProgress, options.kind === "resize-gif" ? options : { percent: 50, width: 480 }),

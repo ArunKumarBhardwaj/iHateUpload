@@ -94,6 +94,7 @@ const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
   "split-gif": ["make-gif", "resize-gif", "video-to-images", "compress-gif", "split-image"],
   "audio-to-video": ["video-to-mp3", "trim-audio", "compress-video", "merge-video"],
   "add-audio-to-video": ["mute-video", "trim-audio", "audio-to-video", "video-to-mp3", "compress-video"],
+  "add-subtitles-to-video": ["vtt-to-srt", "srt-to-vtt", "trim-video", "compress-video", "add-audio-to-video"],
 };
 
 /** Tools for the same kind of file, the ones in the same group first. */

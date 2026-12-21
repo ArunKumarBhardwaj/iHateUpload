@@ -447,6 +447,7 @@ export type ToolOptions =
   | { kind: "audio-video"; shape: VideoShape }
   | { kind: "compress-gif"; strength: GifStrength; scale: number; dropFrames: boolean }
   | { kind: "add-audio"; keep: boolean; loop: boolean }
+  | { kind: "burn-subtitles"; size: "small" | "medium" | "large"; place: "bottom" | "top"; look: "outline" | "box" }
   /** `percent` 0 means the exact `width`. */
   | { kind: "resize-gif"; percent: number; width: number }
   | { kind: "gif-speed"; speed: number }
@@ -1162,6 +1163,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "compress-gif", strength: "medium", scale: 100, dropFrames: false };
     case "add-audio":
       return { kind: "add-audio", keep: false, loop: true };
+    case "burn-subtitles":
+      return { kind: "burn-subtitles", size: "medium", place: "bottom", look: "outline" };
     case "resize-gif":
       return { kind: "resize-gif", percent: 50, width: 480 };
     case "gif-speed":
@@ -1186,6 +1189,7 @@ export function optionsReady(
     case "merge-csv":
     case "audio-video":
     case "add-audio":
+    case "burn-subtitles":
     case "gif-speed":
     case "reverse-gif":
       return true;

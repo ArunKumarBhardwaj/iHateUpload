@@ -2454,6 +2454,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. The video and the song are read and joined in this browser tab. Nothing is sent anywhere.",
     },
   ],
+  "add-subtitles-to-video": [
+    {
+      q: "Will the subtitles show on Instagram, WhatsApp and TikTok?",
+      a: "Yes. The words are drawn into the picture itself, so every app and player shows them. That also means they cannot be turned off or edited later, so keep your subtitle file.",
+    },
+    {
+      q: "Which subtitle files work?",
+      a: "SRT and WebVTT (.vtt), in UTF-8, UTF-16 or the older Windows encoding. Italics, colours and other styling are shown as plain text; lines that are too wide are wrapped.",
+    },
+    {
+      q: "Does the video lose quality?",
+      a: "The picture has to be saved again to hold the words, at high quality. The sound is kept as it is when it fits in MP4. Phone videos filmed upright stay upright.",
+    },
+    {
+      q: "Are my video and subtitles uploaded?",
+      a: "No. Both are read and the new video is made in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
   "resize-gif": [
     {
       q: "Does the GIF keep moving after resizing?",

@@ -92,6 +92,14 @@ function pairHint(tool: ToolDefinition) {
   return "Add at least two PDFs to mix.";
 }
 
+function subtitleHint(files: readonly { name: string }[]) {
+  const subs = files.filter((f) => /\.(srt|vtt)$/i.test(f.name)).length;
+  const videos = files.length - subs;
+  if (subs === 1 && videos === 1) return null;
+  if (subs > 1 || videos > 1) return "Keep one video and one subtitle file.";
+  return subs === 0 ? "Add the SRT or VTT subtitle file too." : "Add the video too.";
+}
+
 function dropLabel(tool: ToolDefinition) {
   if (tool.id === "extract-zip") return "ZIP files";
   if (tool.id === "extract-rar") return "RAR, 7z or TAR files";
@@ -99,6 +107,7 @@ function dropLabel(tool: ToolDefinition) {
   if (tool.accept === "image/gif,.gif") return "GIFs";
   if (tool.id === "audio-to-video") return "a sound and a picture";
   if (tool.id === "add-audio-to-video") return "a video and a song";
+  if (tool.id === "add-subtitles-to-video") return "a video and its subtitles";
   if (tool.id === "decrypt-file") return ".enc files";
   if (tool.kind === "file") return "files";
   if (tool.kind === "media") return tool.accept.startsWith("audio") ? "sounds or videos" : tool.multiple ? "videos" : "a video";
@@ -363,6 +372,8 @@ export function ToolWorkspace({
     tool.id === "join-audio" ||
     tool.id === "merge-video" ||
     tool.id === "make-gif";
+  // A subtitle file sits beside the video; the player shows the video.
+  const playable = files.find((f) => !/\.(srt|vtt)$/i.test(f.name));
   const fileCountHint =
     tool.id === "merge-excel" && files.length < 2
       ? "Add at least two spreadsheets."
@@ -370,6 +381,8 @@ export function ToolWorkspace({
         ? "Add at least two CSV files."
       : tool.id === "add-audio-to-video" && files.length !== 2
         ? files.length < 2 ? "Add a video and a song or other sound." : "Keep one video and one sound."
+      : tool.id === "add-subtitles-to-video" && subtitleHint(files)
+        ? subtitleHint(files)
       : tool.id === "file-compare" && files.length !== 2
         ? files.length < 2 ? "Add a second file to compare." : "Remove files until only two remain."
         : tool.id === "duplicate-files" && files.length < 2
@@ -614,10 +627,10 @@ export function ToolWorkspace({
               "min-w-0 lg:min-h-[calc(100dvh-6.5rem)] lg:rounded-[1.75rem] lg:bg-surface lg:p-8 lg:shadow-[inset_0_1px_3px_rgb(27_42_68/0.12)]",
               studio ? "max-lg:contents lg:space-y-5" : "space-y-5",
             )}>
-              {tool.kind === "media" && files[0] ? (
+              {tool.kind === "media" && playable ? (
                 <MediaPreview
-                  key={files[0].id}
-                  file={files[0].file}
+                  key={playable.id}
+                  file={playable.file}
                   options={options}
                   onOptions={setOptions}
                   disabled={locked}

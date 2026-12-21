@@ -23,6 +23,7 @@ import {
   MapPinOff,
   Minus,
   Music,
+  Captions,
   Palette,
   Paperclip,
   Plus,
@@ -573,6 +574,7 @@ const ART: Record<ToolId, ReactNode> = {
   // Sound
   "video-to-mp3": on(<FilmStrip y={13} play={0.28} />, "violet", Music),
   "add-audio-to-video": on(<FilmStrip y={13} play={0.28} />, "green", Music),
+  "add-subtitles-to-video": on(<FilmStrip y={13} play={0.28} />, "violet", Captions),
   "convert-audio": on(<Disc />, "blue", RefreshCw),
   "trim-audio": on(<Disc />, "red", Scissors),
   "join-audio": <><Disc x={35} y={38} r={26} /><Disc x={59} y={57} r={26} /></>,

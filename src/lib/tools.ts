@@ -157,6 +157,7 @@ export type ToolId =
   | "split-gif"
   | "audio-to-video"
   | "add-audio-to-video"
+  | "add-subtitles-to-video"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -295,6 +296,7 @@ export type ToolDefinition = {
     | "audio-video"
     | "compress-gif"
     | "add-audio"
+    | "burn-subtitles"
     | "resize-gif"
     | "gif-speed"
     | "reverse-gif";
@@ -3952,6 +3954,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "media",
     ui: "add-audio",
+  },
+  {
+    id: "add-subtitles-to-video",
+    slug: "add-subtitles-to-video",
+    title: "Add Subtitles to Video",
+    shortTitle: "Add subtitles",
+    description:
+      "Burn SRT or VTT subtitles into a video, so they show on every phone, player and social app.",
+    accept: `${VIDEO},.srt,.vtt,application/x-subrip,text/vtt`,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Add subtitles",
+    seoTitle: "Add Subtitles to Video — Burn SRT into MP4, No Upload",
+    seoDescription:
+      "Burn SRT or VTT subtitles into a video in your browser, so they show in every player and app. Pick size, place and style. Nothing is uploaded.",
+    seoHowTo: [
+      "Add a video and its SRT or VTT subtitle file.",
+      "Pick the text size, top or bottom, and outline or box.",
+      "Click Add subtitles and download the MP4.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "burn-subtitles",
   },
   {
     id: "crop-video",
