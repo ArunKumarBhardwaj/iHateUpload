@@ -1,3 +1,4 @@
+import type { GifStrength } from "@/lib/gif/compress";
 import type { VideoShape } from "@/lib/media-tools/audio-video-plan";
 import { markupReady, type MarkupOptions } from "@/lib/markup/model";
 import { TIFF_DEFAULTS, type TiffOptions } from "@/lib/tiff/settings";
@@ -443,7 +444,8 @@ export type ToolOptions =
   | { kind: "trace"; colours: "bw" | 4 | 8 | 16 }
   | { kind: "split-csv"; rows: number }
   | { kind: "merge-csv"; fileColumn: boolean }
-  | { kind: "audio-video"; shape: VideoShape };
+  | { kind: "audio-video"; shape: VideoShape }
+  | { kind: "compress-gif"; strength: GifStrength; scale: number; dropFrames: boolean };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1151,6 +1153,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "merge-csv", fileColumn: false };
     case "audio-video":
       return { kind: "audio-video", shape: "picture" };
+    case "compress-gif":
+      return { kind: "compress-gif", strength: "medium", scale: 100, dropFrames: false };
   }
 }
 
@@ -1169,6 +1173,8 @@ export function optionsReady(
     case "merge-csv":
     case "audio-video":
       return true;
+    case "compress-gif":
+      return [100, 75, 50].includes(options.scale);
     case "compress":
       return (
         options.targetKb === null ||

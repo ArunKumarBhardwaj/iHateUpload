@@ -96,7 +96,7 @@ function dropLabel(tool: ToolDefinition) {
   if (tool.id === "extract-zip") return "ZIP files";
   if (tool.id === "extract-rar") return "RAR, 7z or TAR files";
   if (tool.id === "merge-pdf") return "PDFs or pictures";
-  if (tool.id === "gif-to-mp4") return "GIFs";
+  if (tool.id === "gif-to-mp4" || tool.id === "compress-gif") return "GIFs";
   if (tool.id === "audio-to-video") return "a sound and a picture";
   if (tool.id === "decrypt-file") return ".enc files";
   if (tool.kind === "file") return "files";

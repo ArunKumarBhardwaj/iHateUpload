@@ -2432,6 +2432,28 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "The video has only the pictures that were filmed, so they are each shown for longer.",
     },
   ],
+  "compress-gif": [
+    {
+      q: "Will my GIF still move?",
+      a: "Yes. Every frame plays for as long as it did before, and the GIF loops the same number of times. Only Drop every other frame removes frames, and their time is added to the frames that stay.",
+    },
+    {
+      q: "How does it make the GIF smaller?",
+      a: "Each frame keeps only the part that changed since the frame before, and the rest is left see-through so the earlier picture shows. Frames that look the same become one longer frame. Medium and Strong also use fewer colours and ignore colour changes too small to notice.",
+    },
+    {
+      q: "Which strength should I pick?",
+      a: "Light keeps the picture exactly as it was when each frame has 255 colours or fewer, as most GIFs do. Medium looks the same to most eyes and is smaller. Strong is smallest but can show banding in smooth shading. For an upload limit, a smaller size or dropped frames cut the most.",
+    },
+    {
+      q: "What if the GIF does not get smaller?",
+      a: "You get the original back, with a note. Some GIFs are already packed tightly; try Strong, a smaller size or dropping frames.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. They are read and written in this browser tab, and nothing is sent anywhere.",
+    },
+  ],
   "audio-to-video": [
     {
       q: "Are my song and picture uploaded?",

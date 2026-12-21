@@ -366,6 +366,14 @@ export async function runTool(
       );
     case "gif-to-mp4":
       return import("@/lib/gif/to-video").then((m) => m.processGifToMp4(files, onProgress));
+    case "compress-gif":
+      return import("@/lib/gif/compress-tool").then((m) =>
+        m.processCompressGif(
+          files,
+          onProgress,
+          options.kind === "compress-gif" ? options : { strength: "medium", scale: 100, dropFrames: false },
+        ),
+      );
     case "rotate-video":
     case "change-video-speed":
     case "video-to-gif":

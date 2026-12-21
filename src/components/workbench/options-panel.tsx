@@ -371,6 +371,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Files are stacked in list order. Columns with the same name line up, even in a different order.";
     case "audio-video":
       return "Add one sound and one picture. With no picture, the song's own cover art is used.";
+    case "compress-gif":
+      return "Medium looks the same to most eyes. If the GIF is still too big for the upload limit, make it smaller or drop frames.";
     case "checksum":
       return "Every checksum is worked out in this tab. Large files take a few seconds per GB.";
   }
@@ -507,6 +509,41 @@ export function OptionsPanel({
           disabled={disabled}
           onPick={(shape) => onOptions({ ...options, shape })}
         />
+      );
+
+    case "compress-gif":
+      return (
+        <div className="space-y-5">
+          <Choice
+            label="Strength"
+            value={options.strength}
+            items={[
+              ["light", "Light"],
+              ["medium", "Medium"],
+              ["strong", "Strong"],
+            ]}
+            disabled={disabled}
+            onPick={(strength) => onOptions({ ...options, strength })}
+          />
+          <Choice
+            label="Size"
+            value={options.scale}
+            items={[
+              [100, "Same size"],
+              [75, "75%"],
+              [50, "Half"],
+            ]}
+            disabled={disabled}
+            onPick={(scale) => onOptions({ ...options, scale })}
+          />
+          <CheckRow
+            label="Drop every other frame"
+            note="About half the frames, same running time. Motion looks a little less smooth."
+            checked={options.dropFrames}
+            disabled={disabled}
+            onChange={(dropFrames) => onOptions({ ...options, dropFrames })}
+          />
+        </div>
       );
 
     case "merge-csv":

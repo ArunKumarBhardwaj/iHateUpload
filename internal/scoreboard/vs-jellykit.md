@@ -63,6 +63,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | GIF to MP4 | GIF in, H.264 MP4 out | Own GIF reader (partial frames, transparency, all disposal modes, interlacing), each frame keeps its own delay as browsers play it; tiny GIFs enlarged by whole steps so pixels stay sharp | ❔ |
 | Audio to Video | Sound plus a picture into MP4 | Uses the song's own cover art when no picture is added, else a title card; wide, square, tall or the picture's shape, with a blurred fill instead of bars; 3-minute song made in 2.5 s in Chromium | ❔ |
 | Black & White Image | Grey, two-tone or dots | Grey, automatic two-tone level (Otsu) or a manual one, Floyd-Steinberg dots; live preview; keeps size, file type and transparency | ❔ |
+| Compress GIF | Smaller animated GIF, still moving | Keeps only changed pixels per frame, exact colours when a frame fits, merges look-alike frames, keeps loop count and see-through; optional half size and dropped frames; never returns a bigger file. Synthetic 497 KB GIF: Light 127 KB pixel-identical, Medium 40 KB, Strong + half + dropped 12 KB (Chromium, its own decoder) | ❔ |
 
 ## Gaps left
 

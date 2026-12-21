@@ -303,6 +303,7 @@ const ART: Record<ToolId, ReactNode> = {
   // Smaller
   "compress-pdf": <Press><Page x={26} y={21} w={44} h={54} /></Press>,
   "compress-image": <Press><Picture x={18} y={25} w={60} h={46} /></Press>,
+  "compress-gif": <Press><Picture x={18} y={25} w={60} h={46} label="GIF" tone="pink" /></Press>,
   "compress-to-size": on(photo, "green", "KB"),
   "batch-image-studio": on(photo, "teal", "ZIP"),
   "resume-builder": on(<Page lines={5} />, "blue", "CV"),

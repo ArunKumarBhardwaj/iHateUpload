@@ -150,6 +150,7 @@ export type ToolId =
   | "split-csv"
   | "merge-csv"
   | "gif-to-mp4"
+  | "compress-gif"
   | "audio-to-video"
   | "excel-to-csv"
   | "excel-to-json"
@@ -286,7 +287,8 @@ export type ToolDefinition = {
     | "trace"
     | "split-csv"
     | "merge-csv"
-    | "audio-video";
+    | "audio-video"
+    | "compress-gif";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -4033,6 +4035,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "none",
+  },
+  {
+    id: "compress-gif",
+    slug: "compress-gif",
+    title: "Compress GIF",
+    shortTitle: "Compress GIF",
+    description:
+      "Make an animated GIF smaller for Slack, Discord, email or a website, and keep it moving.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Compress GIF",
+    seoTitle: "Compress GIF Online Free — Reduce GIF Size, No Upload",
+    seoDescription:
+      "Reduce animated GIF file size in your browser. Only changed pixels are kept, colours are trimmed, and you can shrink or drop frames. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more animated GIFs.",
+      "Pick how strong, and a smaller size or fewer frames if you need more.",
+      "Click Compress GIF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "compress-gif",
   },
   {
     id: "audio-to-video",

@@ -83,11 +83,14 @@ export function quantise(frame: GifFrame, limit = 256) {
   return { palette, lookup, used: boxes.length };
 }
 
-/** Variable-width LZW as GIF stores it, cut into blocks of 255 bytes. */
-export function lzw(indices: Uint8Array): Uint8Array {
-  const CLEAR = 256;
-  const END = 257;
-  const out: number[] = [8];
+/**
+ * Variable-width LZW as GIF stores it, cut into blocks of 255 bytes. `minCode` is the bits per
+ * palette index (2 to 8): a 16-colour frame packs with 4.
+ */
+export function lzw(indices: Uint8Array, minCode = 8): Uint8Array {
+  const CLEAR = 1 << minCode;
+  const END = CLEAR + 1;
+  const out: number[] = [minCode];
   let block: number[] = [];
   let bits = 0;
   let held = 0;
@@ -111,7 +114,7 @@ export function lzw(indices: Uint8Array): Uint8Array {
 
   let table = new Map<number, number>();
   let next = END + 1;
-  let width = 9;
+  let width = minCode + 1;
   emit(CLEAR, width);
   let prefix = indices[0] ?? 0;
   for (let i = 1; i < indices.length; i++) {
@@ -131,7 +134,7 @@ export function lzw(indices: Uint8Array): Uint8Array {
       emit(CLEAR, width);
       table = new Map();
       next = END + 1;
-      width = 9;
+      width = minCode + 1;
     }
     prefix = indices[i];
   }
