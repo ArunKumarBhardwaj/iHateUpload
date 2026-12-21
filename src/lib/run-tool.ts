@@ -355,11 +355,6 @@ export async function runTool(
       return import("@/lib/media-tools/merge-video").then((m) => m.processMergeVideos(files, onProgress));
     case "mute-video":
       return import("@/lib/media-tools/process").then((m) => m.processMuteVideo(files, onProgress));
-    case "trim-video":
-    case "compress-video":
-    case "convert-video":
-    case "crop-video":
-    case "resize-video":
     case "audio-to-video":
       return import("@/lib/media-tools/audio-to-video").then((m) =>
         m.processAudioToVideo(files, onProgress, options.kind === "audio-video" ? options.shape : "picture"),
@@ -392,6 +387,11 @@ export async function runTool(
           options.kind === "compress-gif" ? options : { strength: "medium", scale: 100, dropFrames: false },
         ),
       );
+    case "trim-video":
+    case "compress-video":
+    case "convert-video":
+    case "crop-video":
+    case "resize-video":
     case "rotate-video":
     case "change-video-speed":
     case "video-to-gif":
