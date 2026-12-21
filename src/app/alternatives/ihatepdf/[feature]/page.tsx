@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { comparePages, getComparePage, RIVAL } from "@/lib/seo/alternatives";
 import { breadcrumbLd } from "@/lib/seo/json-ld";
 import { getTool } from "@/lib/tools";
+import { socialMeta } from "@/lib/seo/social";
 
 type FeaturePageProps = PageProps<"/alternatives/ihatepdf/[feature]">;
 
@@ -35,7 +36,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article" },
+    ...socialMeta({ title, description, url, type: "article" }),
   };
 }
 

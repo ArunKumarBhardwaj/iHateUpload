@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 
 import { HomePage } from "@/components/home/home-page";
 import { TOOLS } from "@/lib/tools";
+import { socialMeta } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "Free Online PDF & Image Tools — No Upload",
   description:
     "Compress image, merge PDF, convert PDF to JPG, HEIC to JPG, and more — free in your browser. No upload, no signup, no watermark.",
   alternates: { canonical: "/" },
-  openGraph: {
+  ...socialMeta({
     title: "Free Online PDF & Image Tools — No Upload",
-    description:
-      "Compress image, merge PDF, convert PDF, HEIC to JPG, and more. Files stay on your device.",
+    description: "Compress image, merge PDF, convert PDF, HEIC to JPG, and more. Files stay on your device.",
     url: "/",
-    type: "website",
-  },
+  }),
 };
 
 export default function Home() {

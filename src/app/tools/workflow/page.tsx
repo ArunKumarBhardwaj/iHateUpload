@@ -8,6 +8,7 @@ import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import type { FaqItem } from "@/lib/tool-faq";
 import { getTool } from "@/lib/tools";
+import { socialMeta } from "@/lib/seo/social";
 
 const TITLE = "PDF Workflow Builder, Batch Many Files — No Upload";
 const DESCRIPTION =
@@ -17,13 +18,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/tools/workflow" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "/tools/workflow",
-    type: "website",
-  },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  ...socialMeta({ title: TITLE, description: DESCRIPTION, url: "/tools/workflow" }),
 };
 
 const FAQ: FaqItem[] = [

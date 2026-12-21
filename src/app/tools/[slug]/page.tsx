@@ -35,6 +35,7 @@ import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
 import { relatedTools } from "@/lib/tool-areas";
 import { getTool, TOOLS, type ToolId } from "@/lib/tools";
+import { socialMeta } from "@/lib/seo/social";
 
 const editors: Partial<Record<ToolId, ComponentType>> = {
   "image-to-text": ImageToText,
@@ -87,17 +88,7 @@ export async function generateMetadata({
     title: tool.seoTitle,
     description: tool.seoDescription,
     alternates: { canonical: url },
-    openGraph: {
-      title: tool.seoTitle,
-      description: tool.seoDescription,
-      url,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: tool.seoTitle,
-      description: tool.seoDescription,
-    },
+    ...socialMeta({ title: tool.seoTitle, description: tool.seoDescription, url, ownImage: true }),
   };
 }
 

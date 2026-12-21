@@ -11,6 +11,7 @@ import { dpiRule, examFaq, examSeo, pixelRule } from "@/lib/exam-photo/seo";
 import { EXAMS, getExam } from "@/lib/exam-photo/specs";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
+import { socialMeta } from "@/lib/seo/social";
 
 type ExamPageProps = PageProps<"/exam-photo/[exam]">;
 
@@ -30,8 +31,7 @@ export async function generateMetadata({ params }: ExamPageProps): Promise<Metad
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, type: "website" },
-    twitter: { card: "summary_large_image", title, description },
+    ...socialMeta({ title, description, url }),
   };
 }
 

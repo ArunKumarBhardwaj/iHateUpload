@@ -4,6 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { COMPARE_ROWS, RIVAL } from "@/lib/seo/alternatives";
 import { breadcrumbLd } from "@/lib/seo/json-ld";
+import { socialMeta } from "@/lib/seo/social";
 
 const TITLE = "Alternatives and Comparisons";
 const DESCRIPTION =
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/alternatives" },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/alternatives", type: "website" },
+  ...socialMeta({ title: TITLE, description: DESCRIPTION, url: "/alternatives" }),
 };
 
 export default function AlternativesPage() {

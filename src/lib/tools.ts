@@ -406,7 +406,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to Word",
     seoTitle: "PDF to Word Converter Free — No Upload",
     seoDescription:
-      "Convert PDF to editable Word (.docx) online free. Keeps headings, lists, tables and pictures, reads scanned pages, and runs in your browser — no upload, no watermark.",
+      "Convert PDF to editable Word (.docx) free. Keeps headings, lists, tables and pictures, reads scanned pages, runs in your browser. No upload, no watermark.",
     seoHowTo: [
       "Drop one or more PDF files into the workspace.",
       "Pick the layout (Editable text or Exact layout), then click Convert to Word.",
@@ -427,9 +427,9 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Convert to PowerPoint",
-    seoTitle: "PDF to PowerPoint Converter Free — Editable PPTX, No Upload",
+    seoTitle: "PDF to PowerPoint Free — Editable PPTX, No Upload",
     seoDescription:
-      "Convert PDF to editable PowerPoint (.pptx) online free. Text boxes, tables, pictures and shapes land where they were, scans are read with OCR, and it runs in your browser — no upload.",
+      "Convert PDF to editable PowerPoint (.pptx) free. Text, tables, pictures and shapes stay in place, scans are read with OCR. Runs in your browser, no upload.",
     seoHowTo: [
       "Drop one or more PDF files into the workspace.",
       "Pick editable slides or page pictures, a slide size and the pages, then click Convert to PowerPoint.",
@@ -450,9 +450,9 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Convert to HTML",
-    seoTitle: "PDF to HTML Converter Free — Clean, Responsive HTML, No Upload",
+    seoTitle: "PDF to HTML Converter Free — Clean HTML, No Upload",
     seoDescription:
-      "Convert PDF to HTML online free. Clean semantic markup with headings, lists, tables and inline images, or an exact page layout with selectable text. Runs in your browser — nothing is uploaded.",
+      "Convert PDF to HTML free. Clean markup with headings, lists, tables and images, or an exact page layout with selectable text. Nothing is uploaded.",
     seoHowTo: [
       "Drop one or more PDF files into the workspace.",
       "Pick a reflowing page, an exact layout or page pictures, whether you want one .html file or a zip, and the pages.",
@@ -473,9 +473,9 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Convert to Markdown",
-    seoTitle: "PDF to Markdown Converter Free — Tables, Headings, No Upload",
+    seoTitle: "PDF to Markdown Converter Free — Tables, No Upload",
     seoDescription:
-      "Convert PDF to Markdown online free, many files at once. Real headings, nested lists, GitHub tables, links and pictures; scans read with OCR. Runs in your browser — no upload, no sign-up.",
+      "Convert PDF to Markdown free, many files at once. Real headings, lists, GitHub tables, links and pictures; scans read with OCR. No upload, no sign-up.",
     seoHowTo: [
       "Drop one or more PDF files into the workspace.",
       "Pick one .md file, or a zip that keeps the pictures, and the pages.",
@@ -496,9 +496,9 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Convert to EPUB",
-    seoTitle: "PDF to EPUB Converter Free — Chapters and Cover, No Upload",
+    seoTitle: "PDF to EPUB Converter Free — With Chapters, No Upload",
     seoDescription:
-      "Convert PDF to EPUB online free. Headings become chapters with a contents list, text reflows on any e-reader, scans are read with OCR. Runs in your browser — no upload, no sign-up.",
+      "Convert PDF to EPUB free. Headings become chapters with a contents list, text reflows on any e-reader, scans are read with OCR. No upload, no sign-up.",
     seoHowTo: [
       "Drop one or more PDF files into the workspace.",
       "Set the title and author if the PDF has none, and pick the pages.",
@@ -521,7 +521,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to Excel",
     seoTitle: "PDF to Excel Converter Free — No Upload",
     seoDescription:
-      "Convert PDF tables to Excel (.xlsx) online free. Numbers, dates and percentages become real cells, tables that run over pages join into one sheet, scanned pages are read with OCR, and nothing is uploaded.",
+      "Convert PDF tables to Excel (.xlsx) free. Numbers and dates become real cells, tables across pages join into one sheet, scans read with OCR. No upload.",
     seoHowTo: [
       "Drop one or more PDF files into the workspace.",
       "Click Convert to Excel. Bank statements come out as one Transactions sheet; other tables each get a sheet.",
@@ -567,7 +567,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Compress PDF",
     seoTitle: "Compress PDF Online Free — No Upload",
     seoDescription:
-      "Compress PDF online free, or to an exact size like 200 KB or 1 MB. Images shrink to print or email sharpness, text stays selectable — no upload, no daily limits.",
+      "Compress PDF free, or to an exact size like 200 KB or 1 MB. Images shrink to print or email sharpness, text stays selectable. No upload, no daily limits.",
     seoHowTo: [
       "Choose the PDF you want to shrink.",
       "Pick Light for print, Medium for email, or set a target size like 500 KB.",
@@ -749,7 +749,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: false,
     ordered: false,
     actionLabel: "Save PDF",
-    seoTitle: "Annotate PDF Online Free — Highlight & Comment, No Upload",
+    seoTitle: "Annotate PDF Free — Highlight & Comment, No Upload",
     seoDescription:
       "Highlight, underline, draw on and comment on a PDF online free. Saved as real PDF comments, made in your browser with no upload.",
     seoHowTo: [
@@ -1599,7 +1599,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: true,
     actionLabel: "Mix pages",
-    seoTitle: "Alternate & Mix PDF Pages Free — Interleave PDFs, No Upload",
+    seoTitle: "Alternate & Mix PDF Pages Free — Interleave, No Upload",
     seoDescription:
       "Interleave pages from two or more PDFs online free. Reverse the back sides of a duplex scan, take N pages per turn, handle unequal lengths. No upload.",
     seoHowTo: [
@@ -1622,7 +1622,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: true,
     actionLabel: "Create ZIP",
-    seoTitle: "PDF to ZIP Free — Bundle or Split PDFs into a ZIP, No Upload",
+    seoTitle: "PDF to ZIP Free — Bundle or Split PDFs, No Upload",
     seoDescription:
       "Put PDFs in a ZIP online free, or split every PDF into single pages inside the ZIP. Name pattern, folders and compression level, all in your browser. No upload.",
     seoHowTo: [
@@ -1739,7 +1739,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Repair PDF",
     seoTitle: "Repair PDF Online Free — Fix Corrupted PDF, No Upload",
     seoDescription:
-      "Repair a damaged or corrupted PDF online free. Rebuilds broken indexes, truncated downloads and missing catalogs in your browser, and tells you what was wrong. No upload.",
+      "Repair a damaged or corrupted PDF free. Rebuilds broken indexes, truncated downloads and missing catalogs in your browser, and says what was wrong. No upload.",
     seoHowTo: [
       "Choose the PDF that will not open or looks broken. You can add several.",
       "Click Repair PDF. Three different rebuilds run in your browser and the best one is kept.",
@@ -1762,7 +1762,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to PDF/A",
     seoTitle: "PDF to PDF/A Converter Online Free — No Upload",
     seoDescription:
-      "Convert PDF to PDF/A-1b, PDF/A-2b or PDF/A-3b online free, many files at once. Fonts embedded, veraPDF-valid output, made in your browser. No upload, no sign-up.",
+      "Convert PDF to PDF/A-1b, PDF/A-2b or PDF/A-3b free, many files at once. Fonts embedded, veraPDF-valid output, made in your browser. No upload, no sign-up.",
     seoHowTo: [
       "Choose one or more PDFs. They stay on your device.",
       "Pick PDF/A-2b (most portals), 1b (strict, older systems) or 3b (keeps attachments). Click Convert to PDF/A.",
@@ -1877,7 +1877,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Translate PDF",
     seoTitle: "Translate PDF Free — Keep the Layout, 24 Languages",
     seoDescription:
-      "Translate PDF documents free into Spanish, French, German, Hindi and 20 more languages, keeping the layout, tables and pictures. Text goes to Google Gemini; the PDF itself never leaves your browser.",
+      "Translate PDF free into Spanish, French, German, Hindi and 20 more languages, keeping layout, tables and pictures. Only the text goes to Google Gemini.",
     seoHowTo: [
       "Drop one or more PDFs into the workspace. The file stays on your device.",
       "Pick the language. The text is sent to Google Gemini through our server, or straight from your browser with your own key.",
@@ -1900,7 +1900,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Summarize PDF",
     seoTitle: "Summarize PDF Free — AI Summary With Page Numbers",
     seoDescription:
-      "Summarize PDF documents free with AI: key points with page numbers, section by section, in 25 languages. Every figure is checked against the PDF. The file itself never leaves your browser.",
+      "Summarize PDF free with AI: key points with page numbers, section by section, in 25 languages. Each figure is checked against the PDF. The file stays local.",
     seoHowTo: [
       "Drop one or more PDFs into the workspace. The file stays on your device; scans are read with OCR.",
       "Pick the length and language. The page text goes to Google Gemini through our server, or straight from your browser with your own key.",
@@ -2087,7 +2087,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Create PDF",
     seoTitle: "EPUB to PDF Converter Free — Bookmarks Kept, No Upload",
     seoDescription:
-      "Convert EPUB e-books to PDF online free. Pick the paper, typeface and text size; chapters become bookmarks and links keep working. Runs in your browser — no upload, no sign-up.",
+      "Convert EPUB e-books to PDF free. Pick the paper, typeface and text size; chapters become bookmarks and links keep working. No upload, no sign-up.",
     seoHowTo: [
       "Choose one or more .epub files from this device.",
       "Pick the paper, margins, typeface and text size.",
@@ -2490,9 +2490,9 @@ export const TOOLS: ToolDefinition[] = [
     multiple: false,
     ordered: false,
     actionLabel: "Make photo",
-    seoTitle: "Exam Photo & Signature Resizer (SSC, UPSC, NEET, JEE, IBPS) — No Upload",
+    seoTitle: "Exam Photo & Signature Resizer — SSC, UPSC, NEET, JEE",
     seoDescription:
-      "Resize your photo and signature to the exact pixels and KB your exam form asks for. Presets for SSC, UPSC, NEET, JEE, CUET, IBPS, SBI, RRB and PAN, checked before download. Nothing is uploaded.",
+      "Resize photo and signature to the exact pixels and KB your exam form asks for. Presets for SSC, UPSC, NEET, JEE, CUET, IBPS, SBI, RRB and PAN. No upload.",
     seoHowTo: [
       "Pick your exam or form; its photo and signature rules load.",
       "Add your photo and signature. Drag and zoom to frame the photo.",
@@ -2716,7 +2716,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Make image",
-    seoTitle: "Resize Image for Instagram, YouTube and LinkedIn — No Upload",
+    seoTitle: "Resize Image for Instagram, YouTube, LinkedIn Free",
     seoDescription:
       "Make a photo the right size for Instagram posts and stories, YouTube thumbnails, LinkedIn, X and link previews. Crop or fit with a blurred border.",
     seoHowTo: [
@@ -2739,7 +2739,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Convert images",
-    seoTitle: "Image Converter: HEIC, AVIF, WebP, SVG to JPG or PNG — No Upload",
+    seoTitle: "Image Converter — HEIC, AVIF, WebP to JPG or PNG Free",
     seoDescription:
       "Convert HEIC, AVIF, WebP, GIF, BMP, SVG, JPG and PNG images to JPG, PNG or WebP in bulk. Runs in your browser, no upload.",
     seoHowTo: [
@@ -3339,7 +3339,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Get checksums",
     seoTitle: "File Checksum SHA-256 & MD5 Online — No Upload",
     seoDescription:
-      "Get the SHA-256, MD5, SHA-1, SHA-512 or CRC32 hash of any file in your browser and check it against a download page. Works on files of many GB. Nothing is uploaded.",
+      "Get the SHA-256, MD5, SHA-1, SHA-512 or CRC32 hash of any file and check it against a download page. Works on files of many GB. Nothing is uploaded.",
     seoHowTo: [
       "Add the file, even a large disk image.",
       "Paste the checksum from the download page, if you have one.",
@@ -3362,7 +3362,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Get colours",
     seoTitle: "Color Palette From Image Free — Hex Codes, No Upload",
     seoDescription:
-      "Pull the main colours from any image in your browser: hex and RGB codes, how much of the picture each covers, CSS variables and a swatch PNG. Nothing is uploaded.",
+      "Pull the main colours from any image: hex and RGB codes, how much of the picture each covers, CSS variables and a swatch PNG. Nothing is uploaded.",
     seoHowTo: [
       "Add a photo, logo or screenshot.",
       "Pick how many colours you want.",
@@ -3383,7 +3383,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Make SVG",
-    seoTitle: "PNG to SVG Converter Free — Trace Images to Vector, No Upload",
+    seoTitle: "PNG to SVG Converter Free — Image to Vector, No Upload",
     seoDescription:
       "Convert PNG or JPG to SVG in your browser. Logos, drawings and icons are traced into clean vector shapes, in colour or black and white. Nothing is uploaded.",
     seoHowTo: [
@@ -3406,7 +3406,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Make black & white",
-    seoTitle: "Black and White Image Converter Free — Grayscale Photo, No Upload",
+    seoTitle: "Black and White Image Converter Free — No Upload",
     seoDescription:
       "Convert a photo to black and white or grayscale online free. Choose soft greys, pure black and white, or dots. Runs in your browser, nothing is uploaded.",
     seoHowTo: [
@@ -3431,7 +3431,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Read barcodes",
     seoTitle: "Barcode Reader From Image Online Free — No Upload",
     seoDescription:
-      "Scan barcodes from a photo in your browser: EAN-13, UPC-A, ISBN, Code 128, Code 39, ITF, Data Matrix, PDF417, Aztec and QR. Several codes per picture. Nothing is uploaded.",
+      "Scan barcodes from a photo: EAN-13, UPC-A, ISBN, Code 128, Code 39, ITF, Data Matrix, PDF417, Aztec and QR, several per picture. Nothing is uploaded.",
     seoHowTo: [
       "Add a photo or screenshot with one or more barcodes.",
       "Click Read barcodes.",
@@ -3519,7 +3519,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to JSON",
     seoTitle: "CSV to JSON Converter Free — No Upload",
     seoDescription:
-      "Convert CSV to JSON in your browser. Commas, semicolons or tabs, quoted cells and line breaks handled; zip codes and IDs keep their leading zeros. Nothing is uploaded.",
+      "Convert CSV to JSON in your browser. Commas, semicolons or tabs, quoted cells and line breaks handled; IDs keep their leading zeros. Nothing is uploaded.",
     seoHowTo: [
       "Add one or more CSV files. The first row is used for the names.",
       "Click Convert to JSON.",
@@ -3540,7 +3540,7 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Split CSV",
-    seoTitle: "Split CSV File Online Free — Large CSV Splitter, No Upload",
+    seoTitle: "Split CSV File Free — Large CSV Splitter, No Upload",
     seoDescription:
       "Split a large CSV into smaller files in your browser. Every part keeps the header row, and quoted cells with line breaks stay whole. Nothing is uploaded.",
     seoHowTo: [
@@ -3565,7 +3565,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Merge CSV",
     seoTitle: "Merge CSV Files Online Free — Combine CSVs, No Upload",
     seoDescription:
-      "Combine multiple CSV files into one in your browser. Columns are lined up by header name, and you can add a column with each row's file name. Nothing is uploaded.",
+      "Combine multiple CSV files into one in your browser. Columns line up by header name, and you can add a column with each row's file name. No upload.",
     seoHowTo: [
       "Add two or more CSV files and put them in order.",
       "Choose whether to add a column with the file name.",
@@ -3703,7 +3703,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to CSV",
     seoTitle: "Excel to CSV Converter Free — Every Sheet, No Upload",
     seoDescription:
-      "Convert XLSX, XLS or ODS to CSV in your browser. Every visible sheet becomes its own CSV, dates and amounts stay as Excel shows them, and accents survive. Nothing is uploaded.",
+      "Convert XLSX, XLS or ODS to CSV in your browser. Each visible sheet becomes its own CSV, dates and amounts stay as Excel shows them. Nothing is uploaded.",
     seoHowTo: [
       "Add one or more spreadsheets.",
       "Click Convert to CSV.",
@@ -3727,7 +3727,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to JSON",
     seoTitle: "Excel to JSON Converter Free — No Upload",
     seoDescription:
-      "Convert XLSX, XLS or ODS to JSON in your browser. The first row names the fields, several sheets give one list each, and IDs keep their leading zeros. Nothing is uploaded.",
+      "Convert XLSX, XLS or ODS to JSON in your browser. The first row names the fields, each sheet gives one list, IDs keep leading zeros. Nothing is uploaded.",
     seoHowTo: [
       "Add a spreadsheet whose first row holds the column names.",
       "Click Convert to JSON.",
@@ -3773,7 +3773,7 @@ export const TOOLS: ToolDefinition[] = [
     actionLabel: "Convert to CSV",
     seoTitle: "JSON to CSV Converter Free — No Upload",
     seoDescription:
-      "Convert JSON or JSON Lines to CSV in your browser. Nested objects become columns, every key gets a column, and Excel opens it with accents intact. Nothing is uploaded.",
+      "Convert JSON or JSON Lines to CSV in your browser. Nested objects become columns, every key gets a column, and Excel keeps accents. Nothing is uploaded.",
     seoHowTo: [
       "Add a .json or .jsonl file.",
       "Click Convert to CSV.",
@@ -4045,9 +4045,9 @@ export const TOOLS: ToolDefinition[] = [
     multiple: true,
     ordered: false,
     actionLabel: "Make video",
-    seoTitle: "MP3 to MP4 Converter Free — Add a Picture to Audio, No Upload",
+    seoTitle: "MP3 to MP4 Converter Free — Audio + Picture, No Upload",
     seoDescription:
-      "Make a video from an MP3 and a picture in your browser. Uses the song's cover art if you add no picture. Wide, square or tall for YouTube, Instagram and WhatsApp. Nothing is uploaded.",
+      "Make an MP4 video from an MP3 and a picture, or the song's cover art. Wide, square or tall for YouTube, Instagram and WhatsApp. Nothing is uploaded.",
     seoHowTo: [
       "Add a song or recording, and a picture if you like.",
       "Pick the video's shape.",

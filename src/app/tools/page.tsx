@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 
 import { ToolDirectory } from "@/components/tool-directory";
+import { socialMeta } from "@/lib/seo/social";
 
 export const metadata: Metadata = {
   title: "All PDF and Image Tools — No Upload",
   description:
     "Every iHateUpload tool in one list. Compress, crop, convert, merge, and more. Files stay in this tab.",
   alternates: { canonical: "/tools" },
-  openGraph: {
+  ...socialMeta({
     title: "All PDF and Image Tools — No Upload",
-    description:
-      "Every iHateUpload tool in one list. Files stay in this tab.",
+    description: "Every iHateUpload tool in one list. Files stay in this tab.",
     url: "/tools",
-    type: "website",
-  },
+  }),
 };
 
 export default function ToolsIndexPage() {

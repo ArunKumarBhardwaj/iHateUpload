@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { COMPARE_ROWS, ONLY_OURS, RIVAL } from "@/lib/seo/alternatives";
 import { breadcrumbLd } from "@/lib/seo/json-ld";
 import { getTool } from "@/lib/tools";
+import { socialMeta } from "@/lib/seo/social";
 
 const TITLE = `${RIVAL.name} Alternative — iHateUpload vs ${RIVAL.name}`;
 const DESCRIPTION = `An honest ${RIVAL.name} alternative: both keep files in your browser. See where iHateUpload is ahead, where it is even, and where ${RIVAL.name} still leads, with the test behind each verdict.`;
@@ -14,12 +15,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `/alternatives/${RIVAL.slug}` },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `/alternatives/${RIVAL.slug}`,
-    type: "article",
-  },
+  ...socialMeta({ title: TITLE, description: DESCRIPTION, url: `/alternatives/${RIVAL.slug}`, type: "article" }),
 };
 
 export default function RivalPage() {

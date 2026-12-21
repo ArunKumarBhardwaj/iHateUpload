@@ -14,6 +14,7 @@ import {
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import { getTool } from "@/lib/tools";
+import { socialMeta } from "@/lib/seo/social";
 
 type LandingPageProps = PageProps<"/[landing]">;
 
@@ -36,17 +37,7 @@ export async function generateMetadata({
     title: page.seoTitle,
     description: page.seoDescription,
     alternates: { canonical: url },
-    openGraph: {
-      title: page.seoTitle,
-      description: page.seoDescription,
-      url,
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: page.seoTitle,
-      description: page.seoDescription,
-    },
+    ...socialMeta({ title: page.seoTitle, description: page.seoDescription, url }),
   };
 }
 
