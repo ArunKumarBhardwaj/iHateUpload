@@ -445,7 +445,8 @@ export type ToolOptions =
   | { kind: "split-csv"; rows: number }
   | { kind: "merge-csv"; fileColumn: boolean }
   | { kind: "audio-video"; shape: VideoShape }
-  | { kind: "compress-gif"; strength: GifStrength; scale: number; dropFrames: boolean };
+  | { kind: "compress-gif"; strength: GifStrength; scale: number; dropFrames: boolean }
+  | { kind: "add-audio"; keep: boolean; loop: boolean };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1155,6 +1156,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "audio-video", shape: "picture" };
     case "compress-gif":
       return { kind: "compress-gif", strength: "medium", scale: 100, dropFrames: false };
+    case "add-audio":
+      return { kind: "add-audio", keep: false, loop: true };
   }
 }
 
@@ -1172,6 +1175,7 @@ export function optionsReady(
       return Number.isInteger(options.rows) && options.rows >= 1;
     case "merge-csv":
     case "audio-video":
+    case "add-audio":
       return true;
     case "compress-gif":
       return [100, 75, 50].includes(options.scale);

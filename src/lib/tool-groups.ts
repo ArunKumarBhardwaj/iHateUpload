@@ -195,6 +195,7 @@ export const TOOL_GROUPS: {
       "compress-video",
       "convert-video",
       "mute-video",
+      "add-audio-to-video",
       "merge-video",
       "crop-video",
       "resize-video",

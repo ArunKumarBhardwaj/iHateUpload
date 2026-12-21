@@ -2432,6 +2432,28 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "The video has only the pictures that were filmed, so they are each shown for longer.",
     },
   ],
+  "add-audio-to-video": [
+    {
+      q: "Does the video lose quality?",
+      a: "No. Its pictures are copied exactly as they are, without being made again, so it also finishes in seconds. Only the sound is new.",
+    },
+    {
+      q: "Can I keep the video's own sound?",
+      a: "Yes. Pick Keep it, music underneath. The video's sound stays at full level and the music plays about 9 dB quieter, so speech can still be heard.",
+    },
+    {
+      q: "What if the song is shorter or longer than the video?",
+      a: "A shorter song starts again until the video ends, unless you turn looping off. A longer song is cut where the video ends and fades out over the last two seconds.",
+    },
+    {
+      q: "Which files work?",
+      a: "Videos in MP4, MOV, WebM or MKV, and sound from MP3, M4A, WAV, OGG, FLAC or another video. The result is an MP4, or a WebM when the video's own type only fits there.",
+    },
+    {
+      q: "Are my files uploaded?",
+      a: "No. The video and the song are read and joined in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
   "compress-gif": [
     {
       q: "Will my GIF still move?",

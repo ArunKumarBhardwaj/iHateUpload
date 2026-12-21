@@ -37,7 +37,7 @@ export type Opened = {
 };
 
 /** The caller disposes `input`; `withMedia` does it for you. */
-export async function openMedia(file: Blob, need: "video" | "audio"): Promise<Opened> {
+export async function openMedia(file: Blob, need: "video" | "audio" | "either"): Promise<Opened> {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   try {
     if (!(await input.canRead())) throw new Error("is not a video or audio file this tool can open");
@@ -45,6 +45,7 @@ export async function openMedia(file: Blob, need: "video" | "audio"): Promise<Op
     const audio = await input.getPrimaryAudioTrack();
     if (need === "video" && !video) throw new Error("has no video in it");
     if (need === "audio" && !audio) throw new Error("has no sound in it");
+    if (!video && !audio) throw new Error("has no video or sound in it");
     const duration = await input.computeDuration();
     if (!(duration > 0)) throw new Error("is empty");
     return { input, video, audio, duration };

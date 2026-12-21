@@ -64,6 +64,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Audio to Video | Sound plus a picture into MP4 | Uses the song's own cover art when no picture is added, else a title card; wide, square, tall or the picture's shape, with a blurred fill instead of bars; 3-minute song made in 2.5 s in Chromium | ❔ |
 | Black & White Image | Grey, two-tone or dots | Grey, automatic two-tone level (Otsu) or a manual one, Floyd-Steinberg dots; live preview; keeps size, file type and transparency | ❔ |
 | Compress GIF | Smaller animated GIF, still moving | Keeps only changed pixels per frame, exact colours when a frame fits, merges look-alike frames, keeps loop count and see-through; optional half size and dropped frames; never returns a bigger file. Synthetic 497 KB GIF: Light 127 KB pixel-identical, Medium 40 KB, Strong + half + dropped 12 KB (Chromium, its own decoder) | ❔ |
+| Add Audio to Video | Music or voice-over onto a video | Video packets copied byte for byte (no re-encode, checked against the source); replace the sound or keep it with music about 9 dB under; short songs loop, long ones cut with a 2 s fade; MP4, or WebM only when the codec needs it. 6 s test clip done in about 2.5 s in Chromium | ❔ |
 
 ## Gaps left
 

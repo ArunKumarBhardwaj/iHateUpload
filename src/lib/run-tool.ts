@@ -366,6 +366,10 @@ export async function runTool(
       );
     case "gif-to-mp4":
       return import("@/lib/gif/to-video").then((m) => m.processGifToMp4(files, onProgress));
+    case "add-audio-to-video":
+      return import("@/lib/media-tools/add-audio").then((m) =>
+        m.processAddAudio(files, onProgress, options.kind === "add-audio" ? options : { keep: false, loop: true }),
+      );
     case "compress-gif":
       return import("@/lib/gif/compress-tool").then((m) =>
         m.processCompressGif(

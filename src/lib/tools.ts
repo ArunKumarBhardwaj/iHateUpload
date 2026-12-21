@@ -152,6 +152,7 @@ export type ToolId =
   | "gif-to-mp4"
   | "compress-gif"
   | "audio-to-video"
+  | "add-audio-to-video"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -288,7 +289,8 @@ export type ToolDefinition = {
     | "split-csv"
     | "merge-csv"
     | "audio-video"
-    | "compress-gif";
+    | "compress-gif"
+    | "add-audio";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -3920,6 +3922,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "media",
     ui: "none",
+  },
+  {
+    id: "add-audio-to-video",
+    slug: "add-audio-to-video",
+    title: "Add Audio to Video",
+    shortTitle: "Add music",
+    description:
+      "Put a song or voice-over on a video, in place of its sound or under it. The picture is not touched.",
+    accept: SOUND,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Add audio",
+    seoTitle: "Add Audio to Video Free — Add Music to MP4, No Upload",
+    seoDescription:
+      "Add music or a voice-over to a video in your browser. Replace its sound or keep it under the song; music loops or fades out. No re-encoding, no upload.",
+    seoHowTo: [
+      "Add a video and a song or other sound file.",
+      "Choose to replace the video's sound or keep it under the music.",
+      "Click Add audio and download the video.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "add-audio",
   },
   {
     id: "crop-video",

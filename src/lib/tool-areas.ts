@@ -89,6 +89,7 @@ const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
   "video-to-gif": ["compress-gif", "gif-to-mp4"],
   "compress-gif": ["gif-to-mp4", "video-to-gif", "make-gif", "compress-image"],
   "audio-to-video": ["video-to-mp3", "trim-audio", "compress-video", "merge-video"],
+  "add-audio-to-video": ["mute-video", "trim-audio", "audio-to-video", "video-to-mp3", "compress-video"],
 };
 
 /** Tools for the same kind of file, the ones in the same group first. */

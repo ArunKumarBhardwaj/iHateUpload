@@ -371,6 +371,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Files are stacked in list order. Columns with the same name line up, even in a different order.";
     case "audio-video":
       return "Add one sound and one picture. With no picture, the song's own cover art is used.";
+    case "add-audio":
+      return "Add one video and one song or recording. The video's pictures are copied as they are, so nothing is lost.";
     case "compress-gif":
       return "Medium looks the same to most eyes. If the GIF is still too big for the upload limit, make it smaller or drop frames.";
     case "checksum":
@@ -509,6 +511,29 @@ export function OptionsPanel({
           disabled={disabled}
           onPick={(shape) => onOptions({ ...options, shape })}
         />
+      );
+
+    case "add-audio":
+      return (
+        <div className="space-y-5">
+          <Choice
+            label="The video's own sound"
+            value={options.keep ? "keep" : "replace"}
+            items={[
+              ["replace", "Replace it"],
+              ["keep", "Keep it, music underneath"],
+            ]}
+            disabled={disabled}
+            onPick={(pick) => onOptions({ ...options, keep: pick === "keep" })}
+          />
+          <CheckRow
+            label="Loop the music if it is shorter than the video"
+            note="Music longer than the video is cut at the end with a short fade."
+            checked={options.loop}
+            disabled={disabled}
+            onChange={(loop) => onOptions({ ...options, loop })}
+          />
+        </div>
       );
 
     case "compress-gif":

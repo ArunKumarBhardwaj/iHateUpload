@@ -98,6 +98,7 @@ function dropLabel(tool: ToolDefinition) {
   if (tool.id === "merge-pdf") return "PDFs or pictures";
   if (tool.id === "gif-to-mp4" || tool.id === "compress-gif") return "GIFs";
   if (tool.id === "audio-to-video") return "a sound and a picture";
+  if (tool.id === "add-audio-to-video") return "a video and a song";
   if (tool.id === "decrypt-file") return ".enc files";
   if (tool.kind === "file") return "files";
   if (tool.kind === "media") return tool.accept.startsWith("audio") ? "sounds or videos" : tool.multiple ? "videos" : "a video";
@@ -367,6 +368,8 @@ export function ToolWorkspace({
       ? "Add at least two spreadsheets."
       : tool.id === "merge-csv" && files.length < 2
         ? "Add at least two CSV files."
+      : tool.id === "add-audio-to-video" && files.length !== 2
+        ? files.length < 2 ? "Add a video and a song or other sound." : "Keep one video and one sound."
       : tool.id === "file-compare" && files.length !== 2
         ? files.length < 2 ? "Add a second file to compare." : "Remove files until only two remain."
         : tool.id === "duplicate-files" && files.length < 2
