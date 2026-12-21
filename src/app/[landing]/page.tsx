@@ -66,25 +66,12 @@ export default async function CompressTargetPage({
     url: siteUrl(`/${page.slug}`),
   };
 
-  const howToLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: `How to compress a PDF to ${page.label}`,
-    description: page.seoDescription,
-    step: howTo.map((text, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      text,
-    })),
-  };
-
   const others = COMPRESS_TARGETS.filter((t) => t.slug !== page.slug);
 
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:py-10">
       <OfflineNeeds tool={tool} />
       <JsonLd data={appLd} />
-      <JsonLd data={howToLd} />
       <JsonLd data={faqPageLd(page.faq)} />
       <JsonLd
         data={breadcrumbLd([

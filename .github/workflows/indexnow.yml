@@ -1,0 +1,42 @@
+# After each production deploy, tell IndexNow (Bing, Yandex, Naver, Seznam, Yep) which pages are new
+# or changed. Google reads the sitemap from robots.txt instead. Run it by hand with "all" to send every page.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page, not only new or changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      # The key file is part of the deploy; wait until the live site serves it.
+      - name: Wait for the key file
+        run: |
+          key=$(grep -o '[a-f0-9]\{32\}' src/lib/seo/index-pages.ts | head -1)
+          for i in $(seq 30); do
+            curl -fsS "https://www.ihateupload.com/$key.txt" | grep -qx "$key" && exit 0
+            sleep 10
+          done
+          echo "Key file not served yet" && exit 1
+      - name: Submit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun scripts/indexnow.ts ${{ inputs.all && '--all' || '' }}

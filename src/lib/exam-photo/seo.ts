@@ -1,6 +1,7 @@
 import type { FaqItem } from "@/lib/tool-faq";
 
 import type { ExamSpec, SlotSpec } from "./types";
+import { fitDescription, fitTitle } from "@/lib/seo/fit";
 
 function find(exam: ExamSpec, kind: SlotSpec["kind"]) {
   return exam.slots.find((s) => s.kind === kind);
@@ -37,14 +38,28 @@ export function examSeo(exam: ExamSpec) {
   const photo = find(exam, "photo");
   const sign = find(exam, "signature");
   const hasPhoto = Boolean(photo);
+  const thing = hasPhoto ? "Photo and Signature" : "Signature";
+  const labels = exam.slots.map((s) => s.label.toLowerCase());
+  const slots = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels[labels.length - 1]}` : labels[0];
   const sizes = [photo && `photo ${kb(photo)}`, sign && `signature ${kb(sign)}`]
     .filter(Boolean)
     .join(", ");
   return {
     sizes,
     heading: hasPhoto ? `${exam.name} Photo & Signature Resizer` : `${exam.name} Signature Resizer`,
-    title: `${exam.name} ${hasPhoto ? "Photo and Signature" : "Signature"} Resize (${sizes}) — No Upload`,
-    description: `Resize your ${exam.slots.map((s) => s.label.toLowerCase()).join(" and ")} for ${exam.name} (${exam.covers}): ${sizes}, JPG. Checked against the official rules before download, all in your browser.`,
+    title: fitTitle(
+      `${exam.name} ${thing} Resize (${sizes}) — No Upload`,
+      `${exam.name} ${thing} Resize (${sizes})`,
+      `${exam.name} ${thing} Resizer — No Upload`,
+      `${exam.name} ${thing.replace(" and ", " & ")} Resizer`,
+    ),
+    description: fitDescription(
+      `Resize your ${slots} for ${exam.name} (${exam.covers}): ${sizes}, JPG. Checked against the official rules before download, all in your browser.`,
+      `Resize your ${slots} for ${exam.name}: ${sizes}, JPG. Checked against the official rules before download, all in your browser.`,
+      `Resize your ${slots} for ${exam.name}: ${sizes}, JPG, checked against the official rules. Nothing is uploaded.`,
+      `${exam.name} ${slots} resizer: ${sizes}, JPG, checked against the official rules.`,
+      `${exam.name} ${slots} resizer: ${sizes}, JPG. No upload.`,
+    ),
   };
 }
 

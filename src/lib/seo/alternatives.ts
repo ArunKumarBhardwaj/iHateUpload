@@ -1,3 +1,4 @@
+import { fitDescription, fitTitle } from "@/lib/seo/fit";
 import type { ToolId } from "@/lib/tools";
 
 /**
@@ -418,4 +419,19 @@ export function comparePages(): CompareRow[] {
 
 export function getComparePage(slug: string): CompareRow | undefined {
   return COMPARE_ROWS.find((row) => row.slug === slug);
+}
+
+/** Search title and description of one side-by-side page. */
+export function compareCopy(feature: string) {
+  return {
+    title: fitTitle(
+      `${RIVAL.name} ${feature} Alternative — Side-by-Side Test`,
+      `${RIVAL.name} ${feature} Alternative, Tested`,
+      `${feature}: ${RIVAL.name} Alternative`,
+    ),
+    description: fitDescription(
+      `${feature}: iHateUpload vs ${RIVAL.name}, both in-browser with no upload. What each does, how we tested it, and the result.`,
+      `${feature}: iHateUpload vs ${RIVAL.name}, both with no upload. What each does, how we tested it, and the result.`,
+    ),
+  };
 }

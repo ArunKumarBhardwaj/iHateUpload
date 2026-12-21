@@ -60,13 +60,6 @@ export default async function ExamPhotoPage({ params }: ExamPageProps) {
     description,
     url: siteUrl(`/exam-photo/${exam.slug}`),
   };
-  const howToLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: `How to resize images for ${exam.name}`,
-    description,
-    step: howTo.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
-  };
 
   // One trail feeds both the visible breadcrumb and its structured data, so they can't drift apart.
   const trail = [
@@ -78,7 +71,6 @@ export default async function ExamPhotoPage({ params }: ExamPageProps) {
   return (
     <div className="mx-auto max-w-[90rem] px-6 py-8 sm:py-10">
       <JsonLd data={appLd} />
-      <JsonLd data={howToLd} />
       <JsonLd data={faqPageLd(faq)} />
       <JsonLd data={breadcrumbLd(trail)} />
 

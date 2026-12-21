@@ -124,23 +124,10 @@ export default async function ToolPage({ params }: ToolPageProps) {
     ],
   };
 
-  const howToLd = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: `How to use ${tool.title}`,
-    description: tool.seoDescription,
-    step: tool.seoHowTo.map((text, index) => ({
-      "@type": "HowToStep",
-      position: index + 1,
-      text,
-    })),
-  };
-
   return (
     <div className="group/tool mx-auto max-w-[84rem] px-5 py-4 sm:px-8 sm:py-6">
       <OfflineNeeds tool={tool} />
       <JsonLd data={jsonLd} />
-      <JsonLd data={howToLd} />
       <JsonLd data={faqPageLd(faq)} />
       <JsonLd
         data={breadcrumbLd([

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { CompareList, VerdictBadge } from "@/components/seo/compare";
 import { JsonLd } from "@/components/seo/json-ld";
-import { comparePages, getComparePage, RIVAL } from "@/lib/seo/alternatives";
+import { compareCopy, comparePages, getComparePage, RIVAL } from "@/lib/seo/alternatives";
 import { breadcrumbLd } from "@/lib/seo/json-ld";
 import { getTool } from "@/lib/tools";
 import { socialMeta } from "@/lib/seo/social";
@@ -17,12 +17,6 @@ export function generateStaticParams() {
   return comparePages().map((row) => ({ feature: row.slug! }));
 }
 
-function copy(feature: string) {
-  return {
-    title: `${RIVAL.name} ${feature} Alternative — Side-by-Side Test`,
-    description: `${feature}: iHateUpload vs ${RIVAL.name}, both in-browser with no upload. What each does, how we tested it, and the result.`,
-  };
-}
 
 export async function generateMetadata({
   params,
@@ -30,7 +24,7 @@ export async function generateMetadata({
   const { feature } = await params;
   const row = getComparePage(feature);
   if (!row) return {};
-  const { title, description } = copy(row.feature);
+  const { title, description } = compareCopy(row.feature);
   const url = `/alternatives/${RIVAL.slug}/${row.slug}`;
   return {
     title,

@@ -1,7 +1,12 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 
 import sitemap from "@/app/sitemap";
-import { clip } from "@/lib/seo/share-card";
+import { indexPages, INDEXNOW_KEY } from "@/lib/seo/index-pages";
+import { EXAMS } from "@/lib/exam-photo/specs";
+import { examSeo } from "@/lib/exam-photo/seo";
+import { compareCopy, comparePages } from "@/lib/seo/alternatives";
+import { clip } from "@/lib/seo/fit";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
 import { TOOLS } from "@/lib/tools";
@@ -62,6 +67,20 @@ describe("tool page SEO", () => {
   });
 });
 
+describe("other landing pages", () => {
+  test("exam and comparison pages fit in a search result too", () => {
+    const pages = [
+      ...EXAMS.map((e) => ({ id: e.slug, ...examSeo(e) })),
+      ...comparePages().map((r) => ({ id: r.slug!, ...compareCopy(r.feature) })),
+    ];
+    const long = pages.flatMap((p) => [
+      ...((p.title + SUFFIX).length > TITLE_MAX ? [`${p.id} title ${(p.title + SUFFIX).length}`] : []),
+      ...(p.description.length > DESCRIPTION_MAX ? [`${p.id} description ${p.description.length}`] : []),
+    ]);
+    expect(long).toEqual([]);
+  });
+});
+
 describe("share card text", () => {
   test("short text is kept whole", () => {
     expect(clip("Merge PDF", 60)).toBe("Merge PDF");
@@ -71,5 +90,30 @@ describe("share card text", () => {
     const out = clip("Convert PDF tables to Excel with real cells and dates that stay dates", 30);
     expect(out.length).toBeLessThanOrEqual(30);
     expect(out).toBe("Convert PDF tables to Excel…");
+  });
+});
+
+describe("search engine indexing", () => {
+  test("every sitemap page has a fingerprint, and nothing else does", () => {
+    expect(Object.keys(indexPages()).sort()).toEqual(sitemap().map((e) => e.url).sort());
+  });
+
+  test("the IndexNow key file is published at the site root", () => {
+    expect(INDEXNOW_KEY).toMatch(/^[a-f0-9]{32}$/);
+    expect(readFileSync(`public/${INDEXNOW_KEY}.txt`, "utf8")).toBe(INDEXNOW_KEY);
+  });
+
+  test("a tool's fingerprint moves when its search text changes, and only its own", () => {
+    const before = indexPages();
+    const tool = TOOLS[0];
+    const saved = tool.seoTitle;
+    tool.seoTitle = saved + " changed";
+    try {
+      const after = indexPages();
+      const moved = Object.keys(after).filter((url) => after[url] !== before[url]);
+      expect(moved).toEqual([siteUrl(`/tools/${tool.slug}`)]);
+    } finally {
+      tool.seoTitle = saved;
+    }
   });
 });

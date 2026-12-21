@@ -9,7 +9,7 @@ import { getTool } from "@/lib/tools";
 import { socialMeta } from "@/lib/seo/social";
 
 const TITLE = `${RIVAL.name} Alternative — iHateUpload vs ${RIVAL.name}`;
-const DESCRIPTION = `An honest ${RIVAL.name} alternative: both keep files in your browser. See where iHateUpload is ahead, where it is even, and where ${RIVAL.name} still leads, with the test behind each verdict.`;
+const DESCRIPTION = `An honest ${RIVAL.name} alternative: both keep files in your browser. Where iHateUpload is ahead, even or behind, with the test behind each verdict.`;
 
 export const metadata: Metadata = {
   title: TITLE,

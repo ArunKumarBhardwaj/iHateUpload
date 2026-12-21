@@ -1,15 +1,9 @@
 import { ImageResponse } from "next/og";
 
+import { clip } from "@/lib/seo/fit";
+
 /** Share-card size used by Facebook, LinkedIn, X and WhatsApp previews. */
 export const SHARE_SIZE = { width: 1200, height: 630 };
-
-/** Cut text to `max` characters on a word boundary. */
-export function clip(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max - 1);
-  const space = cut.lastIndexOf(" ");
-  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,.;:—-]+$/, "")}…`;
-}
 
 /** The picture a link preview shows: brand, headline, one line of detail. */
 export function shareCard({ kicker, title, detail }: { kicker: string; title: string; detail: string }) {
