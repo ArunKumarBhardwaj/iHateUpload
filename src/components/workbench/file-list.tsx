@@ -121,7 +121,7 @@ export function FileList({
           return (
           <li
             key={file.id}
-            className="flex flex-col gap-2 rounded-xl border border-ink/10 bg-background p-2.5 lg:w-52 lg:border-ink/5 lg:bg-card lg:shadow-[0_12px_30px_-18px_rgb(27_42_68/0.35)]"
+            className="flex flex-col gap-2 rounded-xl border border-ink/10 bg-background p-2.5 lg:w-52 lg:border-ink/5 lg:bg-card lg:shadow-[0_12px_30px_-18px_rgb(31_29_38/0.35)]"
           >
             <Thumbnail
               state={preview.thumbnail}

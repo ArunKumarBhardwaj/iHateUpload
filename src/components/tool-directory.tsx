@@ -8,12 +8,13 @@ import { StarTool, useMyTools } from "@/components/star-tool";
 import { ToolIcon } from "@/components/tool-icon";
 import { SegmentedTabs } from "@/components/ui/segmented-tabs";
 import { change } from "@/lib/my-tools";
-import { AREAS, areaForHash, knownTools, type AreaId } from "@/lib/tool-areas";
+import { knownTools } from "@/lib/tool-areas";
+import { folderForHash, folders, type FolderId } from "@/lib/tool-folders";
 import { searchTools } from "@/lib/tool-search";
 import { TOOLS, type ToolDefinition } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
-type Tab = "all" | "yours" | AreaId;
+type Tab = "all" | "yours" | FolderId;
 
 /**
  * Every tool, sorted by the job it does. The tabs narrow it to one kind of file and the box searches
@@ -28,11 +29,11 @@ export function ToolDirectory() {
   const mine = useMyTools();
   const yours = useMemo(() => knownTools([...new Set([...mine.starred, ...mine.recent])]), [mine]);
 
-  const target = areaForHash(hash);
-  const tab: Tab = picked?.hash === hash ? picked.key : (target?.area ?? "all");
+  const target = folderForHash(hash);
+  const tab: Tab = picked?.hash === hash ? picked.key : (target?.folder ?? "all");
 
-  const section = target?.section;
-  const area = target?.area;
+  const section = target?.group;
+  const area = target?.folder;
   useEffect(() => {
     // The other kinds are hidden by now, so the browser's own jump to the address is out of date.
     if (section) document.getElementById(section)?.scrollIntoView();
@@ -44,15 +45,15 @@ export function ToolDirectory() {
   const tabs: { key: Tab; label: string }[] = [
     { key: "all", label: "Everything" },
     ...(yours.length ? [{ key: "yours" as const, label: "Yours" }] : []),
-    ...AREAS.map(({ id, title }) => ({ key: id, label: title })),
+    ...folders.map(({ id, title }) => ({ key: id, label: title })),
   ];
 
   return (
     <div>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <h1 className="text-5xl leading-none font-bold sm:text-6xl">All {TOOLS.length} tools</h1>
+        <h1 className="text-3xl leading-tight font-bold">All {TOOLS.length} tools</h1>
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute top-1/2 left-4.5 size-5 -translate-y-1/2 text-ink/45" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-4.5 size-4.5 -translate-y-1/2 text-ink/45" aria-hidden />
           <input
             type="search"
             value={query}
@@ -63,17 +64,17 @@ export function ToolDirectory() {
             onKeyDown={(event) => {
               if (event.key === "Escape") setQuery("");
             }}
-            className="float h-13 w-full rounded-full pr-12 pl-12 text-base text-ink placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full bg-secondary rounded-full pr-12 pl-12 text-base text-ink placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden"
           />
           {query ? (
-            <button type="button" aria-label="Clear" onClick={() => setQuery("")} className="pressable absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/60 hover:bg-ink/[0.06] hover:text-ink">
+            <button type="button" aria-label="Clear" onClick={() => setQuery("")} className="pressable absolute top-1/2 right-1 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/60 hover:bg-ink/[0.06] hover:text-ink">
               <X className="size-4.5" aria-hidden />
             </button>
           ) : null}
         </div>
       </div>
 
-      <div className="-mx-5 mt-7 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+      <div className="-mx-5 mt-5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
         <SegmentedTabs
           label="Kinds of tools"
           items={tabs}
@@ -87,8 +88,8 @@ export function ToolDirectory() {
 
       <div className="mt-6 space-y-5">
         {needle ? (
-          <div className="float rounded-[1.75rem] p-4 sm:p-7">
-            <p className="px-2 pb-3 text-muted-foreground" aria-live="polite">
+          <div className="pt-2">
+            <p className="pb-3 text-muted-foreground" aria-live="polite">
               {matches.length
                 ? `${matches.length} ${matches.length === 1 ? "tool matches" : "tools match"} “${needle}”.`
                 : `No tool matches “${needle}”. Try a format like PDF, JPG or Word.`}
@@ -98,8 +99,8 @@ export function ToolDirectory() {
         ) : null}
 
         {yours.length ? (
-          <div hidden={Boolean(needle) || tab !== "yours"} className="float rounded-[1.75rem] p-4 sm:p-7">
-            <p className="px-2 pb-3 text-muted-foreground">Starred first, then the ones you used last. Kept in this browser only.</p>
+          <div hidden={Boolean(needle) || tab !== "yours"} className="pt-2">
+            <p className="pb-3 text-muted-foreground">Starred first, then the ones you used last. Kept in this browser only.</p>
             <ToolList tools={yours} wide />
             {mine.recent.length ? (
               <button type="button" onClick={() => change((now) => ({ ...now, recent: [] }))} className="pressable mt-4 px-2 text-sm text-muted-foreground underline underline-offset-4 hover:text-ink">
@@ -109,30 +110,28 @@ export function ToolDirectory() {
           </div>
         ) : null}
 
-        {AREAS.map((area) => (
+        {folders.map((folder) => (
           <section
-            key={area.id}
-            id={area.id === "files" ? undefined : area.id}
-            aria-labelledby={`area-${area.id}`}
-            hidden={Boolean(needle) || (tab !== "all" && tab !== area.id)}
-            className="float scroll-mt-24 rounded-[1.75rem] px-4 pt-6 pb-2 sm:px-8 sm:pt-8"
+            key={folder.id}
+            id={folder.id}
+            aria-labelledby={`folder-${folder.id}`}
+            hidden={Boolean(needle) || (tab !== "all" && tab !== folder.id)}
+            className="scroll-mt-24 pt-4"
           >
-            <h2 id={`area-${area.id}`} className="px-2 pb-5 text-4xl leading-none font-bold">
-              {area.title}
+            <h2 id={`folder-${folder.id}`} className="pb-3 text-[1.375rem] leading-none font-bold">
+              {folder.title}
             </h2>
-            {area.sections.map((part) => (
+            {folder.sections.map((group) => (
               <section
-                key={part.id}
-                // A group shown in two areas keeps its address in the first.
-                id={areaForHash(part.id)?.area === area.id ? part.id : undefined}
-                aria-label={part.title}
-                className="grid scroll-mt-20 gap-x-8 gap-y-2 border-t border-ink/8 py-5 lg:grid-cols-[11rem_minmax(0,1fr)] 2xl:grid-cols-[14rem_minmax(0,1fr)]"
+                key={group.id}
+                id={group.id}
+                aria-labelledby={`group-${group.id}`}
+                className="grid scroll-mt-20 gap-x-8 gap-y-1 border-t border-ink/10 py-4 lg:grid-cols-[11rem_minmax(0,1fr)] 2xl:grid-cols-[14rem_minmax(0,1fr)]"
               >
-                <div className="px-2">
-                  <h3 className="font-display text-xl leading-tight font-bold">{part.title}</h3>
-                  <p className="mt-1 text-sm leading-snug text-muted-foreground">{part.description}</p>
-                </div>
-                <ToolList tools={part.tools} />
+                <h3 id={`group-${group.id}`} className="pt-3 text-[15px] leading-tight font-semibold">
+                  {group.title}
+                </h3>
+                <ToolList tools={group.tools} />
               </section>
             ))}
           </section>
@@ -151,12 +150,12 @@ export function ToolDirectory() {
 
 function ToolList({ tools, wide = false }: { tools: readonly ToolDefinition[]; wide?: boolean }) {
   return (
-    <ul className={cn("grid grid-cols-3 gap-y-1 sm:grid-cols-2 sm:gap-x-2 md:grid-cols-3", wide && "xl:grid-cols-4")}>
+    <ul className={cn("-mx-2 grid grid-cols-2 gap-x-2 md:grid-cols-3", wide && "xl:grid-cols-4")}>
       {tools.map((tool) => (
         <li key={tool.id} className="group/card relative">
-          <Link href={`/tools/${tool.slug}`} title={tool.description} className="pressable flex h-full min-h-15 items-center gap-3 rounded-2xl px-2 py-1.5 hover:bg-ink/[0.04] max-sm:flex-col max-sm:gap-1.5 max-sm:px-0.5 max-sm:py-2.5 max-sm:text-center sm:pr-9">
-            <ToolIcon id={tool.id} className="size-14 sm:size-12" />
-            <span className="min-w-0 text-[13px] leading-tight font-semibold sm:text-base">{tool.title}</span>
+          <Link href={`/tools/${tool.slug}`} title={tool.description} className="pressable flex h-full min-h-12 items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-ink/[0.04] sm:pr-9">
+            <ToolIcon id={tool.id} className="size-6" />
+            <span className="min-w-0 text-[15px] leading-tight font-medium">{tool.title}</span>
           </Link>
           {/* Quiet until the tool is pointed at; phones star from the tool's own page. */}
           <StarTool

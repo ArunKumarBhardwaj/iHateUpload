@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { AREAS, areaForHash } from "./tool-areas";
+import { folderForHash, folders } from "./tool-folders";
 import { OLD_GROUP_IDS, TOOL_GROUPS } from "./tool-groups";
 import { searchTools } from "./tool-search";
 import { TOOLS } from "./tools";
@@ -38,10 +38,12 @@ test("nonsense finds nothing", () => {
   expect(searchTools("  ")).toEqual([]);
 });
 
-test("every tool is in an area, and every old address still leads somewhere", () => {
-  const shown = new Set(AREAS.flatMap((area) => area.sections.flatMap((s) => s.tools.map((t) => t.id))));
-  expect(shown.size).toBe(TOOLS.length);
-  for (const id of [...TOOL_GROUPS.map((g) => g.id), ...Object.keys(OLD_GROUP_IDS)]) expect(areaForHash(id)?.section, id).toBeDefined();
-  expect(areaForHash("files")).toEqual({ area: "files", section: "files" });
-  expect(areaForHash("nope")).toBeUndefined();
+test("every tool is in a folder, and every old address still leads somewhere", () => {
+  expect(new Set(folders.flatMap((folder) => folder.tools)).size).toBe(TOOLS.length);
+  for (const id of [...TOOL_GROUPS.map((g) => g.id), ...Object.keys(OLD_GROUP_IDS), "media"]) expect(folderForHash(id), id).toBeDefined();
+  expect(folderForHash("private")).toEqual({ folder: "pdf", group: "security" });
+  expect(folderForHash("files")).toEqual({ folder: "files" });
+  expect(folderForHash("nope")).toBeUndefined();
+  const ids = folders.flatMap((folder) => [folder.id, ...folder.sections.map((section) => section.id)]);
+  expect(new Set(ids).size).toBe(ids.length);
 });

@@ -4,13 +4,13 @@ import type { FaqItem } from "@/lib/tool-faq";
 export function FaqSection({ items }: { items: FaqItem[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="mt-20">
-      <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">
+    <section className="mt-12">
+      <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
         Frequently asked questions
       </h2>
-      <div className="float mt-6 divide-y divide-ink/8 rounded-[1.75rem]">
+      <div className="mt-3 divide-y divide-ink/12 border-y border-ink/12">
         {items.map((item) => (
-          <details key={item.q} className="group px-5 py-5 sm:px-7">
+          <details key={item.q} className="group py-4">
             <summary className="cursor-pointer text-base font-semibold text-ink marker:text-ink/30">
               {item.q}
             </summary>

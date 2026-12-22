@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function ToolsIndexPage() {
   return (
-    <div className="mx-auto max-w-[84rem] px-5 py-8 sm:px-8 sm:py-12">
+    <div className="mx-auto max-w-[84rem] px-5 py-6 sm:px-8 sm:py-8">
       <ToolDirectory />
     </div>
   );

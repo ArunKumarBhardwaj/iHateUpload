@@ -1,6 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { FooterClaims } from "@/components/footer-claims";
+import { Logo } from "@/components/logo";
 
 export function SiteFooter() {
   return (
@@ -13,7 +14,7 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="mt-4 flex flex-wrap-reverse items-center justify-between gap-x-8 gap-y-3 border-t border-ink/10 pt-3 text-muted-foreground">
-          <Link href="/" className="font-display text-lg font-bold tracking-tight text-ink">iHateUpload</Link>
+          <Link href="/" aria-label="iHateUpload home" className="flex text-lg text-ink"><Logo /></Link>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-5 [&_a]:py-2 [&_a:hover]:text-signal-ink">
             <Link href="/tools">All tools</Link>
             <Link href="/tools/workflow">Workflow</Link>

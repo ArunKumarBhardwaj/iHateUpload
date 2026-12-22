@@ -75,7 +75,7 @@ export function PdfStudio() {
 
   return <fieldset disabled={busy} className="min-w-0 space-y-5 rounded-2xl border bg-card p-5">
     <div className="flex flex-wrap items-center gap-2">
-      <label className="cursor-pointer rounded-xl bg-primary px-4 py-2 font-medium text-white focus-within:ring-2">
+      <label className="cursor-pointer rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground focus-within:ring-2">
         {busy ? "Working…" : "Add PDFs"}
         <input className="sr-only" type="file" multiple accept=".pdf,application/pdf" onChange={e => {
           const files = Array.from(e.target.files ?? []);
@@ -92,7 +92,7 @@ export function PdfStudio() {
     {error && <p role="alert">{error}</p>}
     <p className="text-sm text-muted-foreground">Add one or more PDFs. Use the arrows to reorder pages or select pages to save separately.</p>
     <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-3">
-      {pages.map((page, i) => <div key={page.id} className="min-w-0 rounded-xl border bg-background p-2 has-checked:border-primary">
+      {pages.map((page, i) => <div key={page.id} className="min-w-0 rounded-xl border bg-background p-2 has-checked:border-signal">
         <label className="block cursor-pointer">
           <span className="flex items-center gap-2 text-sm"><input type="checkbox" checked={page.selected} onChange={() => setPages(pages.map(p => p === page ? { ...p, selected: !p.selected } : p))} /> Page {i + 1}</span>
           <span className="my-2 block aspect-square bg-contain bg-center bg-no-repeat" style={{ backgroundImage: page.url && "url(" + page.url + ")", transform: "rotate(" + page.turn + "deg)" }} />

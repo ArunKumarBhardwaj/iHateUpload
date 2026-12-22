@@ -139,12 +139,12 @@ export default async function ToolPage({ params }: ToolPageProps) {
       {/* Small enough that the drop area, the reason people came, is on the first screen. Once a file
           is open on a wide screen, the settings card carries the name and this makes room. */}
       <div className="mb-5 flex items-start gap-3 sm:mb-6 sm:items-center sm:gap-4 lg:group-has-data-panes/tool:hidden">
-        {Editor ? <ToolIcon id={tool.id} className="size-13 sm:size-20" /> : null}
+        {Editor ? <ToolIcon id={tool.id} className="size-10 sm:size-12" /> : null}
         <div className="min-w-0 flex-1">
-          <h1 className="text-balance text-[1.9rem] leading-none font-bold text-ink sm:text-5xl">
+          <h1 className="text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
             {tool.title}
           </h1>
-          <p className="mt-1.5 max-w-3xl text-[15px] leading-snug text-muted-foreground sm:mt-2 sm:text-base">
+          <p className="mt-1 max-w-3xl text-[15px] leading-snug text-muted-foreground sm:text-base">
             {tool.description}
           </p>
         </div>
@@ -156,20 +156,20 @@ export default async function ToolPage({ params }: ToolPageProps) {
         <EditorUse key={tool.id} id={tool.id}><Editor /></EditorUse>
       ) : <ToolWorkspace key={tool.id} tool={tool} />}
 
-      <section className="mt-20">
-        <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">
+      <section className="mt-12">
+        <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
           How to use {tool.title}
         </h2>
-        <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {tool.seoHowTo.map((step, index) => (
             <li
               key={step}
-              className="float rounded-[1.5rem] p-6"
+              className="float flex gap-3 rounded-2xl p-4 sm:block"
             >
-              <p className="font-display text-4xl leading-none font-bold text-signal tabular-nums">
+              <p className="font-display text-xl leading-tight font-bold text-signal tabular-nums">
                 {index + 1}
               </p>
-              <p className="mt-3 leading-relaxed text-ink">{step}</p>
+              <p className="text-[15px] leading-relaxed text-ink sm:mt-1.5">{step}</p>
             </li>
           ))}
         </ol>
@@ -186,12 +186,12 @@ export default async function ToolPage({ params }: ToolPageProps) {
       <FaqSection items={faq} />
 
       {related.length > 0 && (
-        <section className="mt-20">
-          <h2 className="text-balance text-4xl leading-none font-bold text-ink sm:text-5xl">
+        <section className="mt-12">
+          <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
             {related.some(item => item.kind !== tool.kind) ? "Related tools" :
               `Related ${tool.kind === "pdf" ? "PDF" : tool.kind === "media" ? "video and audio" : tool.kind} tools`}
           </h2>
-          <div className="mt-5">
+          <div className="mt-4">
             <ToolCardGrid tools={related} />
           </div>
         </section>

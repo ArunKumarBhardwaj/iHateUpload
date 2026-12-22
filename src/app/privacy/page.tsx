@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal-ink">
         Company
       </p>
-      <h1 className="mt-2 text-4xl font-semibold leading-tight tracking-tight text-ink">
+      <h1 className="mt-2 text-3xl leading-tight font-bold text-ink">
         Privacy
       </h1>
       <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
       <h2
         id="check"
-        className="mt-12 scroll-mt-24 text-2xl font-semibold tracking-tight text-ink"
+        className="mt-12 scroll-mt-24 text-xl font-bold text-ink sm:text-[1.375rem]"
       >
         Check it yourself
       </h2>

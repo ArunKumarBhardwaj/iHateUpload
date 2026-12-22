@@ -5,31 +5,35 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f2f4f7;
-  --foreground: #171b22;
+  --background: #f5f4f7;
+  --foreground: #1d1b22;
   --card: #ffffff;
-  --card-foreground: #171b22;
+  --card-foreground: #1d1b22;
   --popover: #ffffff;
-  --popover-foreground: #171b22;
-  --primary: #1f64ea;
+  --popover-foreground: #1d1b22;
+  --primary: #5a45d6;
   --primary-foreground: #ffffff;
-  --secondary: #eceff4;
-  --secondary-foreground: #171b22;
-  --muted: #eceff4;
-  --muted-foreground: #4a5361;
-  --accent: #1f64ea;
+  --secondary: #efedf3;
+  --secondary-foreground: #1d1b22;
+  --muted: #efedf3;
+  --muted-foreground: #56525f;
+  --accent: #4b3fd1;
   --accent-foreground: #ffffff;
   --destructive: #be123c;
-  --border: #dfe4ec;
-  --input: #ccd3de;
-  --ring: #1f64ea;
+  --border: #e2dfe8;
+  --input: #cfcbd8;
+  --ring: #4b3fd1;
   --radius: 1rem;
-  --ink: #171b22;
+  --ink: #1d1b22;
   /* The well a document lies in, a step darker than the page. */
-  --surface: #e6eaf1;
+  --surface: #e8e5ee;
   /* The one interaction colour: main buttons, selection, drag, active step. */
-  --signal: #1f64ea;
-  --signal-ink: #1a55c9;
+  --signal: #4b3fd1;
+  --signal-ink: #4035b8;
+  /* The dark header and sidebar around every page. A line under the header keeps them apart. */
+  --frame: #1f1d26;
+  /* The home page banner. */
+  --banner: #d9ceff;
 }
 
 @theme inline {
@@ -55,6 +59,8 @@
   --color-surface: var(--surface);
   --color-signal: var(--signal);
   --color-signal-ink: var(--signal-ink);
+  --color-frame: var(--frame);
+  --color-banner: var(--banner);
   --font-sans: var(--font-geist-extra), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-gabarito-extra), var(--font-gabarito), var(--font-geist), ui-sans-serif, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
@@ -79,8 +85,8 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    background-color: var(--background);
+    @apply text-foreground antialiased;
+    background-color: var(--card);
     font-family: var(--font-sans);
   }
 
@@ -91,7 +97,7 @@
   }
 
   ::selection {
-    background-color: rgb(31 100 234 / 0.18);
+    background-color: rgb(90 69 214 / 0.2);
     color: var(--ink);
   }
 
@@ -102,30 +108,62 @@
   }
 }
 
-/* White cards sit just above the page. */
+/* Everything inside the dark frame reads light on dark, icons included. */
+@utility frame {
+  --ink: #f6f4fa;
+  --card: #35323f;
+  --muted-foreground: #bbb6c7;
+  --signal: #c4b5ff;
+  --signal-ink: #c4b5ff;
+  --kind-pdf: #ff8078;
+  --kind-image: #4fd0c2;
+  --kind-media: #b79bff;
+  --kind-file: #f0b252;
+  --kind-text: #93b4ff;
+  background-color: var(--frame);
+  color: var(--ink);
+}
+
+/* A card is a thin outline on the white page, as on the home page. */
 @utility float {
   background-color: var(--card);
-  box-shadow:
-    0 1px 2px rgb(27 42 68 / 0.07),
-    0 14px 32px -18px rgb(27 42 68 / 0.2);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 /* The main button: lit from above, with a little of its own colour under it. */
 @utility glossy {
-  background-image: linear-gradient(#2f72f2, #1a59dc);
+  background-image: linear-gradient(#6853e4, #5140cb);
   color: #fff;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    0 6px 16px -6px rgb(31 100 234 / 0.6);
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 6px 16px -6px rgb(90 69 214 / 0.55);
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background-image: linear-gradient(#2868e6, #164fc7);
+      background-image: linear-gradient(#5d49d8, #4737b8);
     }
   }
 }
 
 @layer utilities {
+  /* The sidebar's second level arrives from the side its button points to. */
+  .slide-in {
+    animation: slide-in 180ms var(--ease-out);
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide-in {
+      animation: none;
+    }
+  }
+
   /* Taps answer at once: a quick squeeze on press, eased out so it settles. */
   .pressable {
     transition-property: transform, color, background-color, border-color,
@@ -136,17 +174,6 @@
 
   .pressable:active {
     transform: scale(0.97);
-  }
-
-  /* Hover lift only where a real pointer can hover, so taps don't stick. */
-  @media (hover: hover) and (pointer: fine) {
-    .lift:hover {
-      transform: translateY(-2px);
-    }
-
-    .lift:active {
-      transform: translateY(-2px) scale(0.98);
-    }
   }
 
   /* A quick fade for text that swaps in place. */
@@ -166,9 +193,7 @@
       animation: none;
     }
 
-    .pressable:active,
-    .lift:hover,
-    .lift:active {
+    .pressable:active {
       transform: none;
     }
   }

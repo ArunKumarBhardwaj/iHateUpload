@@ -68,7 +68,7 @@ export function ShareInbox() {
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal-ink">Shared with iHateUpload</p>
       {state.status === "ready" ? (
         <>
-          <h1 className="mt-2 font-display text-4xl font-semibold leading-tight tracking-tight text-ink">What should it become?</h1>
+          <h1 className="mt-2 font-display text-3xl leading-tight font-bold text-ink">What should it become?</h1>
           <ul className="mt-5 space-y-1 text-sm text-ink/70" aria-label="Shared files">
             {files.map((f, i) => (
               <li key={`${f.name}-${i}`} className="flex justify-between gap-3">

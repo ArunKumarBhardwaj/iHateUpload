@@ -70,7 +70,7 @@ export default function WorkflowPage() {
       />
 
       <div className="mx-auto mb-8 flex max-w-2xl flex-col items-center text-center">
-        <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+        <h1 className="text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
           Workflow Builder
         </h1>
         <p className="mt-2 text-balance text-base text-muted-foreground sm:text-lg">

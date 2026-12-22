@@ -30,7 +30,7 @@ export function FileInspector() {
             setFile(event.dataTransfer.files[0]);
           }}
         >
-          <FileSearch className="size-9 text-primary" />
+          <FileSearch className="size-9 text-signal-ink" />
           <Button size="lg" onClick={() => picker.current?.click()}>Choose file</Button>
           <input
             hidden

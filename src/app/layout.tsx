@@ -6,7 +6,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { SiteSidebar } from "@/components/site-sidebar";
-import { IconDefs } from "@/components/tool-icon";
 import { SITE_ORIGIN } from "@/lib/site";
 import { ServiceWorkerRegister } from "@/lib/sw-register";
 
@@ -98,7 +97,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sans.variable} ${sansExtra.variable} ${display.variable} ${displayExtra.variable} h-full`}
     >
       <body className="relative flex min-h-full flex-col font-sans">
-        <IconDefs />
         <SiteNav />
         <div className="group/shell flex flex-1">
           <SiteSidebar />

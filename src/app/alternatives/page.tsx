@@ -27,7 +27,7 @@ export default function AlternativesPage() {
           { name: "Alternatives", path: "/alternatives" },
         ])}
       />
-      <h1 className="text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h1 className="text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
         {TITLE}
       </h1>
       <p className="mt-3 text-base leading-relaxed text-muted-foreground">

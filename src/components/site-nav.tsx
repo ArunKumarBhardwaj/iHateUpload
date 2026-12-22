@@ -7,6 +7,7 @@ import { Menu, Search, X } from "lucide-react";
 
 import { ToolBrowser } from "@/components/site-sidebar";
 import { useMyTools } from "@/components/star-tool";
+import { Logo } from "@/components/logo";
 import { ToolIcon } from "@/components/tool-icon";
 import { knownTools, POPULAR } from "@/lib/tool-areas";
 import { searchTools } from "@/lib/tool-search";
@@ -51,22 +52,22 @@ export function SiteNav() {
     );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-card font-sans text-ink">
-      <nav aria-label="Main" className="flex h-16 items-center gap-0.5 px-2 sm:gap-1 sm:px-6">
-        <button type="button" className="mr-1 grid size-10 shrink-0 place-items-center rounded-xl hover:bg-secondary lg:hidden"
+    <header className="sticky top-0 z-40 font-sans">
+      <nav aria-label="Main" className="frame border-b border-ink/25 flex h-16 items-center gap-0.5 px-2 sm:gap-1 sm:px-6">
+        <button type="button" className="mr-1 grid size-10 shrink-0 place-items-center rounded-xl hover:bg-ink/5 lg:hidden"
           aria-label="Open toolbox" aria-haspopup="dialog" aria-expanded={browsing}
           onClick={() => { drawer.current?.showModal(); setBrowsing(true); }}>
           <Menu className="size-5" />
         </button>
-        <Link href="/" aria-label="iHateUpload home" className="pressable mr-auto font-display text-[1.45rem] leading-none font-bold tracking-[-0.03em] sm:text-[1.6rem] lg:mr-0 lg:w-58">
-          iHateUpload
+        <Link href="/" aria-label="iHateUpload home" className="pressable mr-auto flex text-[1.35rem] sm:text-[1.5rem] lg:mr-0 lg:w-58">
+          <Logo onDark />
         </Link>
         {/* Looks like the search box it opens, and starts where the page starts, beside the sidebar. */}
         <button
           type="button"
           aria-haspopup="dialog"
           onClick={show}
-          className="mr-auto ml-6 hidden h-11 w-full max-w-md items-center gap-3 rounded-full bg-secondary px-4.5 text-[15px] text-muted-foreground transition-colors hover:bg-surface lg:flex"
+          className="mr-auto ml-6 hidden h-11 w-full max-w-md items-center gap-3 rounded-full bg-card px-4.5 text-[15px] text-muted-foreground transition-colors hover:text-ink lg:flex"
         >
           <Search className="size-[1.1rem]" aria-hidden />
           Search {TOOLS.length} tools
@@ -88,7 +89,7 @@ export function SiteNav() {
 
       <dialog ref={drawer} aria-label="Toolbox" onClose={() => setBrowsing(false)}
         onClick={event => { if (event.target === event.currentTarget) closeDrawer(); }}
-        className="m-0 h-dvh max-h-none w-[min(21rem,90vw)] max-w-none bg-card p-0 text-ink backdrop:bg-ink/35">
+        className="m-0 h-dvh max-h-none w-[min(21rem,90vw)] max-w-none frame p-0 backdrop:bg-black/40">
         {browsing && <ToolBrowser onClose={closeDrawer} />}
       </dialog>
       <dialog
@@ -98,7 +99,7 @@ export function SiteNav() {
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-[#1b2a44]/35 sm:px-6 sm:pt-[12vh]"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-ink backdrop:bg-frame/45 sm:px-6 sm:pt-[12vh]"
       >
         {open ? <SearchPanel onClose={close} /> : null}
       </dialog>
@@ -129,7 +130,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div className="fade-in mx-auto flex h-full w-full flex-col overflow-hidden bg-card sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-[1.75rem] sm:shadow-[0_40px_90px_-30px_rgb(27_42_68/0.6)]">
+    <div className="fade-in mx-auto flex h-full w-full flex-col overflow-hidden bg-card sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-[1.75rem] sm:shadow-[0_40px_90px_-30px_rgb(31_29_38/0.6)]">
       <div className="flex items-center gap-3 border-b border-ink/8 pr-2 pl-5">
         <Search className="size-5 shrink-0 text-ink/45" aria-hidden />
         <input

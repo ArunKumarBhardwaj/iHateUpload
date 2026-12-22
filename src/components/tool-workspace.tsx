@@ -523,8 +523,10 @@ export function ToolWorkspace({
         ref={cardRef}
         className={cn(
           // No `overflow-hidden` here: it would stop the action bar sticking.
-          "float relative scroll-mt-20 rounded-[1.75rem] p-5 transition-[transform,box-shadow] duration-300 ease-out sm:p-8",
-          panes && "lg:bg-transparent lg:p-0 lg:shadow-none",
+          "relative scroll-mt-20 rounded-3xl p-5 transition-[transform,box-shadow] duration-300 ease-out sm:p-8",
+          // Waiting for a file it is the home page banner again; the work itself happens on white.
+          job.status === "idle" ? "bg-banner" : "float",
+          panes && "lg:border-0 lg:bg-transparent lg:p-0",
           dragging && "scale-[1.01] ring-4 ring-signal/35",
         )}
         data-panes={panes || undefined}
@@ -591,17 +593,17 @@ export function ToolWorkspace({
           >
             <button
               type="button"
-              className="group/drop flex w-full flex-col items-center justify-center rounded-2xl px-4 py-10 text-center sm:py-14"
+              className="group/drop flex w-full flex-col items-center justify-center rounded-2xl px-4 py-6 text-center sm:py-10"
               onClick={() => inputRef.current?.click()}
             >
-              <ToolIcon id={tool.id} className={cn("size-28 transition-transform duration-300 ease-out motion-reduce:transform-none sm:size-36", dragging ? "scale-110" : "group-hover/drop:-translate-y-1.5")} />
-              <span className="mt-5 font-display text-4xl leading-none font-bold tracking-[-0.025em] text-ink sm:text-5xl">
+              <ToolIcon id={tool.id} className={cn("size-12 transition-transform duration-300 ease-out motion-reduce:transform-none sm:size-14", dragging ? "scale-110" : "group-hover/drop:-translate-y-1.5")} />
+              <span className="mt-4 font-display text-2xl leading-tight font-bold tracking-[-0.025em] text-ink sm:text-[1.75rem]">
                 {dragging ? "Let go." : `Drop ${dropLabel(tool)} here.`}
               </span>
-              <span className="mt-3 max-w-md text-muted-foreground">
+              <span className="mt-1.5 max-w-md text-ink/80">
                 They stay in this tab. Nothing is read until you press go.
               </span>
-              <span className="glossy mt-7 inline-flex h-14 items-center rounded-full px-8 text-lg font-semibold transition-transform duration-150 ease-out group-active/drop:scale-[0.97]">
+              <span className="mt-6 inline-flex h-12 items-center rounded-full bg-ink px-6 text-base font-semibold text-white transition-transform duration-150 ease-out group-active/drop:scale-[0.97]">
                 {tool.multiple ? "Choose files" : "Choose a file"}
               </span>
             </button>
@@ -628,7 +630,7 @@ export function ToolWorkspace({
         {(settled || busy) && options.kind !== "ask" && (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_25rem]">
             <div className={cn(
-              "min-w-0 lg:min-h-[calc(100dvh-6.5rem)] lg:rounded-[1.75rem] lg:bg-surface lg:p-8 lg:shadow-[inset_0_1px_3px_rgb(27_42_68/0.12)]",
+              "min-w-0 lg:min-h-[calc(100dvh-6.5rem)] lg:rounded-[1.75rem] lg:bg-surface lg:p-8 lg:shadow-[inset_0_1px_3px_rgb(31_29_38/0.12)]",
               studio ? "max-lg:contents lg:space-y-5" : "space-y-5",
             )}>
               {tool.kind === "media" && playable ? (
@@ -837,7 +839,7 @@ export function ToolWorkspace({
                 <div>
                   {/* The page heading steps aside on wide screens, so its name and picture move here. */}
                   <div className="flex items-center gap-3.5">
-                    <ToolIcon id={tool.id} className="hidden size-16 lg:block" />
+                    <ToolIcon id={tool.id} className="hidden size-10 lg:block" />
                     <h2 className="font-display text-2xl leading-none font-bold text-ink lg:text-[1.75rem]">
                       {tool.title}
                     </h2>

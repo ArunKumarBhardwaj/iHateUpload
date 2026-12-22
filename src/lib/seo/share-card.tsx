@@ -1,9 +1,21 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { ImageResponse } from "next/og";
 
+import { BRAND, LogoMark } from "@/components/logo";
 import { clip } from "@/lib/seo/fit";
 
 /** Share-card size used by Facebook, LinkedIn, X and WhatsApp previews. */
 export const SHARE_SIZE = { width: 1200, height: 630 };
+
+// The brand font again: link previews are drawn without a browser, which needs a plain TTF per weight.
+const fonts = ([400, 700] as const).map((weight) => ({
+  name: "Gabarito",
+  weight,
+  style: "normal" as const,
+  data: readFileSync(join(process.cwd(), `src/app/fonts/gabarito-${weight}.ttf`)),
+}));
 
 /** The picture a link preview shows: brand, headline, one line of detail. */
 export function shareCard({ kicker, title, detail }: { kicker: string; title: string; detail: string }) {
@@ -18,38 +30,23 @@ export function shareCard({ kicker, title, detail }: { kicker: string; title: st
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "linear-gradient(135deg, #ffffff 0%, #eef3fe 100%)",
-          color: "#0f172a",
-          fontFamily: "sans-serif",
+          background: BRAND.lilac,
+          color: BRAND.ink,
+          fontFamily: "Gabarito",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              background: "#1f64ea",
-              color: "#ffffff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 34,
-              fontWeight: 700,
-            }}
-          >
-            i
-          </div>
-          <div style={{ fontSize: 34, fontWeight: 700 }}>iHateUpload</div>
-          <div style={{ fontSize: 26, color: "#1f64ea", marginLeft: 12 }}>{kicker}</div>
+          <LogoMark size={60} />
+          <div style={{ fontSize: 42, fontWeight: 700, letterSpacing: "-0.03em" }}>iHateUpload</div>
+          <div style={{ fontSize: 26, color: "#4035b8", marginLeft: 12 }}>{kicker}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-          <div style={{ fontSize: headline.length > 34 ? 64 : 80, fontWeight: 700, lineHeight: 1.08 }}>
+          <div style={{ fontSize: headline.length > 34 ? 64 : 80, fontWeight: 700, lineHeight: 1.08, letterSpacing: "-0.025em" }}>
             {headline}
           </div>
-          <div style={{ fontSize: 32, color: "#475569", lineHeight: 1.35 }}>{clip(detail, 120)}</div>
+          <div style={{ fontSize: 32, color: "#433f51", lineHeight: 1.35 }}>{clip(detail, 120)}</div>
         </div>
-        <div style={{ display: "flex", gap: 14, fontSize: 26, color: "#0f172a" }}>
+        <div style={{ display: "flex", gap: 14, fontSize: 26, color: BRAND.ink }}>
           {["Free", "No upload", "Runs in your browser"].map((label) => (
             <div
               key={label}
@@ -58,8 +55,7 @@ export function shareCard({ kicker, title, detail }: { kicker: string; title: st
                 padding: "10px 22px",
                 borderRadius: 999,
                 background: "#ffffff",
-                border: "2px solid #c7d6fb",
-              }}
+                }}
             >
               {label}
             </div>
@@ -67,6 +63,6 @@ export function shareCard({ kicker, title, detail }: { kicker: string; title: st
         </div>
       </div>
     ),
-    SHARE_SIZE,
+    { ...SHARE_SIZE, fonts },
   );
 }

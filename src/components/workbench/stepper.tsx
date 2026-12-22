@@ -74,7 +74,7 @@ export function Stepper({
                 className={cn(
                   "inline-flex size-5 items-center justify-center rounded-full text-xs tabular-nums",
                   index === active
-                    ? "bg-signal text-primary-foreground"
+                    ? "bg-signal text-white"
                     : "bg-ink/10 text-muted-foreground",
                 )}
               >

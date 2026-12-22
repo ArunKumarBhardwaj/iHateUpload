@@ -83,7 +83,7 @@ export default async function CompressTargetPage({
 
       <div className="mx-auto mb-8 flex max-w-2xl flex-col items-center text-center">
         <ToolIcon id={tool.id} className="size-14" />
-        <h1 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-4 text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
           Compress PDF to {page.label}
         </h1>
         <p className="mt-2 text-balance text-base text-muted-foreground sm:text-lg">
@@ -98,7 +98,7 @@ export default async function CompressTargetPage({
       />
 
       <section className="mt-12">
-        <h2 className="text-balance text-2xl font-semibold text-ink">
+        <h2 className="text-balance text-xl font-bold text-ink sm:text-[1.375rem]">
           How to compress a PDF to {page.label}
         </h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -122,7 +122,7 @@ export default async function CompressTargetPage({
       <FaqSection items={page.faq} />
 
       <section className="mt-12">
-        <h2 className="text-balance text-2xl font-semibold text-ink">
+        <h2 className="text-balance text-xl font-bold text-ink sm:text-[1.375rem]">
           Other sizes
         </h2>
         <ul className="mt-5 flex flex-wrap gap-2">

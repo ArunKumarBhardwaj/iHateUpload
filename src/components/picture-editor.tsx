@@ -186,7 +186,7 @@ function PictureEditor({ upscale }: { upscale: boolean }) {
 
   return <section className="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
     <div className={row}>
-      <label className="cursor-pointer rounded-xl bg-primary px-4 py-2 font-medium text-white focus-within:ring-2">
+      <label className="cursor-pointer rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground focus-within:ring-2">
         {busy ? "Opening…" : source ? "Change image" : "Choose image"}
         <input type="file" className="sr-only" accept="image/*,.heic,.heif" disabled={busy || !!status}
           onChange={e => { const file = e.target.files?.[0]; if (file) queueMicrotask(() => void open(file)); e.target.value = ""; }} />

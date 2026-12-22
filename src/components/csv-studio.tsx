@@ -82,7 +82,7 @@ export function CsvStudio() {
           if (file && !busy) void open(file, delimiter, header);
         }}
       >
-        <FileSpreadsheet className="size-9 text-primary" />
+        <FileSpreadsheet className="size-9 text-signal-ink" />
         <Button size="lg" onClick={() => picker.current?.click()}>
           {busy ? "Opening…" : "Choose CSV or TSV"}
         </Button>

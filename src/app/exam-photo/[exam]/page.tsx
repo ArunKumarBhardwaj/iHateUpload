@@ -95,7 +95,7 @@ export default async function ExamPhotoPage({ params }: ExamPageProps) {
 
       <div className="mx-auto mb-8 flex max-w-2xl flex-col items-center text-center">
         <ToolIcon id="exam-photo" className="size-14" />
-        <h1 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-4 text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
           {heading}
         </h1>
         <p className="mt-2 text-balance text-base text-muted-foreground sm:text-lg">
@@ -108,7 +108,7 @@ export default async function ExamPhotoPage({ params }: ExamPageProps) {
       </div>
 
       <section className="mx-auto mt-12 max-w-5xl">
-        <h2 className="text-balance text-2xl font-semibold text-ink">
+        <h2 className="text-balance text-xl font-bold text-ink sm:text-[1.375rem]">
           {exam.name} {exam.slots.some((s) => s.kind === "photo") ? "photo and signature" : "signature"} size
         </h2>
         <div className="mt-5 overflow-x-auto rounded-2xl border border-ink/8 bg-card">
@@ -155,7 +155,7 @@ export default async function ExamPhotoPage({ params }: ExamPageProps) {
       </section>
 
       <section className="mx-auto mt-12 max-w-5xl">
-        <h2 className="text-balance text-2xl font-semibold text-ink">
+        <h2 className="text-balance text-xl font-bold text-ink sm:text-[1.375rem]">
           How to make {exam.name} upload images
         </h2>
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -173,7 +173,7 @@ export default async function ExamPhotoPage({ params }: ExamPageProps) {
       </div>
 
       <section className="mx-auto mt-12 max-w-5xl">
-        <h2 className="text-balance text-2xl font-semibold text-ink">Other exams and forms</h2>
+        <h2 className="text-balance text-xl font-bold text-ink sm:text-[1.375rem]">Other exams and forms</h2>
         <ul className="mt-5 flex flex-wrap gap-2">
           {EXAMS.filter((e) => e.slug !== exam.slug).map((e) => (
             <li key={e.slug}>

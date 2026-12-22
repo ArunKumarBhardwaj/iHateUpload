@@ -30,6 +30,15 @@ Before writing code, do both of these and say what you chose:
 - Tests: `bun test <file>` (bun's runner, not vitest). Add each new test file to the `test` script in `package.json`.
 - Typecheck: `npx tsc --noEmit`. Lint: `npx eslint <files>`.
 
+## Brand
+
+The brand is fixed. Do not change or offer to change any of it unless the owner asks.
+
+- **Logo:** the i and U drawn in one line, in `src/components/logo.tsx`. Use `<Logo />` so the mark and the name stay together. Do not redraw, recolour, tilt or outline it.
+- **Name:** always written iHateUpload, in Gabarito bold.
+- **Colours:** near-black `#1f1d26`, lilac `#d9ceff` and violet `#5a45d6`. On dark, the logo is `#f6f4fa` with a `#c4b5ff` dot. The rest of the palette is in `src/app/globals.css`.
+- **Icons:** `src/app/icon.svg`, both `favicon.ico` files, `apple-icon.png`, `public/icon-*.png` and `public/vercel-project-icon.png` are the same drawing on lilac. Change them together.
+
 ## Rules
 
 - Test data must be synthetic: generate PDFs and images in code. Never use the user's personal files.

@@ -51,7 +51,7 @@ export default async function FeaturePage({ params }: FeaturePageProps) {
           { name: row.feature, path: `/alternatives/${RIVAL.slug}/${row.slug}` },
         ])}
       />
-      <h1 className="text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h1 className="text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
         {row.feature}: iHateUpload vs {RIVAL.name}
       </h1>
       <div className="mt-3">

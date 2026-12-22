@@ -45,7 +45,7 @@ export default function RivalPage() {
       />
       <JsonLd data={faqPageLd(RIVAL_FAQ)} />
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h1 className="text-balance text-[1.75rem] leading-tight font-bold text-ink sm:text-3xl">
           {RIVAL.name} alternatives
         </h1>
         <p className="mt-3 text-lg leading-relaxed text-ink">
@@ -74,7 +74,7 @@ export default function RivalPage() {
       </div>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-ink">Other options</h2>
+        <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">Other options</h2>
         <ul className="mt-5 grid gap-3 lg:grid-cols-3">
           {OPTIONS.map((option) => (
             <li key={option.name} className="rounded-2xl border border-ink/8 bg-card p-4">
@@ -106,28 +106,28 @@ export default function RivalPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-ink">
+        <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
           Where iHateUpload is ahead ({better.length})
         </h2>
         <CompareList rows={better} />
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-ink">
+        <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
           Where we are even ({equal.length})
         </h2>
         <CompareList rows={equal} />
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-ink">
+        <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
           Where {RIVAL.name} is ahead ({gap.length})
         </h2>
         <CompareList rows={gap} />
       </section>
 
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-ink">
+        <h2 className="text-xl font-bold text-ink sm:text-[1.375rem]">
           Tools only iHateUpload has
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
