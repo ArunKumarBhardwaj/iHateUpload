@@ -22,7 +22,7 @@ import { resample, type Stream } from "./dsp";
 import { decode, openMedia, soundRange, type Opened } from "./engine";
 import { CUT_FADE, fit, mix, plan, stereo, UNDER } from "./mix";
 
-const RATE = 48000;
+export const RATE = 48000;
 
 export type AddAudioSettings = { keep: boolean; loop: boolean };
 
@@ -33,7 +33,7 @@ const seconds = (s: number) => {
 };
 
 /** A sound as 48 kHz stereo from `from` to `to` seconds of its own timeline. */
-async function soundOf(m: Opened, from?: number, to?: number): Promise<{ open: () => Stream; frames: number }> {
+export async function soundOf(m: Opened, from?: number, to?: number): Promise<{ open: () => Stream; frames: number }> {
   const s = await soundRange(m, from, to ?? null);
   return { open: () => resample(stereo(decode(s)), s.rate, RATE), frames: Math.round((s.frames / s.rate) * RATE) };
 }

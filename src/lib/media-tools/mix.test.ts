@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import type { Piece, Stream } from "./dsp";
-import { fit, mix, plan, stereo } from "./mix";
+import { fit, mix, plan, stereo, padded } from "./mix";
 
 /** A ramp 1, 2, 3 … in uneven pieces, like a decoder hands them out. */
 async function* ramp(frames: number, channels = 1, sizes = [700, 300, 1024]): AsyncGenerator<Piece> {
@@ -76,4 +76,21 @@ describe("mixing", () => {
     const many = await all(stereo(ramp(10, 6)));
     expect(many.length).toBe(2);
   });
+});
+
+test("a clip's sound is exactly as long as its pictures", async () => {
+  const run = async (given: number, total: number) => {
+    const source = (async function* () {
+      if (given) yield [new Float32Array(given).fill(0.5), new Float32Array(given).fill(0.25)];
+    })();
+    const left: number[] = [];
+    for await (const piece of padded(source, total, 3)) {
+      expect(piece.length).toBe(2);
+      left.push(...piece[0]);
+    }
+    return left;
+  };
+  expect(await run(2, 7)).toEqual([0.5, 0.5, 0, 0, 0, 0, 0]);
+  expect(await run(9, 4)).toEqual([0.5, 0.5, 0.5, 0.5]);
+  expect(await run(0, 4)).toEqual([0, 0, 0, 0]);
 });

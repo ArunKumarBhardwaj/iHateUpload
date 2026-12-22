@@ -47,6 +47,20 @@ export async function* fit(
   }
 }
 
+/** Exactly `total` stereo frames: a source that ends early is followed by silence. */
+export async function* padded(source: Stream, total: number, size = 48000): AsyncGenerator<Piece> {
+  let at = 0;
+  for await (const piece of fit(() => source, total, { loop: false, fade: 0 })) {
+    at += piece[0].length;
+    yield piece;
+  }
+  while (at < total) {
+    const n = Math.min(size, total - at);
+    at += n;
+    yield [new Float32Array(n), new Float32Array(n)];
+  }
+}
+
 /** How the music fits the video, for the note under the result. */
 export function plan(musicSeconds: number, videoSeconds: number, loop: boolean) {
   if (musicSeconds >= videoSeconds) return { plays: 1, cut: musicSeconds - videoSeconds > 0.05, short: false };

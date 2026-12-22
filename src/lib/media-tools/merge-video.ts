@@ -1,7 +1,6 @@
 /** Joins videos end to end into one MP4. Every clip is decoded and encoded again, so any mix works. */
 import {
   AudioSample,
-  AudioSampleSink,
   AudioSampleSource,
   BufferTarget,
   Mp4OutputFormat,
@@ -15,31 +14,22 @@ import {
 
 import type { FileItem, ResultItem } from "@/lib/job";
 
+import { RATE, soundOf } from "./add-audio";
+import type { Stream } from "./dsp";
 import { openMedia, type Opened, type Progress } from "./engine";
 import { clipStarts, mergeFrame } from "./merge-plan";
+import { padded } from "./mix";
 import { formatTime } from "./settings";
 
-const RATE = 48000;
-const CHANNELS = 2;
-
-/** Silence to fill a clip with no sound, one second at a time. */
-async function addSilence(voice: AudioSampleSource, from: number, seconds: number) {
-  let done = 0;
-  while (seconds - done > 1e-4) {
-    const part = Math.min(1, seconds - done);
-    const frames = Math.round(part * RATE);
-    if (frames === 0) break;
-    const sample = new AudioSample({
-      data: new Float32Array(frames * CHANNELS),
-      format: "f32-planar",
-      numberOfChannels: CHANNELS,
-      sampleRate: RATE,
-      timestamp: from + done,
-    });
-    await voice.add(sample);
-    sample.close();
-    done += frames / RATE;
-  }
+/**
+ * One clip's sound, exactly as long as its pictures. Mediabunny refuses a source whose rate or
+ * channel count changes between samples, so every clip becomes 48 kHz stereo before it is added.
+ */
+async function clipSound(m: Opened, from: number, length: number): Promise<{ sound: Stream; heard: boolean }> {
+  const total = Math.round(length * RATE);
+  const heard = !!m.audio && (await m.audio.canDecode()) && (await m.audio.computeDuration()) > from;
+  const source: Stream = heard ? (await soundOf(m, from, from + length)).open() : (async function* () {})();
+  return { sound: padded(source, total), heard };
 }
 
 export async function processMergeVideos(files: FileItem[], onProgress: Progress): Promise<ResultItem[]> {
@@ -79,7 +69,7 @@ async function join(clips: { item: FileItem; m: Opened }[], files: FileItem[], o
   });
   output.addVideoTrack(pictures);
   const voice = soundCodec
-    ? new AudioSampleSource({ codec: soundCodec, quality: new Quality("high"), transform: { numberOfChannels: CHANNELS, sampleRate: RATE } })
+    ? new AudioSampleSource({ codec: soundCodec, quality: new Quality("high") })
     : null;
   if (voice) output.addAudioTrack(voice);
   await output.start();
@@ -113,23 +103,19 @@ async function join(clips: { item: FileItem; m: Opened }[], files: FileItem[], o
       })();
       const soundDone = (async () => {
         if (!voice) return;
-        let heard = 0;
-        if (m.audio && (await m.audio.canDecode())) {
-          for await (const sample of new AudioSampleSink(m.audio).samples()) {
-            try {
-              const t = sample.timestamp - zero;
-              // Sound before the first picture or after the last one is left out.
-              if (t >= 0 && t < length) {
-                sample.setTimestamp(at + t);
-                await voice.add(sample);
-                heard = Math.max(heard, t + sample.duration);
-              }
-            } finally {
-              sample.close();
-            }
-          }
-        } else silent.push(item.name);
-        if (heard < length) await addSilence(voice, at + heard, length - heard);
+        const { sound, heard } = await clipSound(m, zero, length);
+        if (!heard) silent.push(item.name);
+        let frame = Math.round(at * RATE);
+        for await (const [left, right] of sound) {
+          if (!left.length) continue;
+          const data = new Float32Array(left.length * 2);
+          data.set(left, 0);
+          data.set(right, left.length);
+          const sample = new AudioSample({ data, format: "f32-planar", numberOfChannels: 2, sampleRate: RATE, timestamp: frame / RATE });
+          await voice.add(sample);
+          sample.close();
+          frame += left.length;
+        }
       })();
       await Promise.all([picturesDone, soundDone]);
     }
