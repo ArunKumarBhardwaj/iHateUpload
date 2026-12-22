@@ -11,6 +11,7 @@ import { refreshDates } from "@/lib/seo/page-dates";
 import dates from "@/lib/seo/page-dates.json";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
+import { pageLinks } from "@/lib/tool-areas";
 import { TOOLS } from "@/lib/tools";
 
 // Google shows about 60 to 70 characters of a title and 155 to 160 of a description.
@@ -135,4 +136,15 @@ describe("sitemap dates", () => {
       c: { print: "4", date: "2026-02-02" },
     });
   });
+});
+
+test("every tool page is linked from at least three others", () => {
+  const links = new Map(TOOLS.map((t) => [t.id, 0]));
+  for (const tool of TOOLS) {
+    const to = pageLinks(tool);
+    expect(to).not.toContain(tool);
+    expect(new Set(to).size).toBe(to.length);
+    for (const t of to) links.set(t.id, links.get(t.id)! + 1);
+  }
+  expect([...links].filter(([, n]) => n < 3)).toEqual([]);
 });

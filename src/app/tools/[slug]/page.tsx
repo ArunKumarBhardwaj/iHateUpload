@@ -33,7 +33,7 @@ import { ToolWorkspace } from "@/components/tool-workspace";
 import { breadcrumbLd, faqPageLd } from "@/lib/seo/json-ld";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
-import { relatedTools } from "@/lib/tool-areas";
+import { pageLinks } from "@/lib/tool-areas";
 import { getTool, TOOLS, type ToolId } from "@/lib/tools";
 import { socialMeta } from "@/lib/seo/social";
 
@@ -97,8 +97,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const tool = getTool(slug);
   if (!tool) notFound();
 
-  // Same job first, then the rest of its kind.
-  const related = relatedTools(tool, 8);
+  const related = pageLinks(tool);
 
   const faq = TOOL_FAQ[tool.id];
   const Editor = editors[tool.id];
