@@ -203,6 +203,15 @@ test("UPSC files meet the portal's own instructions: 350-500 px signature and fi
   }
 });
 
+test("SSC is 6 × 2 cm at 300 DPI, and RRB has the shape of the portal's crop box", async () => {
+  const { getExam } = await import("./specs");
+  const ssc = getExam("ssc")!.slots[0];
+  const cm = (px: number) => (px / ssc.dpi!) * 2.54;
+  expect([cm(ssc.width), cm(ssc.height)].map((n) => n.toFixed(1))).toEqual(["6.0", "2.0"]);
+  const rrb = getExam("rrb")!.slots[0];
+  expect(rrb.width / rrb.height).toBeCloseTo(140 / 60, 5);
+});
+
 function page(w: number, h: number, paper = 225): Uint8Array {
   return new Uint8Array(w * h).fill(paper);
 }

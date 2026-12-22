@@ -7,7 +7,7 @@ import type { ExamSpec, SlotSpec } from "./types";
  * Rules change between cycles, so re-check the source when a new notice lands.
  */
 
-const CHECKED = "2026-10-25";
+const CHECKED = "2026-12-22";
 
 const NTA_PHOTO: SlotSpec = {
   kind: "photo",
@@ -98,23 +98,30 @@ export const EXAMS: ExamSpec[] = [
       {
         kind: "signature",
         label: "Signature",
-        width: 360,
-        height: 120,
+        width: 709,
+        height: 236,
         minKb: 10,
         maxKb: 20,
+        dpi: 300,
         rules: [
-          "About 6.0 cm wide × 2.0 cm high (the same notice's annexure says 4.0 × 2.0 cm).",
-          "Blurred or very small signatures are rejected.",
+          "About 6.0 cm wide × 2.0 cm high. SSC's 2026 GD Constable notice adds 300 DPI, which makes 709 × 236 pixels.",
+          "Keep the signature level. Blurred or very small signatures are rejected.",
         ],
       },
     ],
     notes: [
       "SSC now takes your photo live by webcam or phone inside the form, so there is no photo to upload. Use a plain background and no cap, mask or glasses.",
     ],
+    faq: [
+      {
+        q: "What is the SSC signature size in pixels?",
+        a: "SSC gives the size in centimetres: about 6.0 cm wide and 2.0 cm high. Its GD Constable notice adds 300 DPI, which works out to 709 × 236 pixels. This tool makes exactly that, between 10 and 20 KB.",
+      },
+    ],
     source: {
-      url: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf",
-      title: "SSC CGL Examination 2026 notice, para 9.6",
-      date: "21 May 2026",
+      url: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+      title: "SSC CHSL Examination 2026 notice, para 9.6",
+      date: "Sep 2026",
     },
     checked: CHECKED,
   },
@@ -281,8 +288,8 @@ export const EXAMS: ExamSpec[] = [
       {
         kind: "signature",
         label: "Signature",
-        width: 276,
-        height: 157,
+        width: 280,
+        height: 120,
         minKb: 30,
         maxKb: 49,
         dpi: 200,
@@ -290,7 +297,8 @@ export const EXAMS: ExamSpec[] = [
         pixels: { minWidth: 140, minHeight: 60 },
         rules: [
           "Black ink on white paper, in running handwriting (not block or capital letters).",
-          "Centred in a 35 × 20 mm box, scanned at 100 DPI or more.",
+          "Signed inside a 35 × 20 mm box, scanned at 100 DPI or more.",
+          "The application portal crops to a 140 × 60 shape. This file is exactly twice that, so nothing is cut off.",
         ],
       },
     ],
@@ -302,13 +310,14 @@ export const EXAMS: ExamSpec[] = [
       title: "RRB CEN 04/2026 (JE), para 14.5.1",
       date: "Aug 2026",
     },
-    checked: CHECKED,
+    // The RRB notice sites had a broken certificate on 2026-12-22; only the application portal was re-read.
+    checked: "2026-10-25",
   },
   {
     slug: "pan-card",
     name: "PAN card",
     body: "Protean (NSDL) PAN",
-    covers: "New PAN application with scanned photo and signature",
+    covers: "New PAN application (Form 93, which replaced Form 49A) with scanned photo and signature",
     slots: [
       {
         kind: "photo",
@@ -334,13 +343,14 @@ export const EXAMS: ExamSpec[] = [
       },
     ],
     notes: [
+      "Protean's April 2026 article gives a larger 5 × 3.5 cm photo for the new forms. Its upload guideline, updated on 22 October 2026, still says 3.5 × 2.5 cm, so these files follow the guideline.",
       "Protean's guideline page says 20 KB for the photo and 10 KB for the signature; some Protean articles say 50 KB. These files fit both.",
       "One Protean page words the density as \u201clesser than 200 dpi\u201d while the guideline says 200 DPI; these files are written at exactly 200 DPI.",
     ],
     source: {
       url: "https://tin.tin.proteantech.in/pan/form49Adsc.html",
-      title: "Protean: Guidelines for filling PAN New Application",
-      date: "page undated",
+      title: "Protean: Guidelines for filling PAN New Application (Form 93)",
+      date: "updated 22 Oct 2026",
     },
     checked: CHECKED,
   },
