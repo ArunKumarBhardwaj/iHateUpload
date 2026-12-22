@@ -540,7 +540,7 @@ function SlotCard({
 
             {result && url ? (
               <Button asChild className="w-full" variant={allOk && !stampMissing ? "default" : "outline"}>
-                <a href={url} download={`${exam.slug}-${slot.kind}.jpg`}>
+                <a href={url} download={slot.fileName ?? `${exam.slug}-${slot.kind}.jpg`}>
                   <Download />
                   Download {slot.label.toLowerCase()}
                 </a>

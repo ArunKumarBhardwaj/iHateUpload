@@ -193,6 +193,16 @@ test("every preset is internally consistent and cites an official source", async
   }
 });
 
+test("UPSC files meet the portal's own instructions: 350-500 px signature and fixed names", async () => {
+  const { getExam } = await import("./specs");
+  const [photo, signature] = getExam("upsc")!.slots;
+  expect([photo.fileName, signature.fileName]).toEqual(["photo.jpg", "signature.jpg"]);
+  for (const side of [signature.width, signature.height]) {
+    expect(side).toBeGreaterThanOrEqual(350);
+    expect(side).toBeLessThanOrEqual(500);
+  }
+});
+
 function page(w: number, h: number, paper = 225): Uint8Array {
   return new Uint8Array(w * h).fill(paper);
 }

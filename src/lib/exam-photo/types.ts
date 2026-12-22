@@ -1,3 +1,5 @@
+import type { FaqItem } from "@/lib/tool-faq";
+
 export type SlotKind = "photo" | "signature" | "thumb" | "declaration";
 
 /** One image a form asks for, with the rules its portal checks. */
@@ -17,6 +19,8 @@ export type SlotSpec = {
   minDpi?: number;
   /** Short rules to show next to the slot, quoted from the notice in plain words. */
   rules?: string[];
+  /** The exact file name the portal asks for, when it only takes one. */
+  fileName?: string;
 };
 
 export type ExamSpec = {
@@ -31,6 +35,8 @@ export type ExamSpec = {
   slots: SlotSpec[];
   /** Things the form does that this tool does not cover, e.g. a live photo. */
   notes?: string[];
+  /** Questions only this exam's notice answers, shown after the size questions. */
+  faq?: FaqItem[];
   source: { url: string; title: string; date: string };
   /** When we last checked the rules against the source (YYYY-MM-DD). */
   checked: string;

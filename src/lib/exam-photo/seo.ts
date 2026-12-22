@@ -48,6 +48,9 @@ export function examSeo(exam: ExamSpec) {
     sizes,
     heading: hasPhoto ? `${exam.name} Photo & Signature Resizer` : `${exam.name} Signature Resizer`,
     title: fitTitle(
+      photo && sign
+        ? `${exam.name} Photo Size ${kb(photo)}, Signature ${kb(sign)}: Resizer`
+        : `${exam.name} ${thing} Resize (${sizes}) — No Upload`,
       `${exam.name} ${thing} Resize (${sizes}) — No Upload`,
       `${exam.name} ${thing} Resize (${sizes})`,
       `${exam.name} ${thing} Resizer — No Upload`,
@@ -72,6 +75,7 @@ export function examFaq(exam: ExamSpec): FaqItem[] {
     });
   }
   faq.push(
+    ...(exam.faq ?? []),
     {
       q: `Will the ${exam.name} portal accept the file?`,
       a: "Before download the tool reads the finished JPG back and checks its format, KB and pixel size against the rules above. Download when every line shows a green tick. Rules can change between cycles, so compare with your notice.",

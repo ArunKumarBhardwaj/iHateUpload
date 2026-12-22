@@ -122,7 +122,7 @@ export const EXAMS: ExamSpec[] = [
     slug: "upsc",
     name: "UPSC",
     body: "Union Public Service Commission",
-    covers: "Civil Services, IES/ISS, ESE and other UPSC exams",
+    covers: "Civil Services, NDA, CDS, ESE, IES/ISS and other UPSC exams",
     slots: [
       {
         kind: "photo",
@@ -131,33 +131,56 @@ export const EXAMS: ExamSpec[] = [
         height: 500,
         minKb: 20,
         maxKb: 200,
-        pixels: { minWidth: 350, maxWidth: 1000, minHeight: 350, maxHeight: 1000 },
+        fileName: "photo.jpg",
         rules: [
-          "Taken within 10 days of the application opening.",
-          "Face fills about three quarters of the photo.",
-          "Pixel range from UPSC's older online FAQ; current notices give none.",
+          "Recent colour photo on a plain white background, not signed.",
+          "Face covers three quarters of the photo, looking straight at the camera, both ears visible.",
+          "The file must be named photo.",
         ],
       },
       {
         kind: "signature",
         label: "Signature",
-        width: 600,
-        height: 500,
+        width: 480,
+        height: 480,
         minKb: 20,
         maxKb: 100,
-        pixels: { minWidth: 350, maxWidth: 1000, minHeight: 350, maxHeight: 1000 },
+        pixels: { minWidth: 350, maxWidth: 500, minHeight: 350, maxHeight: 500 },
+        fileName: "signature.jpg",
         rules: [
-          "Sign three times, one below the other, on plain white paper in black ink. Upload that one image.",
+          "Sign three times, one below the other with a gap between, in black ink on plain white paper. Upload that one image.",
+          "The file must be named signature.",
         ],
       },
     ],
-    notes: ["UPSC also takes a live photo during the application."],
+    notes: [
+      "UPSC also takes a live photo during the application and matches it with the photo you upload.",
+      "The portal only takes files named photo.jpg and signature.jpg. Downloads here already have those names. If your browser adds (1), rename the file.",
+    ],
+    faq: [
+      {
+        q: "What is the UPSC signature size in pixels?",
+        a: "UPSC asks for 350 to 500 pixels and 20 to 100 KB, and says applications outside those limits will be rejected. This tool makes 480 × 480 pixels, so width and height are both inside the range.",
+      },
+      {
+        q: "How do I make the UPSC triple signature?",
+        a: "Sign three times on plain white paper in black ink, one below the other, with a gap between them. Take one photo of all three, add it here, and download signature.jpg.",
+      },
+      {
+        q: "Why does the UPSC portal reject my photo?",
+        a: "UPSC lists these reasons: the face covers less than three quarters of the photo, it is not looking straight at the camera, the photo is blurred, or the ears are cut off. A dark background, a uniform, dark glasses, or a file not named photo also fails.",
+      },
+      {
+        q: "Does UPSC need a live photo too?",
+        a: "Yes. You take it with your webcam or phone while you fill in the form. It is matched with the photo you uploaded, and a mismatch stops the application, so upload a recent photo.",
+      },
+    ],
     source: {
-      url: "https://www.upsc.gov.in/sites/default/files/Exam_Notification_IES_ISS_Eng_11022026.pdf",
-      title: "UPSC Examination Notice 07/2026 (IES/ISS)",
-      date: "11 Feb 2026",
+      url: "https://upsconline.nic.in/candidate/resources/bzh30/login/upsc-candidates-portal/dist/assets/instruction-photo-signature-upload-upsc-CCLCIgId.pdf",
+      title: "UPSC Instructions for Uploading the Photo & Signature",
+      date: "4 Feb 2026",
     },
-    checked: CHECKED,
+    checked: "2026-12-22",
   },
   {
     slug: "neet",
