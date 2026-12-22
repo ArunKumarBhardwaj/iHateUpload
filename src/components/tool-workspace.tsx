@@ -8,6 +8,7 @@ import JSZip from "jszip";
 import { AskChat } from "@/components/workbench/ask-chat";
 import { ScanStudio } from "@/components/workbench/scan-studio";
 import { FileList } from "@/components/workbench/file-list";
+import { PasteMarkdown } from "@/components/workbench/paste-markdown";
 import {
   OptionsPanel,
   batchHint,
@@ -604,6 +605,9 @@ export function ToolWorkspace({
                 {tool.multiple ? "Choose files" : "Choose a file"}
               </span>
             </button>
+            {tool.id === "markdown-to-pdf" ? (
+              <PasteMarkdown onFile={(file) => setFiles(usable([file]))} />
+            ) : null}
             {options.kind === "scan" ? (
               <aside className="space-y-4 lg:border-l lg:border-ink/10 lg:pl-6">
                 <h2 className="text-lg font-semibold text-ink">Camera</h2>

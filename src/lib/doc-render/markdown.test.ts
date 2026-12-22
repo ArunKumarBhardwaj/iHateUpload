@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { renderFlow, pageSpec } from "./flow";
 import { markdownToDoc } from "./markdown";
+import { pastedMarkdown } from "./pasted";
 import { loadFont, pdfPages } from "./testkit";
 
 const SRC = `# Project Title
@@ -133,4 +134,12 @@ $$
     const loose = await render(long, { lineSpacing: 2 });
     expect(loose.pageCount).toBeGreaterThan(tight.pageCount);
   });
+});
+
+test("pasted Markdown is named after its first heading", async () => {
+  const file = pastedMarkdown("intro\n\n## Q3 plan: *draft* / v2\n\ntext");
+  expect(file.name).toBe("Q3 plan draft v2.md");
+  expect(await file.text()).toContain("## Q3 plan");
+  expect(pastedMarkdown("no heading").name).toBe("Pasted Markdown.md");
+  expect(pastedMarkdown("# ???").name).toBe("Pasted Markdown.md");
 });

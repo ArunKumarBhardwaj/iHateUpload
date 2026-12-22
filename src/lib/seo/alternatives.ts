@@ -1,4 +1,5 @@
 import { fitDescription, fitTitle } from "@/lib/seo/fit";
+import type { FaqItem } from "@/lib/tool-faq";
 import type { ToolId } from "@/lib/tools";
 
 /**
@@ -32,7 +33,7 @@ export const COMPARE_ROWS: CompareRow[] = [
   // Platform
   {
     feature: "Files processed in the browser",
-    ours: "Yes, every tool except Ask PDF (whose extracted text goes to Google Gemini)",
+    ours: "Yes, every tool except Ask, Translate and Summarize PDF, whose extracted text goes to Google Gemini",
     theirs: "Yes",
     verdict: "equal",
     evidence: "Network capture of a compress run on both sites: no file upload on either.",
@@ -363,12 +364,12 @@ export const COMPARE_ROWS: CompareRow[] = [
   },
   // Their lead
   {
-    feature: "Saved multi-step workflows and batch",
-    ours: "One-step \"Continue with\" only",
-    theirs: "Chain steps and run them once",
+    feature: "Handwriting, GST invoice, LaTeX resume and PDF-to-audio tools",
+    ours: "None of these",
+    theirs: "One tool for each, plus a shared whiteboard",
     verdict: "gap",
-    evidence: "Teardown of their scripts.",
-    checked: "2026-10-12",
+    evidence: "Read from their sitemap.",
+    checked: "2026-12-22",
   },
   {
     feature: "On-device AI (speech-to-text, text-to-speech, summaries)",
@@ -396,8 +397,13 @@ export const COMPARE_ROWS: CompareRow[] = [
   },
 ];
 
-/** Tools only we have (their sitemap has none of these, checked 2026-10-17). */
+/** Tools only we have (their sitemap has none of these, checked on ONLY_OURS_CHECKED). */
+export const ONLY_OURS_CHECKED = "2026-12-22";
 export const ONLY_OURS: ToolId[] = [
+  "video-to-mp3",
+  "merge-video",
+  "background-remover",
+  "exam-photo",
   "compress-image",
   "compress-to-size",
   "resize-image",
@@ -411,6 +417,54 @@ export const ONLY_OURS: ToolId[] = [
   "reverse-pages",
   "delete-blank",
   "insert-blank",
+];
+
+export type Option = { name: string; url: string; bestFor: string; files: string; checked: string };
+
+/** Other tools people can pick instead. Each line comes from that project's own site. */
+export const OPTIONS: Option[] = [
+  {
+    name: "BentoPDF",
+    url: "https://www.bentopdf.com/",
+    bestFor: "Open-source PDF tools you can host yourself. AGPL-3.0, with a paid licence for closed-source use.",
+    files: "Processed in your browser.",
+    checked: "2026-12-22",
+  },
+  {
+    name: "Stirling PDF",
+    url: "https://github.com/Stirling-Tools/Stirling-PDF",
+    bestFor: "Teams that want their own PDF server with an API. It also has a desktop app.",
+    files: "Processed on the computer or server you run it on.",
+    checked: "2026-12-22",
+  },
+  {
+    name: "iLovePDF",
+    url: "https://www.ilovepdf.com/blog/delete-file-from-ilovepdf",
+    bestFor: "People who are fine with uploading and want a well-known service.",
+    files: "Uploaded to their servers, then deleted within 2 hours, they say.",
+    checked: "2026-12-22",
+  },
+];
+
+const count = (verdict: Verdict) => COMPARE_ROWS.filter((row) => row.verdict === verdict).length;
+
+export const RIVAL_FAQ: FaqItem[] = [
+  {
+    q: `What is the best ${RIVAL.name} alternative?`,
+    a: `We make iHateUpload, so weigh this with the evidence on this page. It is the closest match: free, no account, and files stay in your browser. We compared ${COMPARE_ROWS.length} features: iHateUpload is ahead on ${count("better")}, even on ${count("equal")} and behind on ${count("gap")}. To host the tools yourself, look at BentoPDF or Stirling PDF.`,
+  },
+  {
+    q: `Does ${RIVAL.name} upload your files?`,
+    a: "We saw no file upload when we watched its network traffic during a compress run on 2026-10-12. A Microsoft Clarity session recorder was running on the page.",
+  },
+  {
+    q: "Does iHateUpload send anything to a server?",
+    a: "Your files, never. Three tools send text: Ask PDF, Translate PDF and Summarize PDF read the PDF in your browser and send its text to Google Gemini. Each one says so on its page.",
+  },
+  {
+    q: `Is ${RIVAL.name} the same site as iHatePDF.com?`,
+    a: `They are different sites with different tools. This page compares ${RIVAL.name} only. We have not tested iHatePDF.com.`,
+  },
 ];
 
 export function comparePages(): CompareRow[] {

@@ -4,7 +4,7 @@
  */
 import sitemap from "@/app/sitemap";
 import { EXAMS } from "@/lib/exam-photo/specs";
-import { comparePages, RIVAL } from "@/lib/seo/alternatives";
+import { COMPARE_ROWS, comparePages, ONLY_OURS, OPTIONS, RIVAL, RIVAL_FAQ } from "@/lib/seo/alternatives";
 import { COMPRESS_TARGETS } from "@/lib/seo/compress-targets";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
@@ -30,6 +30,7 @@ export function indexPages(): Record<string, string> {
   for (const target of COMPRESS_TARGETS) data.set(siteUrl(`/${target.slug}`), target);
   for (const exam of EXAMS) data.set(siteUrl(`/exam-photo/${exam.slug}`), exam);
   for (const row of comparePages()) data.set(siteUrl(`/alternatives/${RIVAL.slug}/${row.slug}`), row);
+  data.set(siteUrl(`/alternatives/${RIVAL.slug}`), [RIVAL, COMPARE_ROWS, ONLY_OURS, OPTIONS, RIVAL_FAQ]);
   // The home page and the tool list change whenever a tool is added or renamed.
   const list = TOOLS.map((t) => [t.slug, t.title, t.description]);
   data.set(siteUrl("/"), list);

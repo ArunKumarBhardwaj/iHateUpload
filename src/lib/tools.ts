@@ -2024,17 +2024,17 @@ export const TOOLS: ToolDefinition[] = [
     title: "Markdown to PDF",
     shortTitle: "Markdown → PDF",
     description:
-      "Turn a .md file into a PDF. Headings, lists, and code stay in this tab.",
+      "Turn .md files or pasted Markdown into a PDF. Tables, code, checklists and math, all in this tab.",
     accept: ".md,.markdown,text/markdown,text/plain",
     multiple: true,
     ordered: true,
     actionLabel: "Create PDF",
-    seoTitle: "Markdown to PDF Converter Free — No Upload",
+    seoTitle: "Markdown to PDF Converter Online, Free (MD to PDF)",
     seoDescription:
-      "Convert Markdown to PDF online free. The .md file stays in your browser — no upload.",
+      "Convert Markdown to PDF online, free. Add .md files or paste text. Tables, code, checklists, LaTeX math and a table of contents. Nothing is uploaded.",
     seoHowTo: [
-      "Choose a Markdown file.",
-      "Click Create PDF. Headings and lists are drawn locally.",
+      "Add one or more .md files, or paste your Markdown.",
+      "Pick the paper, font and margins, then click Create PDF.",
       "Download the PDF.",
     ],
     showInNav: true,

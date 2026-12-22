@@ -1110,16 +1110,28 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
   ],
   "markdown-to-pdf": [
     {
+      q: "How do I convert an MD file to PDF?",
+      a: "Add the .md file, or paste the Markdown text, and click Create PDF. It is free, with no sign-up.",
+    },
+    {
       q: "Is my Markdown file uploaded?",
-      a: "No. The .md file is read and the PDF is drawn in your browser, so it stays on your device.",
+      a: "No. The text is read and the PDF is drawn in your browser, so it stays on your device.",
     },
     {
       q: "What formatting is supported?",
-      a: "Headings, lists and code blocks, plus math written between dollar signs as LaTeX, which is on by default.",
+      a: "Headings, bold, italic, strikethrough, links, nested lists, checklists, quotes, tables and code blocks, plus LaTeX math between dollar signs. The text in the PDF can be selected and searched.",
+    },
+    {
+      q: "Do images in the Markdown show up?",
+      a: "Pictures embedded in the file as data are drawn. Pictures that link to a website or a folder show their description instead, because this tool does not load anything from outside your file.",
     },
     {
       q: "What can I adjust?",
       a: "Paper size, orientation, margins, font (sans, serif or mono), font size, line spacing, a table of contents and numbered headings.",
+    },
+    {
+      q: "Can I see the formatting while I write?",
+      a: "Yes, in our Markdown Editor, which shows a live preview next to the text. Download the .md file there and convert it here.",
     },
   ],
   "csv-to-pdf": [
