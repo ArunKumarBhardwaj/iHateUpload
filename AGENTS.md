@@ -35,3 +35,4 @@ Before writing code, do both of these and say what you chose:
 - Test data must be synthetic: generate PDFs and images in code. Never use the user's personal files.
 - When matching a competitor's feature (iLovePDF, ihatepdf.cv), check their real behaviour first and match their defaults unless ours is clearly better for users.
 - Verify UI changes in the browser before calling them done. Reuse one test tab when possible and close test tabs and browser sessions in a finally block to release memory. Leave the user’s tabs alone.
+- Commit as the repository owner, never as Claude, and add Claude only as a `Co-Authored-By` line. Cloud sessions start with Claude's git identity, so before the first commit run: `git config user.name arunbhardwaj && git config user.email "$(git log --author=arunbhardwaj -1 --format=%ae)"`.
