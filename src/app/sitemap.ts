@@ -3,56 +3,26 @@ import type { MetadataRoute } from "next";
 import { EXAMS } from "@/lib/exam-photo/specs";
 import { comparePages, RIVAL } from "@/lib/seo/alternatives";
 import { COMPRESS_TARGETS } from "@/lib/seo/compress-targets";
+import type { PageDates } from "@/lib/seo/page-dates";
+import saved from "@/lib/seo/page-dates.json";
 import { SITE_ORIGIN, siteUrl } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
+const dates: PageDates = saved;
+
+/** Google ignores priority and changefreq, so only the address and the day the page last changed are given. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_ORIGIN + "/",
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: siteUrl("/tools"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: siteUrl("/privacy"),
-      changeFrequency: "yearly",
-      priority: 0.2,
-    },
+  const pages = [
+    { url: SITE_ORIGIN + "/" },
+    { url: siteUrl("/tools") },
+    { url: siteUrl("/privacy") },
     { url: siteUrl("/tools/workflow") },
-    ...TOOLS.map((tool) => ({
-      url: siteUrl(`/tools/${tool.slug}`),
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    })),
-    ...COMPRESS_TARGETS.map((target) => ({
-      url: siteUrl(`/${target.slug}`),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    ...EXAMS.map((exam) => ({
-      url: siteUrl(`/exam-photo/${exam.slug}`),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: siteUrl("/alternatives"),
-      changeFrequency: "monthly",
-      priority: 0.4,
-    },
-    {
-      url: siteUrl(`/alternatives/${RIVAL.slug}`),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    ...comparePages().map((row) => ({
-      url: siteUrl(`/alternatives/${RIVAL.slug}/${row.slug}`),
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
+    ...TOOLS.map((tool) => ({ url: siteUrl(`/tools/${tool.slug}`) })),
+    ...COMPRESS_TARGETS.map((target) => ({ url: siteUrl(`/${target.slug}`) })),
+    ...EXAMS.map((exam) => ({ url: siteUrl(`/exam-photo/${exam.slug}`) })),
+    { url: siteUrl("/alternatives") },
+    { url: siteUrl(`/alternatives/${RIVAL.slug}`) },
+    ...comparePages().map((row) => ({ url: siteUrl(`/alternatives/${RIVAL.slug}/${row.slug}`) })),
   ];
+  return pages.map(({ url }) => ({ url, lastModified: dates[url]?.date }));
 }

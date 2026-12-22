@@ -7,6 +7,8 @@ import { EXAMS } from "@/lib/exam-photo/specs";
 import { examSeo } from "@/lib/exam-photo/seo";
 import { compareCopy, comparePages } from "@/lib/seo/alternatives";
 import { clip } from "@/lib/seo/fit";
+import { refreshDates } from "@/lib/seo/page-dates";
+import dates from "@/lib/seo/page-dates.json";
 import { siteUrl } from "@/lib/site";
 import { TOOL_FAQ } from "@/lib/tool-faq";
 import { TOOLS } from "@/lib/tools";
@@ -115,5 +117,22 @@ describe("search engine indexing", () => {
     } finally {
       tool.seoTitle = saved;
     }
+  });
+});
+
+describe("sitemap dates", () => {
+  test("are current; if this fails, run: bun scripts/page-dates.ts", () => {
+    const stale = refreshDates(dates, indexPages(), "changed");
+    expect(Object.keys(stale).filter((url) => stale[url].date === "changed")).toEqual([]);
+    expect(sitemap().every((entry) => /^\d{4}-\d\d-\d\d$/.test(String(entry.lastModified)))).toBe(true);
+  });
+
+  test("move only for pages that changed", () => {
+    const saved = { a: { print: "1", date: "2026-01-01" }, b: { print: "2", date: "2026-01-01" }, gone: { print: "3", date: "2026-01-01" } };
+    expect(refreshDates(saved, { a: "1", b: "9", c: "4" }, "2026-02-02")).toEqual({
+      a: { print: "1", date: "2026-01-01" },
+      b: { print: "9", date: "2026-02-02" },
+      c: { print: "4", date: "2026-02-02" },
+    });
   });
 });

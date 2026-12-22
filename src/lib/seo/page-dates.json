@@ -1,0 +1,902 @@
+{
+ "https://www.ihateupload.com/": {
+  "print": "93dca775",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools": {
+  "print": "93dca775",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/privacy": {
+  "print": "f9be1001",
+  "date": "2026-12-13"
+ },
+ "https://www.ihateupload.com/tools/workflow": {
+  "print": "d81b1268",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/image-to-pdf": {
+  "print": "18e7ba32",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/png-to-pdf": {
+  "print": "933773b1",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/merge-pdf": {
+  "print": "11c07bcb",
+  "date": "2026-12-19"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-jpg": {
+  "print": "63414597",
+  "date": "2026-10-24"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-word": {
+  "print": "31e1a251",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-pptx": {
+  "print": "5055b028",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-html": {
+  "print": "5029f56b",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-markdown": {
+  "print": "9af4db31",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-epub": {
+  "print": "5a18adbb",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-excel": {
+  "print": "303673ff",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-png": {
+  "print": "47229821",
+  "date": "2026-10-24"
+ },
+ "https://www.ihateupload.com/tools/compress-pdf": {
+  "print": "d4b546a2",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/split-pdf": {
+  "print": "0c849555",
+  "date": "2026-10-30"
+ },
+ "https://www.ihateupload.com/tools/extract-pages": {
+  "print": "1634a2e2",
+  "date": "2026-10-30"
+ },
+ "https://www.ihateupload.com/tools/protect-pdf": {
+  "print": "0709e2dd",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/unlock-pdf": {
+  "print": "2ec7d435",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/rotate-pdf": {
+  "print": "6f9eefaa",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/organize-pdf": {
+  "print": "4d11a5a9",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/sign-pdf": {
+  "print": "58e22c8e",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/annotate-pdf": {
+  "print": "e9bef398",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/password-generator": {
+  "print": "2c712a65",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/invoice-generator": {
+  "print": "684f29fd",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/csv-studio": {
+  "print": "258798cb",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/color-picker": {
+  "print": "9ab03820",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/qr-generator": {
+  "print": "f4e7f49c",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/receipt-generator": {
+  "print": "b6add8e9",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/file-inspector": {
+  "print": "ec9b3d44",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/markdown-editor": {
+  "print": "a67ebc09",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/gradient-generator": {
+  "print": "3270f7c6",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/json-formatter": {
+  "print": "eb87792a",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/base64-converter": {
+  "print": "cf1cb7ff",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/diff-checker": {
+  "print": "a2dd783b",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/jwt-decoder": {
+  "print": "de765a5f",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/text-case-converter": {
+  "print": "6ad1504d",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/background-remover": {
+  "print": "7dbe23ea",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/image-upscaler": {
+  "print": "73219a85",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/barcode-generator": {
+  "print": "bca9b1c4",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/base64-to-image": {
+  "print": "3ed03d3f",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/merge-excel": {
+  "print": "2f237ebd",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/pdf-studio": {
+  "print": "c4753fac",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/social-image-maker": {
+  "print": "695f742b",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/collage-maker": {
+  "print": "f7f15bcc",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/word-counter": {
+  "print": "f6a2e9b6",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/regex-tester": {
+  "print": "0be0d1bd",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/create-pdf": {
+  "print": "3172c00d",
+  "date": "2026-12-13"
+ },
+ "https://www.ihateupload.com/tools/fill-pdf-form": {
+  "print": "26c64bf9",
+  "date": "2026-10-20"
+ },
+ "https://www.ihateupload.com/tools/edit-pdf": {
+  "print": "43416fee",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/crop-pdf": {
+  "print": "192c0c53",
+  "date": "2026-10-24"
+ },
+ "https://www.ihateupload.com/tools/redact-pdf": {
+  "print": "10602b5f",
+  "date": "2026-10-24"
+ },
+ "https://www.ihateupload.com/tools/compare-pdfs": {
+  "print": "c2edfcd7",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/extract-text": {
+  "print": "245d7c36",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/extract-images": {
+  "print": "1b781385",
+  "date": "2026-10-24"
+ },
+ "https://www.ihateupload.com/tools/header-footer": {
+  "print": "1170dd67",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/reverse-pages": {
+  "print": "ddfaa62d",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/delete-blank": {
+  "print": "842ff0b4",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/insert-blank": {
+  "print": "487b10e2",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/invert-pdf": {
+  "print": "e07c8ef8",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/n-up": {
+  "print": "d1ca6965",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/alternate-mix": {
+  "print": "8e236ece",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-zip": {
+  "print": "518b336d",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/page-size": {
+  "print": "8efe7d52",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/watermark-pdf": {
+  "print": "79af143d",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/page-numbers": {
+  "print": "4b412a53",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/bates-numbering": {
+  "print": "229d25cb",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/repair-pdf": {
+  "print": "d654c2b0",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-pdfa": {
+  "print": "f1231a7d",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/flatten-pdf": {
+  "print": "31025c77",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/ocr-pdf": {
+  "print": "2065edbd",
+  "date": "2026-10-24"
+ },
+ "https://www.ihateupload.com/tools/strip-metadata": {
+  "print": "f55c5f47",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/edit-metadata": {
+  "print": "02e90a32",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/translate-pdf": {
+  "print": "39cef87c",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/summarize-pdf": {
+  "print": "61912dbf",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/ask-pdf": {
+  "print": "58688083",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/word-to-pdf": {
+  "print": "227b79e1",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/excel-to-pdf": {
+  "print": "a71683e4",
+  "date": "2026-10-28"
+ },
+ "https://www.ihateupload.com/tools/pptx-to-pdf": {
+  "print": "79406dd2",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/markdown-to-pdf": {
+  "print": "a372fbb4",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/csv-to-pdf": {
+  "print": "8cf8d401",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/html-to-pdf": {
+  "print": "27eb2c23",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/epub-to-pdf": {
+  "print": "3e52e2e5",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/scan-to-pdf": {
+  "print": "0cfd48c7",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/heic-to-jpg": {
+  "print": "ee7f4b79",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/heic-to-pdf": {
+  "print": "7161627c",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/compress-image": {
+  "print": "d7e6bde3",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/resize-image": {
+  "print": "80fd15e0",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/webp-to-jpg": {
+  "print": "0b7aa1e4",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/png-to-jpg": {
+  "print": "e9c92b8b",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/jpg-to-png": {
+  "print": "bd4308ad",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/jpg-to-webp": {
+  "print": "16dd69b8",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/crop-image": {
+  "print": "b3c7c5b5",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/rotate-image": {
+  "print": "aefbf07e",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/compress-to-size": {
+  "print": "db3a96fc",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/tools/batch-image-studio": {
+  "print": "e717ddc9",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/resume-builder": {
+  "print": "c60a9122",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/image-to-text": {
+  "print": "f7f8762b",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/image-to-excel": {
+  "print": "34756f1d",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/signature-generator": {
+  "print": "dd44bff9",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/passport-photo": {
+  "print": "7f0b4cc9",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/exam-photo": {
+  "print": "46963e78",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/remove-photo-metadata": {
+  "print": "9cd83a63",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/redact-image": {
+  "print": "f1fbd926",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/watermark-image": {
+  "print": "8ebec332",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/join-images": {
+  "print": "a067bf0b",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/split-image": {
+  "print": "e99435f6",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/remove-white-background": {
+  "print": "c62f0f0e",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/photo-editor": {
+  "print": "685015d6",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/screenshot-studio": {
+  "print": "4e0f910b",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/round-image": {
+  "print": "a4339939",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/social-image": {
+  "print": "26d28fb6",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/convert-image": {
+  "print": "1366a7fc",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/webp-to-png": {
+  "print": "7ede6fc0",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/png-to-webp": {
+  "print": "32eaef65",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/avif-to-jpg": {
+  "print": "2cf5dc2d",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/svg-to-png": {
+  "print": "c7a281d3",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/make-gif": {
+  "print": "e4c3310c",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/favicon-generator": {
+  "print": "6c73b0cf",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/delete-pages": {
+  "print": "64b341a1",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/pdf-booklet": {
+  "print": "0e5ef0fb",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/pdf-margins": {
+  "print": "b5227222",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/change-pdf-password": {
+  "print": "4fc8f298",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/extract-attachments": {
+  "print": "a93f25b5",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-tiff": {
+  "print": "991c6d4a",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/tiff-to-pdf": {
+  "print": "aa1423f6",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/svg-to-pdf": {
+  "print": "2b83af52",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/gif-to-pdf": {
+  "print": "d40683e2",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/bmp-to-pdf": {
+  "print": "2791f3c8",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/pdf-privacy-check": {
+  "print": "2a2eebc1",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/pdf-info": {
+  "print": "69c92879",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/pdf-to-webp": {
+  "print": "a27e52b8",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/text-to-pdf": {
+  "print": "b168cf12",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/create-zip": {
+  "print": "777ff315",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/extract-zip": {
+  "print": "5f0a7232",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/extract-rar": {
+  "print": "3a244474",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/encrypt-file": {
+  "print": "6bd6cf70",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/decrypt-file": {
+  "print": "de70db44",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/file-checksum": {
+  "print": "35d67e2f",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/image-palette": {
+  "print": "589b3f50",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/image-to-svg": {
+  "print": "ce2f002b",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/black-white-image": {
+  "print": "1c85b801",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/read-barcode": {
+  "print": "2aa3c1fb",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/read-qr-code": {
+  "print": "e49ce0d1",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/csv-to-excel": {
+  "print": "b7ceb9eb",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/json-to-excel": {
+  "print": "2bbc408a",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/csv-to-json": {
+  "print": "07e5957c",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/split-csv": {
+  "print": "b0fffa05",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/merge-csv": {
+  "print": "c692edc5",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/yaml-to-json": {
+  "print": "144af9c3",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/json-to-yaml": {
+  "print": "27bbd0c3",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/srt-to-vtt": {
+  "print": "db43dfd4",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/vtt-to-srt": {
+  "print": "02fa2217",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/file-compare": {
+  "print": "e1d4ecfa",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/excel-to-csv": {
+  "print": "0a5b3861",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/excel-to-json": {
+  "print": "1985c81f",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/image-to-base64": {
+  "print": "dc4d6604",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/json-to-csv": {
+  "print": "0c32aed9",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/duplicate-files": {
+  "print": "be0a7662",
+  "date": "2026-12-18"
+ },
+ "https://www.ihateupload.com/tools/trim-video": {
+  "print": "738a5a79",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/compress-video": {
+  "print": "b8dbad0c",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/convert-video": {
+  "print": "384f596f",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/mute-video": {
+  "print": "607390ab",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/merge-video": {
+  "print": "146af3d5",
+  "date": "2026-12-19"
+ },
+ "https://www.ihateupload.com/tools/add-audio-to-video": {
+  "print": "cf5b46d3",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/add-subtitles-to-video": {
+  "print": "3b4ba03f",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/crop-video": {
+  "print": "896f0aa2",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/resize-video": {
+  "print": "8249b4b0",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/rotate-video": {
+  "print": "7a37e285",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/change-video-speed": {
+  "print": "18b0b929",
+  "date": "2026-12-19"
+ },
+ "https://www.ihateupload.com/tools/gif-to-mp4": {
+  "print": "15f9d5d5",
+  "date": "2026-12-20"
+ },
+ "https://www.ihateupload.com/tools/compress-gif": {
+  "print": "359acaf7",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/resize-gif": {
+  "print": "26fc3aaa",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/gif-speed": {
+  "print": "54c0c9db",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/reverse-gif": {
+  "print": "d95f1d67",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/split-gif": {
+  "print": "624e6010",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/audio-to-video": {
+  "print": "ed6e094b",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/video-to-gif": {
+  "print": "4d146945",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/video-to-images": {
+  "print": "679939df",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/video-to-mp3": {
+  "print": "d30d3786",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/convert-audio": {
+  "print": "33963354",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/trim-audio": {
+  "print": "63869f88",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/join-audio": {
+  "print": "f85e407f",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/change-audio-volume": {
+  "print": "d1456364",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/change-audio-speed": {
+  "print": "458287ca",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/remove-silence": {
+  "print": "adf5cfc3",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/tools/reverse-audio": {
+  "print": "b28b2ca1",
+  "date": "2026-12-12"
+ },
+ "https://www.ihateupload.com/compress-pdf-to-100kb": {
+  "print": "9b0227dd",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/compress-pdf-to-200kb": {
+  "print": "7061f8c3",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/compress-pdf-to-500kb": {
+  "print": "cd0d9d3c",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/compress-pdf-to-1mb": {
+  "print": "6de8f7fc",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/compress-pdf-to-2mb": {
+  "print": "338ca0f6",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/exam-photo/ssc": {
+  "print": "f48ceb10",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/upsc": {
+  "print": "9e8e5ced",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/neet": {
+  "print": "a45bdcf1",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/jee-main": {
+  "print": "aea80128",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/cuet-ug": {
+  "print": "11df9b3d",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/ibps": {
+  "print": "50b191cd",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/sbi": {
+  "print": "b90e6807",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/rrb": {
+  "print": "3ecf84fa",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/exam-photo/pan-card": {
+  "print": "debf3d98",
+  "date": "2026-10-25"
+ },
+ "https://www.ihateupload.com/alternatives": {
+  "print": "069b5dbb",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf": {
+  "print": "836fd177",
+  "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/compress-pdf": {
+  "print": "13a83512",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/pdf-to-word": {
+  "print": "266e0531",
+  "date": "2026-12-13"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/pdf-to-excel": {
+  "print": "17497901",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/edit-pdf": {
+  "print": "9ee7a2ed",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/redact-pdf": {
+  "print": "e92d6d89",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/scan-to-pdf": {
+  "print": "c8134a1f",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/powerpoint-to-pdf": {
+  "print": "a3c453de",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/fill-pdf-form": {
+  "print": "394c9d62",
+  "date": "2026-10-20"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/pdf-to-powerpoint": {
+  "print": "0c1209e2",
+  "date": "2026-10-20"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/pdf-workflows": {
+  "print": "df070249",
+  "date": "2026-10-21"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/pdf-to-html": {
+  "print": "8cb69a53",
+  "date": "2026-10-21"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/repair-pdf": {
+  "print": "d82a6ed2",
+  "date": "2026-10-20"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/split-pdf": {
+  "print": "49be11ff",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/protect-pdf": {
+  "print": "95e56a20",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/crop-pdf": {
+  "print": "820452cd",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/flatten-pdf": {
+  "print": "5971af08",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/compare-pdfs": {
+  "print": "884d278b",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/extract-text": {
+  "print": "c921a4d8",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/pdf-metadata": {
+  "print": "37455568",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/organize-pdf": {
+  "print": "ff6d34cd",
+  "date": "2026-10-19"
+ },
+ "https://www.ihateupload.com/alternatives/ihatepdf/bates-numbering": {
+  "print": "12fa49db",
+  "date": "2026-10-19"
+ }
+}
