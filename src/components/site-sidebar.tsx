@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ChevronDown, ChevronRight, History, LayoutGrid, PanelLeftClose, PanelLeftOpen, Search, Star, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight, Coffee, History, LayoutGrid, PanelLeftClose, PanelLeftOpen, Search, Star, X } from "lucide-react";
 
 import { FOLDER_ICON } from "@/components/folder-icons";
 import { StarTool, useMyTools } from "@/components/star-tool";
 import { ToolIcon } from "@/components/tool-icon";
+import { COFFEE_URL } from "@/lib/site";
 import { knownTools } from "@/lib/tool-areas";
 import { filterFolder, folders, type FolderGroup } from "@/lib/tool-folders";
 import { TOOLS, type ToolDefinition } from "@/lib/tools";
@@ -117,7 +118,14 @@ export function ToolBrowser({ onClose }: { onClose?: () => void }) {
           )}
         </div>
       )}
-      {mobile && <Link href="/tools/workflow" onNavigate={onClose} className="border-t px-6 py-4 text-sm font-medium">Workflow</Link>}
+      {mobile && <Link href="/tools/workflow" onNavigate={onClose} className="border-t border-ink/10 px-6 py-4 text-sm font-medium">Workflow</Link>}
+      <div className="border-t border-ink/10 px-3 py-2">
+        <a href={COFFEE_URL} target="_blank" rel="noopener" aria-label="Buy me a coffee (opens in a new tab)" title={compact ? "Buy me a coffee" : undefined}
+          className={cn(row, compact && "justify-center")}>
+          <Coffee size={19} strokeWidth={1.75} className="text-signal-ink" aria-hidden />
+          {!compact && "Buy me a coffee"}
+        </a>
+      </div>
     </nav>
   );
 }

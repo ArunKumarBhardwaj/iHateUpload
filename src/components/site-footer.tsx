@@ -2,6 +2,7 @@ import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { FooterClaims } from "@/components/footer-claims";
 import { Logo } from "@/components/logo";
+import { COFFEE_URL } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -21,6 +22,7 @@ export function SiteFooter() {
             <Link href="/privacy">Privacy</Link>
             <Link href="/privacy#check">Verify locally</Link>
             <Link href="/alternatives">Alternatives</Link>
+            <a href={COFFEE_URL} target="_blank" rel="noopener">Buy me a coffee</a>
           </nav>
         </div>
       </div>

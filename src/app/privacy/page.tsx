@@ -67,6 +67,11 @@ export default function PrivacyPage() {
           Analytics after deploy. That is separate from file processing.
         </p>
         <p>
+          &ldquo;Buy me a coffee&rdquo; is a plain link to buymeacoffee.com.
+          None of their code runs here. If you open it, their privacy policy
+          applies there.
+        </p>
+        <p>
           If ads show up later, those networks may set their own cookies. Core
           tools will still refuse the upload.
         </p>
