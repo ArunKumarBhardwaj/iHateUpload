@@ -1,4 +1,4 @@
-/** Resize, speed up, slow down and reverse animated GIFs: frame streams written back by packFrames. */
+/** Resize, speed up, slow down, reverse, turn and flip animated GIFs: frame streams written back by packFrames. */
 
 import { gifLoops, packFrames, type CompressedGif, type Frame } from "./compress";
 import { gifPictures, gifSize } from "./decode";
@@ -11,7 +11,40 @@ const REVERSE_BYTES = 400 * 1024 * 1024;
 export type GifEdit =
   | { kind: "resize"; width: number; height: number }
   | { kind: "speed"; speed: number }
-  | { kind: "reverse"; boomerang: boolean };
+  | { kind: "reverse"; boomerang: boolean }
+  | { kind: "turn"; degrees: Turn; flip: Flip };
+
+/** Clockwise. */
+export type Turn = 0 | 90 | 180 | 270;
+export type Flip = "none" | "mirror" | "upside-down";
+
+/**
+ * One frame flipped, then turned clockwise. Mirror swaps left and right, upside-down swaps top and
+ * bottom. A quarter turn swaps the width and height.
+ */
+export function turnRgba(rgba: Uint8ClampedArray, width: number, height: number, degrees: Turn, flip: Flip) {
+  const sideways = degrees === 90 || degrees === 270;
+  const w = sideways ? height : width;
+  const h = sideways ? width : height;
+  const out = new Uint8ClampedArray(rgba.length);
+  const at = rgba.byteOffset % 4 === 0 ? rgba : rgba.slice();
+  const src = new Uint32Array(at.buffer, at.byteOffset, width * height);
+  const dst = new Uint32Array(out.buffer);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      // Where this pixel was in the flipped picture before the turn.
+      let fx = x;
+      let fy = y;
+      if (degrees === 90) [fx, fy] = [y, height - 1 - x];
+      else if (degrees === 180) [fx, fy] = [width - 1 - x, height - 1 - y];
+      else if (degrees === 270) [fx, fy] = [width - 1 - y, x];
+      if (flip === "mirror") fx = width - 1 - fx;
+      if (flip === "upside-down") fy = height - 1 - fy;
+      dst[y * w + x] = src[fy * width + fx];
+    }
+  }
+  return { rgba: out, width: w, height: h };
+}
 
 /** Each frame copied out of the decoder, which draws the next one into the same buffer. */
 function* owned(frames: Iterable<Frame>): Generator<Frame> {
@@ -78,6 +111,14 @@ export function editGif(
       const frames = reverse(collect(owned(gifPictures(bytes)), size.width, size.height), edit.boomerang);
       if (frames.length === 0) throw new Error("has no pictures in it, or it is damaged");
       return packFrames(frames, size, keep, loops, onProgress, breathe);
+    }
+    case "turn": {
+      const sideways = edit.degrees === 90 || edit.degrees === 270;
+      const out = sideways ? { width: size.height, height: size.width } : size;
+      const turned = function* () {
+        for (const f of gifPictures(bytes)) yield { ...f, rgba: turnRgba(f.rgba, size.width, size.height, edit.degrees, edit.flip).rgba };
+      };
+      return packFrames(turned(), out, keep, loops, onProgress, breathe);
     }
   }
 }

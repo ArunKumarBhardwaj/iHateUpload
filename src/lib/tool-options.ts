@@ -451,7 +451,8 @@ export type ToolOptions =
   /** `percent` 0 means the exact `width`. */
   | { kind: "resize-gif"; percent: number; width: number }
   | { kind: "gif-speed"; speed: number }
-  | { kind: "reverse-gif"; boomerang: boolean };
+  | { kind: "reverse-gif"; boomerang: boolean }
+  | { kind: "rotate-gif"; degrees: 0 | 90 | 180 | 270; flip: "none" | "mirror" | "upside-down" };
 
 const BATES_DEFAULTS = {
   bates: false,
@@ -1171,6 +1172,8 @@ export function initialOptions(ui: ToolDefinition["ui"]): ToolOptions {
       return { kind: "gif-speed", speed: 2 };
     case "reverse-gif":
       return { kind: "reverse-gif", boomerang: false };
+    case "rotate-gif":
+      return { kind: "rotate-gif", degrees: 90, flip: "none" };
   }
 }
 
@@ -1193,6 +1196,8 @@ export function optionsReady(
     case "gif-speed":
     case "reverse-gif":
       return true;
+    case "rotate-gif":
+      return options.degrees !== 0 || options.flip !== "none";
     case "resize-gif":
       return options.percent > 0 || (Number.isInteger(options.width) && options.width >= 1 && options.width <= 4000);
     case "compress-gif":

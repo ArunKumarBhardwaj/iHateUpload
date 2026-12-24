@@ -4,7 +4,7 @@ import { gifWriter } from "@/lib/image-tools/gif";
 
 import { gifLoops, growRgba, type Frame } from "./compress";
 import { gifPictures } from "./decode";
-import { editGif, MIN_DELAY, resizedTo, retime, reverse } from "./edit";
+import { editGif, MIN_DELAY, resizedTo, retime, reverse, turnRgba, type Flip, type Turn } from "./edit";
 
 const W = 40;
 const H = 20;
@@ -90,5 +90,60 @@ describe("resize", () => {
     const src = Uint8ClampedArray.from([0, 0, 0, 255, 255, 255, 255, 255]);
     const out = growRgba(src, 2, 1, 4, 1);
     expect([...out]).toEqual([0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255]);
+  });
+});
+
+describe("turn and flip", () => {
+  // a b c
+  // d e f    each pixel's red value is its letter, so a picture reads as letters.
+  const letters = "abcdef";
+  const picture = () => {
+    const d = new Uint8ClampedArray(6 * 4);
+    for (let i = 0; i < 6; i++) d.set([letters.charCodeAt(i), 0, 0, 255], i * 4);
+    return d;
+  };
+  const read = (degrees: Turn, flip: Flip) => {
+    const t = turnRgba(picture(), 3, 2, degrees, flip);
+    const rows: string[] = [];
+    for (let y = 0; y < t.height; y++) {
+      let row = "";
+      for (let x = 0; x < t.width; x++) row += String.fromCharCode(t.rgba[(y * t.width + x) * 4]);
+      rows.push(row);
+    }
+    return rows.join(" ");
+  };
+
+  test("turns clockwise, and a quarter turn swaps width and height", () => {
+    expect(read(0, "none")).toBe("abc def");
+    expect(read(90, "none")).toBe("da eb fc");
+    expect(read(180, "none")).toBe("fed cba");
+    expect(read(270, "none")).toBe("cf be ad");
+  });
+
+  test("mirror swaps left and right, upside-down swaps top and bottom, then the turn applies", () => {
+    expect(read(0, "mirror")).toBe("cba fed");
+    expect(read(0, "upside-down")).toBe("def abc");
+    expect(read(90, "mirror")).toBe("fc eb da");
+  });
+
+  test("a whole GIF turns with its timing, frame count and loop kept", async () => {
+    // Left half one colour, right half another, so the turn can be seen.
+    const writer = gifWriter({ width: W, height: H, delayMs: 70, loop: true });
+    for (let f = 0; f < 3; f++) {
+      const d = new Uint8ClampedArray(W * H * 4);
+      for (let p = 0; p < W * H; p++) d.set(p % W < W / 2 ? [255, 0, 0, 255] : [0, f * 100, 255, 255], p * 4);
+      writer.add({ data: d, width: W, height: H } as never);
+    }
+    const bytes = new Uint8Array(await writer.finish().arrayBuffer());
+    const made = await editGif(bytes, { kind: "turn", degrees: 90, flip: "none" });
+    expect([made.width, made.height]).toEqual([H, W]);
+    // The decoder reuses one buffer, so read each frame as it comes.
+    const out: { delayMs: number; top: number[]; bottom: number[] }[] = [];
+    for (const p of gifPictures(made.bytes)) out.push({ delayMs: p.delayMs, top: [...p.rgba.subarray(0, 3)], bottom: [...p.rgba.subarray(p.rgba.length - 4, p.rgba.length - 1)] });
+    // A turn to the right puts the left half on top.
+    expect(out.map((f) => f.delayMs)).toEqual([70, 70, 70]);
+    expect(out[0].top).toEqual([255, 0, 0]);
+    expect(out.map((f) => f.bottom)).toEqual([[0, 0, 255], [0, 100, 255], [0, 200, 255]]);
+    expect(gifLoops(made.bytes)).toBe(gifLoops(bytes));
   });
 });

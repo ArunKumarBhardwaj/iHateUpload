@@ -46,6 +46,7 @@ const shortcuts: Partial<Record<ToolId, ToolId[]>> = {
   "resize-gif": ["compress-gif", "gif-speed", "reverse-gif", "split-gif", "resize-image"],
   "gif-speed": ["reverse-gif", "resize-gif", "compress-gif", "gif-to-mp4", "change-video-speed"],
   "reverse-gif": ["gif-speed", "resize-gif", "compress-gif", "split-gif", "reverse-audio"],
+  "rotate-gif": ["resize-gif", "reverse-gif", "compress-gif", "rotate-image", "rotate-video"],
   "split-gif": ["make-gif", "resize-gif", "video-to-images", "compress-gif", "split-image"],
   "image-to-base64": ["base64-to-image"],
   "base64-converter": ["base64-to-image", "image-to-base64"],

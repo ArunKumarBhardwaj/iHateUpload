@@ -81,6 +81,7 @@ export const TOOL_GROUPS: {
       "resize-gif",
       "gif-speed",
       "reverse-gif",
+      "rotate-gif",
       "split-gif",
       "social-image-maker",
       "social-image",

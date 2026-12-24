@@ -156,6 +156,7 @@ export type ToolId =
   | "resize-gif"
   | "gif-speed"
   | "reverse-gif"
+  | "rotate-gif"
   | "split-gif"
   | "audio-to-video"
   | "add-audio-to-video"
@@ -301,7 +302,8 @@ export type ToolDefinition = {
     | "burn-subtitles"
     | "resize-gif"
     | "gif-speed"
-    | "reverse-gif";
+    | "reverse-gif"
+    | "rotate-gif";
 };
 
 /** Every picture with pixels that a current browser opens, plus HEIC, which we decode ourselves. */
@@ -4232,6 +4234,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "reverse-gif",
+  },
+  {
+    id: "rotate-gif",
+    slug: "rotate-gif",
+    title: "Rotate & Flip GIF",
+    shortTitle: "Rotate GIF",
+    description:
+      "Turn an animated GIF a quarter or half turn, or mirror it, and keep it moving.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Rotate GIF",
+    seoTitle: "Rotate GIF Online Free — Turn or Flip an Animated GIF",
+    seoDescription:
+      "Rotate an animated GIF 90 or 180 degrees, or flip it, in your browser. Every frame, its timing and transparency are kept. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more animated GIFs.",
+      "Pick a turn, a flip, or both.",
+      "Click Rotate GIF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "rotate-gif",
   },
   {
     id: "split-gif",

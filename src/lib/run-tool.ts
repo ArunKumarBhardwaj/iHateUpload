@@ -389,6 +389,10 @@ export async function runTool(
       return import("@/lib/gif/edit-tool").then((m) =>
         m.processReverseGif(files, onProgress, options.kind === "reverse-gif" ? options : { boomerang: false }),
       );
+    case "rotate-gif":
+      return import("@/lib/gif/edit-tool").then((m) =>
+        m.processRotateGif(files, onProgress, options.kind === "rotate-gif" ? options : { degrees: 90, flip: "none" }),
+      );
     case "split-gif":
       return import("@/lib/gif/edit-tool").then((m) => m.processSplitGif(files, onProgress));
     case "compress-gif":

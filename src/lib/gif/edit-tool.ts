@@ -1,7 +1,7 @@
 import { batchBaseNames } from "@/lib/batch";
 import type { FileItem, ResultItem } from "@/lib/job";
 
-import { editGif, resizedTo, type GifEdit } from "./edit";
+import { editGif, resizedTo, type Flip, type GifEdit, type Turn } from "./edit";
 import { gifPictures, gifSize } from "./decode";
 
 const breathe = () => new Promise<void>((resolve) => setTimeout(resolve));
@@ -54,6 +54,9 @@ export const processGifSpeed = (files: FileItem[], onProgress: Progress, o: { sp
 
 export const processReverseGif = (files: FileItem[], onProgress: Progress, o: { boomerang: boolean }) =>
   eachGif(files, onProgress, o.boomerang ? "-boomerang" : "-reversed", () => ({ kind: "reverse", boomerang: o.boomerang }));
+
+export const processRotateGif = (files: FileItem[], onProgress: Progress, o: { degrees: Turn; flip: Flip }) =>
+  eachGif(files, onProgress, o.degrees === 0 ? "-flipped" : "-rotated", () => ({ kind: "turn", degrees: o.degrees, flip: o.flip }));
 
 const MAX_FRAMES = 1000;
 

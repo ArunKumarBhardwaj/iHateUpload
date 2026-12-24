@@ -2574,6 +2574,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. Everything happens in this browser tab. Nothing is sent anywhere.",
     },
   ],
+  "rotate-gif": [
+    {
+      q: "Does the GIF keep moving?",
+      a: "Yes. Every frame is turned the same way and keeps its own timing. The GIF loops as many times as before, and see-through parts stay see-through.",
+    },
+    {
+      q: "Is the picture blurred by turning it?",
+      a: "No. Quarter and half turns and flips move whole pixels, so nothing is smoothed. A quarter turn swaps the width and height.",
+    },
+    {
+      q: "What is the difference between Mirror and Upside down?",
+      a: "Mirror swaps left and right, like a selfie camera. Upside down swaps top and bottom. If you also pick a turn, the flip happens first.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. They are turned in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
   "split-gif": [
     {
       q: "Are the frames the full picture or only the changed parts?",

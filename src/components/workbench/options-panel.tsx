@@ -375,6 +375,8 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
       return "Every frame is resized the same way. Smaller GIFs are smoothed; larger ones keep hard pixel edges.";
     case "gif-speed":
       return "Browsers cannot play a frame faster than 20 ms, so very fast GIFs drop in-between frames to keep the speed.";
+    case "rotate-gif":
+      return "Mirror swaps left and right, like a selfie. A flip happens before the turn.";
     case "reverse-gif":
       return "Boomerang plays forwards and then back, so the loop has no jump.";
     case "add-audio":
@@ -569,6 +571,35 @@ export function OptionsPanel({
           disabled={disabled}
           onPick={(speed) => onOptions({ ...options, speed })}
         />
+      );
+
+    case "rotate-gif":
+      return (
+        <div className="space-y-5">
+          <Choice
+            label="Turn"
+            value={options.degrees}
+            items={[
+              [90, "90° right"],
+              [270, "90° left"],
+              [180, "180°"],
+              [0, "No turn"],
+            ]}
+            disabled={disabled}
+            onPick={(degrees) => onOptions({ ...options, degrees })}
+          />
+          <Choice
+            label="Flip"
+            value={options.flip}
+            items={[
+              ["none", "No flip"],
+              ["mirror", "Mirror"],
+              ["upside-down", "Upside down"],
+            ]}
+            disabled={disabled}
+            onPick={(flip) => onOptions({ ...options, flip })}
+          />
+        </div>
       );
 
     case "reverse-gif":
