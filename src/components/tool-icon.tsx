@@ -166,6 +166,7 @@ const DRAWN: Record<keyof typeof KIND, Partial<Record<ToolId, Drawing>>> = {
     "mute-video": VolumeX,
     "add-audio-to-video": Music,
     "add-subtitles-to-video": Captions,
+    "watermark-video": Stamp,
     "merge-video": Combine,
     "crop-video": Crop,
     "resize-video": Scaling,

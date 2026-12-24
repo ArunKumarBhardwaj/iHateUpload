@@ -223,7 +223,7 @@ export function imageOptionsHint(o: ImageToolOptions): string {
     case "image-redact":
       return "Drag over what you want hidden. Those pixels are replaced in the saved file, and its location data is dropped.";
     case "image-watermark":
-      return "Type your text. It scales with each photo, so a batch looks the same at every size.";
+      return "Type your text. It scales with each file, so a batch looks the same at every size.";
     case "image-join":
       return "Pictures join in list order. Nothing is scaled up, so the result stays sharp.";
     case "image-split":

@@ -161,6 +161,7 @@ export type ToolId =
   | "audio-to-video"
   | "add-audio-to-video"
   | "add-subtitles-to-video"
+  | "watermark-video"
   | "excel-to-csv"
   | "excel-to-json"
   | "image-to-base64"
@@ -4027,6 +4028,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "media",
     ui: "burn-subtitles",
+  },
+  {
+    id: "watermark-video",
+    slug: "watermark-video",
+    title: "Watermark Video",
+    shortTitle: "Watermark video",
+    description:
+      "Stamp your name or brand on a video, in a corner or repeated across it, before you share it.",
+    accept: VIDEO,
+    multiple: true,
+    ordered: false,
+    actionLabel: "Add watermark",
+    seoTitle: "Watermark Video Free — Add Text to Video, No Upload",
+    seoDescription:
+      "Add a text watermark to a video in your browser: a corner, the middle or tiled across. Pick size, strength and colour. Saved as MP4. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more videos.",
+      "Type the text and pick where it goes.",
+      "Click Add watermark and download the MP4.",
+    ],
+    showInNav: true,
+    kind: "media",
+    ui: "image-watermark",
   },
   {
     id: "crop-video",

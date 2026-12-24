@@ -91,6 +91,16 @@ function averageCells(area: ImageData, cols: number, rows: number) {
   return canvas;
 }
 
+/** The stamp alone on a clear sheet, to lay over video frames or a preview. */
+export function stampSheet(width: number, height: number, o: Options<"image-watermark">): HTMLCanvasElement {
+  const blank = newCanvas(width, height);
+  try {
+    return stampText(blank.canvas, o);
+  } finally {
+    freeCanvas(blank.canvas);
+  }
+}
+
 export function stampText(source: HTMLCanvasElement, o: Options<"image-watermark">) {
   const { canvas, ctx } = copyOf(source);
   const text = o.text.trim();

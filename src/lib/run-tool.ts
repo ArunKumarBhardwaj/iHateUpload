@@ -369,6 +369,9 @@ export async function runTool(
       return import("@/lib/media-tools/add-audio").then((m) =>
         m.processAddAudio(files, onProgress, options.kind === "add-audio" ? options : { keep: false, loop: true }),
       );
+    case "watermark-video":
+      if (options.kind !== "image-watermark") throw new Error("Watermark Video is missing its settings.");
+      return import("@/lib/media-tools/watermark-video").then((m) => m.processWatermarkVideo(files, onProgress, options));
     case "add-subtitles-to-video":
       return import("@/lib/subtitles/burn-tool").then((m) =>
         m.processAddSubtitles(

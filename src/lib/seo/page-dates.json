@@ -1,10 +1,10 @@
 {
  "https://www.ihateupload.com/": {
-  "print": "d79a0641",
+  "print": "6a5aab20",
   "date": "2026-12-24"
  },
  "https://www.ihateupload.com/tools": {
-  "print": "d79a0641",
+  "print": "6a5aab20",
   "date": "2026-12-24"
  },
  "https://www.ihateupload.com/privacy": {
@@ -674,6 +674,10 @@
  "https://www.ihateupload.com/tools/add-subtitles-to-video": {
   "print": "3b4ba03f",
   "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/watermark-video": {
+  "print": "065c8a43",
+  "date": "2026-12-24"
  },
  "https://www.ihateupload.com/tools/crop-video": {
   "print": "896f0aa2",

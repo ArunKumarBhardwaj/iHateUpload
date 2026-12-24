@@ -33,7 +33,7 @@ export const folders: Folder[] = [
     group("image-pdf", "Pictures to PDF", "image-to-pdf", "heic-to-pdf", "png-to-pdf", "tiff-to-pdf", "svg-to-pdf", "gif-to-pdf", "bmp-to-pdf"),
   ]),
   folder("media", "Video & audio", [
-    group("video-edit", "Edit video", "compress-video", "trim-video", "merge-video", "crop-video", "resize-video", "rotate-video", "change-video-speed"),
+    group("video-edit", "Edit video", "compress-video", "trim-video", "merge-video", "crop-video", "resize-video", "rotate-video", "change-video-speed", "watermark-video"),
     group("video-convert", "Convert video", "convert-video", "video-to-mp3", "video-to-gif", "gif-to-mp4", "video-to-images", "audio-to-video"),
     group("video-sound", "Sound & subtitles", "add-subtitles-to-video", "add-audio-to-video", "mute-video", "srt-to-vtt", "vtt-to-srt"),
     group("audio", "Audio", "trim-audio", "convert-audio", "join-audio", "change-audio-volume", "change-audio-speed", "remove-silence", "reverse-audio"),

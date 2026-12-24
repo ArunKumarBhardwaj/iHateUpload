@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { freeCanvas, stampSheet } from "@/lib/image-tools/effects";
 import { cropRect, formatTime, isMediaToolOptions } from "@/lib/media-tools/settings";
 import type { ToolOptions } from "@/lib/tool-options";
 
@@ -48,6 +49,26 @@ export function MediaPreview({
   }, [speed, keepPitch, state]);
 
   const isVideo = size !== null && size.width > 0;
+
+  // Watermark Video: the stamp drawn over the player as it will be over every frame.
+  const stamp = options.kind === "image-watermark" ? options : null;
+  const stampRef = useRef<HTMLCanvasElement>(null);
+  const stampKey = stamp ? JSON.stringify(stamp) : "";
+  useEffect(() => {
+    const canvas = stampRef.current;
+    if (!canvas || !stamp || !size || size.width === 0) return;
+    // Sizes follow the shorter side, so a smaller sheet looks the same as the full frame.
+    const scale = Math.min(1, 960 / size.width);
+    canvas.width = Math.round(size.width * scale);
+    canvas.height = Math.round(size.height * scale);
+    const ctx = canvas.getContext("2d")!;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const sheet = stampSheet(canvas.width, canvas.height, stamp);
+    ctx.drawImage(sheet, 0, 0);
+    freeCanvas(sheet);
+    // stampKey stands for every field of the stamp.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stampKey, size]);
   const crop = o?.kind === "video-crop" && size && isVideo ? cropRect(size.width, size.height, o) : null;
   const turn = o?.kind === "video-rotate" ? o : null;
   const sideways = turn ? turn.degrees % 180 !== 0 : false;
@@ -111,6 +132,9 @@ export function MediaPreview({
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         />
+        {stamp && isVideo ? (
+          <canvas ref={stampRef} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />
+        ) : null}
         {crop && size ? (
           <div
             aria-hidden

@@ -116,6 +116,7 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "compress-video": ["trim-video", "mute-video"],
   "convert-video": ["compress-video", "trim-video"],
   "mute-video": ["add-audio-to-video", "trim-video", "compress-video", "video-to-gif"],
+  "watermark-video": ["compress-video", "trim-video", "add-audio-to-video"],
   "add-audio-to-video": ["compress-video", "trim-video", "merge-video"],
   "add-subtitles-to-video": ["compress-video", "trim-video", "add-audio-to-video"],
   "merge-video": ["compress-video", "trim-video", "video-to-mp3"],

@@ -71,6 +71,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Split GIF | One PNG per frame, ZIP | Full composed frame as shown (not raw partial patches), up to 1000 frames | ❔ |
 | Add Audio to Video | Music or voice-over onto a video | Video packets copied byte for byte (no re-encode, checked against the source); replace the sound or keep it with music about 9 dB under; short songs loop, long ones cut with a 2 s fade; MP4, or WebM only when the codec needs it. 6 s test clip done in about 2.5 s in Chromium | ❔ |
 | Add Subtitles to Video | SRT or VTT burned into the frames, MP4 | Small, medium or large text scaled by the shorter side; bottom or top; outline or dark box; long lines wrapped; UTF-8, UTF-16 and Windows-1252 files; phone videos stored sideways come out upright; cues past the end counted in the note. Checked frame by frame against the source: frames with no cue unchanged | ❔ |
+| Watermark Video | Text stamp on every frame, MP4 | Same stamp, settings and look as Watermark Images (corner, centre or all over; size, strength, slant, colour) with a live preview on the player; phone videos stored sideways come out upright with the stamp in the right corner | ❔ |
 | XML to JSON, JSON to XML | Both ways, indented | Attributes as @ keys, repeated tags as lists, #text beside attributes, namespaces and CDATA kept, values stay text; bad XML or JSON names the line; keys that cannot be tag names are fixed and listed; XML read and written back gives the same JSON | ❔ |
 
 ## Gaps left

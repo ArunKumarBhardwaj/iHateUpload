@@ -642,7 +642,7 @@ export function ToolWorkspace({
                   disabled={locked}
                 />
               ) : null}
-              {hasImagePreview(options) ? (
+              {tool.kind !== "media" && hasImagePreview(options) ? (
                 <ImageEffectPreview files={files} options={options} onOptions={setOptions} disabled={locked} />
               ) : null}
               {options.kind === "scan" ? (

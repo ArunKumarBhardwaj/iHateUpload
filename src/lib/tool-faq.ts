@@ -2502,6 +2502,24 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. The video and the song are read and joined in this browser tab. Nothing is sent anywhere.",
     },
   ],
+  "watermark-video": [
+    {
+      q: "Can the watermark be removed afterwards?",
+      a: "Not easily. The text is drawn into every frame, not laid on top as a separate layer, so it shows in every app and player. Keep your original video if you may want a clean copy.",
+    },
+    {
+      q: "Does it look the same as Watermark Images?",
+      a: "Yes. Size is a share of the video's shorter side, so a phone video and a wide one get the same look, and a corner stamp is kept inside the picture however long the text is.",
+    },
+    {
+      q: "Does the video lose quality?",
+      a: "The picture is saved again at high quality to hold the stamp. The sound is kept as it is when it fits in MP4, and phone videos filmed upright stay upright.",
+    },
+    {
+      q: "Are my videos uploaded?",
+      a: "No. They are stamped in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
   "add-subtitles-to-video": [
     {
       q: "Will the subtitles show on Instagram, WhatsApp and TikTok?",
