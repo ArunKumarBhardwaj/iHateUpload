@@ -2108,6 +2108,42 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "Hundreds of megabytes work on a laptop. Up to 1,000 parts are made at a time, and Download all gives them as one ZIP.",
     },
   ],
+  "xml-to-json": [
+    {
+      q: "How do attributes and repeated tags come out?",
+      a: "An attribute like id=\"7\" becomes \"@id\": \"7\". A tag that repeats becomes a list, and text beside attributes or other tags goes under \"#text\". This is the layout most code and converters expect.",
+    },
+    {
+      q: "Why are numbers in quotes?",
+      a: "XML has no numbers, only text, so 007 stays \"007\" and a long ID keeps every digit. Turn them into numbers in your own code where you need to.",
+    },
+    {
+      q: "What is left out?",
+      a: "Comments and processing instructions. CDATA is read as plain text, and namespace prefixes such as soap: are kept in the names.",
+    },
+    {
+      q: "Is my file uploaded?",
+      a: "No. It is converted in your browser, so API responses and exports never leave your device.",
+    },
+  ],
+  "json-to-xml": [
+    {
+      q: "How do I make an attribute?",
+      a: "Start the key with @: {\"book\": {\"@id\": \"7\", \"title\": \"Dune\"}} gives <book id=\"7\"><title>Dune</title></book>. A \"#text\" key gives the tag's own text.",
+    },
+    {
+      q: "What happens to lists and keys with spaces?",
+      a: "A list repeats its tag once per item. Keys that cannot be tag names, such as \"first name\" or \"2nd\", become first_name and _2nd, and the result lists every key that was changed.",
+    },
+    {
+      q: "What is the root element?",
+      a: "If the JSON has one top-level key, that key is the root. Otherwise everything goes inside <root>, and a top-level list becomes <item> tags.",
+    },
+    {
+      q: "Is my file uploaded?",
+      a: "No. It is converted in your browser. Nothing is sent anywhere.",
+    },
+  ],
   "yaml-to-json": [
     {
       q: "Is my file uploaded?",

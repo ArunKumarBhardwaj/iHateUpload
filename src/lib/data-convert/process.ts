@@ -5,6 +5,7 @@ import type { ToolOptions } from "@/lib/tool-options";
 import { csvToJson, jsonToCsv } from "./csv-json";
 import { mergeCsv } from "./merge-csv";
 import { splitCsv } from "./split-csv";
+import { jsonToXml, xmlToJson } from "./xml-json";
 import { jsonToYaml, yamlToJson } from "./yaml-json";
 
 /** Past this, the text is a download only: a huge block of text would freeze the page. */
@@ -69,6 +70,26 @@ export function processJsonToYaml(files: FileItem[], onProgress: (ratio: number)
     text: jsonToYaml(text).yaml,
     note: "Words like yes, on and dates are quoted, so every YAML reader gets the same values back.",
   }));
+}
+
+export function processXmlToJson(files: FileItem[], onProgress: (ratio: number) => void) {
+  return convert(files, onProgress, "json", "application/json", (text) => {
+    const { json, root } = xmlToJson(text);
+    return { text: json, note: `<${root}> is the top key. Attributes start with @; values stay text, as in the XML.` };
+  });
+}
+
+export function processJsonToXml(files: FileItem[], onProgress: (ratio: number) => void) {
+  return convert(files, onProgress, "xml", "application/xml", (text) => {
+    const { xml, renamed } = jsonToXml(text);
+    const shown = renamed.slice(0, 3).map((k) => `"${k}"`).join(", ");
+    return {
+      text: xml,
+      note: renamed.length
+        ? `${renamed.length} key${renamed.length === 1 ? "" : "s"} could not be a tag name and ${renamed.length === 1 ? "was" : "were"} made safe: ${shown}${renamed.length > 3 ? " and more" : ""}.`
+        : "Keys starting with @ became attributes; lists repeat their tag.",
+    };
+  });
 }
 
 export async function processSplitCsv(files: FileItem[], onProgress: (ratio: number) => void, options: ToolOptions): Promise<ResultItem[]> {

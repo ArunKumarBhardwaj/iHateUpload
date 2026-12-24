@@ -201,6 +201,8 @@ const DRAWN: Record<keyof typeof KIND, Partial<Record<ToolId, Drawing>>> = {
     "json-to-csv": "CSV",
     "yaml-to-json": "{ }",
     "json-to-yaml": "YML",
+    "xml-to-json": "{ }",
+    "json-to-xml": "XML",
     "merge-excel": SquaresUnite,
     "merge-csv": FileStack,
     "split-csv": Scissors,

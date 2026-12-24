@@ -150,7 +150,10 @@
             ".yaml",
             ".yml",
             "application/x-yaml",
-            "text/yaml"
+            "text/yaml",
+            "application/xml",
+            "text/xml",
+            ".xml"
           ]
         }
       ]
@@ -341,6 +344,12 @@
         "text/yaml": [
           ".yaml",
           ".yml"
+        ],
+        "application/xml": [
+          ".xml"
+        ],
+        "text/xml": [
+          ".xml"
         ]
       },
       "launch_type": "single-client"

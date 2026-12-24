@@ -147,6 +147,8 @@ export type ToolId =
   | "vtt-to-srt"
   | "yaml-to-json"
   | "json-to-yaml"
+  | "xml-to-json"
+  | "json-to-xml"
   | "split-csv"
   | "merge-csv"
   | "gif-to-mp4"
@@ -3629,6 +3631,52 @@ export const TOOLS: ToolDefinition[] = [
       "Add one or more .json files.",
       "Click Convert to YAML.",
       "Copy the YAML or download the .yaml files.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "xml-to-json",
+    slug: "xml-to-json",
+    title: "XML to JSON",
+    shortTitle: "XML → JSON",
+    description:
+      "Turn an XML file, feed or API response into JSON. Attributes, lists and namespaces come along.",
+    accept: ".xml,application/xml,text/xml",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to JSON",
+    seoTitle: "XML to JSON Converter Free — No Upload",
+    seoDescription:
+      "Convert XML to JSON in your browser. Attributes become @ keys, repeated tags become lists, and errors show the line. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more .xml files.",
+      "Click Convert to JSON.",
+      "Copy the JSON or download the .json files.",
+    ],
+    showInNav: true,
+    kind: "file",
+    ui: "none",
+  },
+  {
+    id: "json-to-xml",
+    slug: "json-to-xml",
+    title: "JSON to XML",
+    shortTitle: "JSON → XML",
+    description:
+      "Turn JSON into indented XML. Keys starting with @ become attributes, and lists repeat the tag.",
+    accept: ".json,application/json",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Convert to XML",
+    seoTitle: "JSON to XML Converter Free — No Upload",
+    seoDescription:
+      "Convert JSON to valid, indented XML in your browser. Keys that cannot be tag names are fixed and listed. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more .json files.",
+      "Click Convert to XML.",
+      "Copy the XML or download the .xml files.",
     ],
     showInNav: true,
     kind: "file",

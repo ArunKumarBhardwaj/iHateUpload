@@ -41,7 +41,7 @@ export const folders: Folder[] = [
   folder("files", "Files & data", [
     group("zip", "ZIP & archives", "extract-zip", "create-zip", "extract-rar"),
     group("file-check", "Lock & check files", "encrypt-file", "decrypt-file", "file-compare", "duplicate-files", "file-inspector", "file-checksum"),
-    group("data", "Spreadsheets & data", "csv-to-excel", "excel-to-csv", "merge-excel", "merge-csv", "split-csv", "csv-to-json", "json-to-csv", "json-to-excel", "excel-to-json", "yaml-to-json", "json-to-yaml"),
+    group("data", "Spreadsheets & data", "csv-to-excel", "excel-to-csv", "merge-excel", "merge-csv", "split-csv", "csv-to-json", "json-to-csv", "json-to-excel", "excel-to-json", "yaml-to-json", "json-to-yaml", "xml-to-json", "json-to-xml"),
   ]),
   folder("utilities", "Everyday tools", [
     group("papers", "Resumes & invoices", "resume-builder", "invoice-generator", "receipt-generator", "signature-generator"),

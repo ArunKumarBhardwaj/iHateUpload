@@ -331,6 +331,10 @@ export async function runTool(
       return import("@/lib/data-convert/process").then((m) => m.processYamlToJson(files, onProgress));
     case "json-to-yaml":
       return import("@/lib/data-convert/process").then((m) => m.processJsonToYaml(files, onProgress));
+    case "xml-to-json":
+      return import("@/lib/data-convert/process").then((m) => m.processXmlToJson(files, onProgress));
+    case "json-to-xml":
+      return import("@/lib/data-convert/process").then((m) => m.processJsonToXml(files, onProgress));
     case "srt-to-vtt":
       return import("@/lib/subtitles/process").then((m) => m.processSrtToVtt(files, onProgress));
     case "vtt-to-srt":
