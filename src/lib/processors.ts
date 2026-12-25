@@ -8,6 +8,7 @@ import type { PDFPageProxy } from "pdfjs-dist";
 
 import { compressInWorker } from "@/lib/compress-client";
 import { COMPRESS_PLANS } from "@/lib/compress-plans";
+import { cropPixels } from "@/lib/crop-box";
 import type { FileItem, ResultItem } from "@/lib/job";
 import { flipPage } from "@/lib/page-ops";
 import { stripPdfMetadata } from "@/lib/pdf-meta";
@@ -414,15 +415,12 @@ export async function processCropImage(
   const source = await drawFileToCanvas(item.file);
   const cropped = document.createElement("canvas");
   try {
-    const sx = Math.round(options.box.x * source.width);
-    const sy = Math.round(options.box.y * source.height);
-    const sw = Math.max(1, Math.round(options.box.w * source.width));
-    const sh = Math.max(1, Math.round(options.box.h * source.height));
-    cropped.width = sw;
-    cropped.height = sh;
+    const { left, top, width, height } = cropPixels(source, options.box);
+    cropped.width = width;
+    cropped.height = height;
     const ctx = cropped.getContext("2d");
     if (!ctx) throw new Error("Canvas is not available in this browser.");
-    ctx.drawImage(source, sx, sy, sw, sh, 0, 0, sw, sh);
+    ctx.drawImage(source, left, top, width, height, 0, 0, width, height);
   } catch (error) {
     releaseCanvas(cropped);
     throw error;

@@ -53,6 +53,7 @@ import { shouldWarnLargeJob } from "@/lib/device-caps";
 import { runTool } from "@/lib/run-tool";
 import { isWorkflowTool } from "@/lib/workflow/catalog";
 import { shareFragment } from "@/lib/workflow/share";
+import { clampCanvasSize } from "@/lib/pdf-image";
 import type { FileFacts } from "@/lib/preview";
 import { TOOL_GROUPS } from "@/lib/tool-groups";
 import { showsThumbnails, useFilePreviews } from "@/lib/use-previews";
@@ -807,6 +808,7 @@ export function ToolWorkspace({
                   onBox={(box) => setOptions({ ...options, box })}
                   disabled={locked}
                   label="Keep this area"
+                  outputSize={(size) => clampCanvasSize(size.width, size.height)}
                 />
               ) : null}
               {options.kind === "extract-images" && files[0] ? (
