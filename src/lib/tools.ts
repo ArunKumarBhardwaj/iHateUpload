@@ -156,6 +156,7 @@ export type ToolId =
   | "resize-gif"
   | "gif-speed"
   | "reverse-gif"
+  | "crop-gif"
   | "rotate-gif"
   | "split-gif"
   | "audio-to-video"
@@ -4258,6 +4259,29 @@ export const TOOLS: ToolDefinition[] = [
     showInNav: true,
     kind: "image",
     ui: "reverse-gif",
+  },
+  {
+    id: "crop-gif",
+    slug: "crop-gif",
+    title: "Crop GIF",
+    shortTitle: "Crop GIF",
+    description:
+      "Drag a box on an animated GIF to cut off the edges, and keep it moving.",
+    accept: "image/gif,.gif",
+    multiple: true,
+    ordered: false,
+    actionLabel: "Crop GIF",
+    seoTitle: "Crop GIF Online Free — Cut an Animated GIF, No Upload",
+    seoDescription:
+      "Crop an animated GIF in your browser. Drag a box to cut borders or captions. Every frame keeps its timing and sharpness. Nothing is uploaded.",
+    seoHowTo: [
+      "Add one or more animated GIFs.",
+      "Drag the box over the part you want to keep.",
+      "Click Crop GIF and download.",
+    ],
+    showInNav: true,
+    kind: "image",
+    ui: "image-crop",
   },
   {
     id: "rotate-gif",

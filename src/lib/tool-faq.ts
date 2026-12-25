@@ -2592,6 +2592,28 @@ export const TOOL_FAQ: Record<ToolId, FaqItem[]> = {
       a: "No. Everything happens in this browser tab. Nothing is sent anywhere.",
     },
   ],
+  "crop-gif": [
+    {
+      q: "Does the GIF keep moving?",
+      a: "Yes. Every frame is cut to the same box and keeps its own timing. The GIF loops as many times as before, and see-through parts stay see-through.",
+    },
+    {
+      q: "Does cropping make the GIF blurry?",
+      a: "No. The pixels inside the box are kept as they are, and nothing is stretched. To change the size as well, use Resize GIF afterwards.",
+    },
+    {
+      q: "How do I set the box exactly?",
+      a: "The size you will get is shown above the picture. Click the box or its round corner, then press the arrow keys to move or resize it by 1%. Hold Shift for 10%.",
+    },
+    {
+      q: "Can I crop several GIFs at once?",
+      a: "Yes. The preview shows the first one, and the same area is kept in the others, whatever their size.",
+    },
+    {
+      q: "Are my GIFs uploaded?",
+      a: "No. They are cropped in this browser tab. Nothing is sent anywhere.",
+    },
+  ],
   "rotate-gif": [
     {
       q: "Does the GIF keep moving?",

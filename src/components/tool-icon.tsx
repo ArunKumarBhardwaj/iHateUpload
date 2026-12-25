@@ -126,6 +126,7 @@ const DRAWN: Record<keyof typeof KIND, Partial<Record<ToolId, Drawing>>> = {
     "resize-gif": Scaling,
     "gif-speed": Gauge,
     "reverse-gif": Rewind,
+    "crop-gif": Crop,
     "rotate-gif": RotateCw,
     "split-gif": Scissors,
     "social-image-maker": LayoutTemplate,

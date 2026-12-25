@@ -392,6 +392,9 @@ export async function runTool(
       return import("@/lib/gif/edit-tool").then((m) =>
         m.processReverseGif(files, onProgress, options.kind === "reverse-gif" ? options : { boomerang: false }),
       );
+    case "crop-gif":
+      if (options.kind !== "image-crop") throw new Error("Crop GIF needs a crop box.");
+      return import("@/lib/gif/edit-tool").then((m) => m.processCropGif(files, onProgress, options));
     case "rotate-gif":
       return import("@/lib/gif/edit-tool").then((m) =>
         m.processRotateGif(files, onProgress, options.kind === "rotate-gif" ? options : { degrees: 90, flip: "none" }),

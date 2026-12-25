@@ -1,11 +1,11 @@
 {
  "https://www.ihateupload.com/": {
-  "print": "6a5aab20",
-  "date": "2026-12-24"
+  "print": "3a661432",
+  "date": "2026-12-25"
  },
  "https://www.ihateupload.com/tools": {
-  "print": "6a5aab20",
-  "date": "2026-12-24"
+  "print": "3a661432",
+  "date": "2026-12-25"
  },
  "https://www.ihateupload.com/privacy": {
   "print": "f9be1001",
@@ -714,6 +714,10 @@
  "https://www.ihateupload.com/tools/reverse-gif": {
   "print": "d95f1d67",
   "date": "2026-12-21"
+ },
+ "https://www.ihateupload.com/tools/crop-gif": {
+  "print": "556f90fe",
+  "date": "2026-12-25"
  },
  "https://www.ihateupload.com/tools/rotate-gif": {
   "print": "12958f9e",

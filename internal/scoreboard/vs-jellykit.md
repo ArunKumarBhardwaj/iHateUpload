@@ -67,6 +67,7 @@ File Hash, added the night before, did the same job as File Checksum and was fol
 | Resize GIF | Animated GIF at a new size | By percent or exact width; enlarging keeps hard pixel edges, shrinking averages; timing, loop count and see-through kept | ❔ |
 | GIF Speed | Faster or slower GIF | 0.25× to 4×; 10 ms rounding carried so length does not drift; frames under 20 ms merged so browsers do not slow them down | ❔ |
 | Reverse GIF | Backwards or boomerang GIF | Boomerang does not repeat the turning frames; timing and loop count kept | ❔ |
+| Crop GIF | Drag a box on an animated GIF | Same box as Crop Image: live size in pixels, arrow keys, several GIFs at once. Pixels are kept, not resampled; timing, loop count and see-through kept. 40-frame and see-through test GIFs: every frame pixel-identical to the source area in Chromium | ❔ |
 | Rotate & Flip GIF | Quarter or half turn, mirror or upside down | Whole pixels moved, so nothing is smoothed; timing, loop count and see-through kept. 40-frame test GIF: every frame pixel-identical to the expected turn in Chromium | ❔ |
 | Split GIF | One PNG per frame, ZIP | Full composed frame as shown (not raw partial patches), up to 1000 frames | ❔ |
 | Add Audio to Video | Music or voice-over onto a video | Video packets copied byte for byte (no re-encode, checked against the source); replace the sound or keep it with music about 9 dB under; short songs loop, long ones cut with a 2 s fade; MP4, or WebM only when the codec needs it. 6 s test clip done in about 2.5 s in Chromium | ❔ |

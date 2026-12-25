@@ -110,6 +110,7 @@ export const CONTINUE_MAP: Partial<Record<ToolId, ToolId[]>> = {
   "resize-gif": ["compress-gif", "gif-to-mp4"],
   "gif-speed": ["compress-gif", "gif-to-mp4"],
   "reverse-gif": ["gif-speed", "compress-gif", "gif-to-mp4"],
+  "crop-gif": ["compress-gif", "resize-gif", "gif-to-mp4"],
   "rotate-gif": ["compress-gif", "resize-gif", "gif-to-mp4"],
   "split-gif": ["make-gif", "image-to-pdf", "compress-image"],
   "trim-video": ["compress-video", "video-to-gif", "mute-video", "video-to-mp3"],

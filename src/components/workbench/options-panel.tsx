@@ -185,6 +185,8 @@ export function batchHint(options: ToolOptions, fileCount: number): string | nul
         : `A different crop per page works on one PDF. Pick All pages to crop all ${fileCount}.`;
     case "redact":
       return `The preview shows the first file. Boxes you draw are blacked out at the same spot in ${rest}, and the kinds of data you accept are found again in each of them.`;
+    case "image-crop":
+      return `The preview shows the first file. The same area is kept in ${rest}, whatever ${others === 1 ? "its" : "their"} size.`;
     case "extract-images":
       return `The grid shows the first file. The size filter applies to ${rest} too; every image that passes it is kept.`;
     case "ocr":
@@ -344,7 +346,7 @@ export function optionsHint(options: ToolOptions, actionLabel: string): string {
     case "scan":
       return "Use the camera or drop photos. Drag the corners to the page edges, pick a filter, then make the PDF. Nothing leaves this tab.";
     case "image-crop":
-      return "Drag the box on the photo. Only that area is kept.";
+      return "Drag the box on the picture, or use the arrow keys. Only that area is kept.";
     case "image-turn":
       return "Turn the photo or flip it. The file stays in this tab.";
     case "target-kb":
@@ -2385,7 +2387,7 @@ export function OptionsPanel({
     case "image-crop":
       return (
         <p className="text-sm text-muted-foreground">
-          Drag the box on the photo. Only that area is kept.
+          Drag the box to move it, or its round corner to resize it. The arrow keys work too.
         </p>
       );
 

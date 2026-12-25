@@ -29,7 +29,7 @@ export const folders: Folder[] = [
     group("image-forms", "Forms & social media", "exam-photo", "passport-photo", "social-image", "social-image-maker", "collage-maker", "join-images", "split-image", "screenshot-studio"),
     group("image-clean", "Background & privacy", "background-remover", "remove-white-background", "redact-image", "remove-photo-metadata"),
     group("image-read", "Read text & codes", "image-to-text", "image-to-excel", "read-qr-code", "read-barcode", "image-palette", "image-to-base64", "base64-to-image"),
-    group("gif", "GIFs", "make-gif", "compress-gif", "resize-gif", "gif-speed", "reverse-gif", "rotate-gif", "split-gif"),
+    group("gif", "GIFs", "make-gif", "compress-gif", "resize-gif", "crop-gif", "gif-speed", "reverse-gif", "rotate-gif", "split-gif"),
     group("image-pdf", "Pictures to PDF", "image-to-pdf", "heic-to-pdf", "png-to-pdf", "tiff-to-pdf", "svg-to-pdf", "gif-to-pdf", "bmp-to-pdf"),
   ]),
   folder("media", "Video & audio", [

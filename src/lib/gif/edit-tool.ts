@@ -1,5 +1,7 @@
 import { batchBaseNames } from "@/lib/batch";
+import { cropPixels } from "@/lib/crop-box";
 import type { FileItem, ResultItem } from "@/lib/job";
+import type { RatioBox } from "@/lib/tool-options";
 
 import { editGif, resizedTo, type Flip, type GifEdit, type Turn } from "./edit";
 import { gifPictures, gifSize } from "./decode";
@@ -54,6 +56,10 @@ export const processGifSpeed = (files: FileItem[], onProgress: Progress, o: { sp
 
 export const processReverseGif = (files: FileItem[], onProgress: Progress, o: { boomerang: boolean }) =>
   eachGif(files, onProgress, o.boomerang ? "-boomerang" : "-reversed", () => ({ kind: "reverse", boomerang: o.boomerang }));
+
+/** The box is a share of the picture, so one box fits GIFs of any size. */
+export const processCropGif = (files: FileItem[], onProgress: Progress, o: { box: RatioBox }) =>
+  eachGif(files, onProgress, "-cropped", (size) => ({ kind: "crop", ...cropPixels(size, o.box) }));
 
 export const processRotateGif = (files: FileItem[], onProgress: Progress, o: { degrees: Turn; flip: Flip }) =>
   eachGif(files, onProgress, o.degrees === 0 ? "-flipped" : "-rotated", () => ({ kind: "turn", degrees: o.degrees, flip: o.flip }));
