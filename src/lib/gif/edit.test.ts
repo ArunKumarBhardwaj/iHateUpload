@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 
 import { gifWriter } from "@/lib/image-tools/gif";
 
-import { gifLoops, growRgba, type Frame } from "./compress";
+import { gifLoops, growRgba, packFrames, type Frame } from "./compress";
 import { gifPictures } from "./decode";
-import { editGif, MIN_DELAY, resizedTo, retime, reverse, turnRgba, type Flip, type Turn } from "./edit";
+import { cropRgba, editGif, MIN_DELAY, resizedTo, retime, reverse, turnRgba, type Flip, type Turn } from "./edit";
 
 const W = 40;
 const H = 20;
@@ -145,5 +145,58 @@ describe("turn and flip", () => {
     expect(out[0].top).toEqual([255, 0, 0]);
     expect(out.map((f) => f.bottom)).toEqual([[0, 0, 255], [0, 100, 255], [0, 200, 255]]);
     expect(gifLoops(made.bytes)).toBe(gifLoops(bytes));
+  });
+});
+
+describe("crop", () => {
+  test("keeps the pixels inside the area, row by row", () => {
+    // A 4 x 3 picture where each pixel's red is its index.
+    const d = new Uint8ClampedArray(4 * 3 * 4);
+    for (let p = 0; p < 12; p++) d.set([p, 0, 0, 255], p * 4);
+    const out = cropRgba(d, 4, { left: 1, top: 1, width: 2, height: 2 });
+    expect([out[0], out[4], out[8], out[12]]).toEqual([5, 6, 9, 10]);
+    expect(out.length).toBe(16);
+  });
+
+  test("a whole GIF is cut to the area with its timing and loop kept", async () => {
+    // Red everywhere but a block whose blue changes per frame. The crop is exactly that block.
+    const area = { left: 13, top: 5, width: 11, height: 7 };
+    const writer = gifWriter({ width: W, height: H, delayMs: 70, loop: true });
+    for (let f = 0; f < 3; f++) {
+      const d = new Uint8ClampedArray(W * H * 4);
+      for (let p = 0; p < W * H; p++) {
+        const x = p % W, y = Math.floor(p / W);
+        const inside = x >= 13 && x < 24 && y >= 5 && y < 12;
+        d.set(inside ? [0, f * 100, 255, 255] : [255, 0, 0, 255], p * 4);
+      }
+      writer.add({ data: d, width: W, height: H } as never);
+    }
+    const bytes = new Uint8Array(await writer.finish().arrayBuffer());
+    const made = await editGif(bytes, { kind: "crop", ...area });
+    expect([made.width, made.height]).toEqual([11, 7]);
+    let f = 0;
+    for (const p of gifPictures(made.bytes)) {
+      expect(p.delayMs).toBe(70);
+      const off = [];
+      for (let i = 0; i < p.rgba.length; i += 4) if (p.rgba[i] !== 0 || p.rgba[i + 1] !== f * 100 || p.rgba[i + 2] !== 255) off.push(i / 4);
+      expect(off).toEqual([]);
+      f++;
+    }
+    expect(f).toBe(3);
+    expect(gifLoops(made.bytes)).toBe(gifLoops(bytes));
+  });
+
+  test("see-through pixels stay see-through", async () => {
+    // A clear picture with one solid column, which moves right by a pixel per frame.
+    const frames = [0, 1].map((f) => {
+      const d = new Uint8ClampedArray(W * H * 4);
+      for (let y = 0; y < H; y++) d.set([0, 200, 0, 255], (y * W + 10 + f) * 4);
+      return { rgba: d, delayMs: 50 };
+    });
+    const packed = await packFrames(frames, { width: W, height: H }, { strength: "light", dropFrames: false }, 0);
+    const made = await editGif(packed.bytes, { kind: "crop", left: 10, top: 0, width: 3, height: H });
+    const seen: number[][] = [];
+    for (const p of gifPictures(made.bytes)) seen.push([p.rgba[3], p.rgba[7], p.rgba[11]]);
+    expect(seen).toEqual([[255, 0, 0], [0, 255, 0]]);
   });
 });

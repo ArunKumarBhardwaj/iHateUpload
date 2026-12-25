@@ -12,7 +12,11 @@ export type GifEdit =
   | { kind: "resize"; width: number; height: number }
   | { kind: "speed"; speed: number }
   | { kind: "reverse"; boomerang: boolean }
-  | { kind: "turn"; degrees: Turn; flip: Flip };
+  | { kind: "turn"; degrees: Turn; flip: Flip }
+  | ({ kind: "crop" } & Area);
+
+/** Whole pixels, inside the picture. */
+export type Area = { left: number; top: number; width: number; height: number };
 
 /** Clockwise. */
 export type Turn = 0 | 90 | 180 | 270;
@@ -93,6 +97,16 @@ function collect(frames: Iterable<Frame>, width: number, height: number): Frame[
   return all;
 }
 
+/** The pixels inside `area` of a picture `width` pixels wide. */
+export function cropRgba(rgba: Uint8ClampedArray, width: number, area: Area): Uint8ClampedArray<ArrayBuffer> {
+  const out = new Uint8ClampedArray(area.width * area.height * 4);
+  for (let y = 0; y < area.height; y++) {
+    const from = ((area.top + y) * width + area.left) * 4;
+    out.set(rgba.subarray(from, from + area.width * 4), y * area.width * 4);
+  }
+  return out;
+}
+
 export function editGif(
   bytes: Uint8Array,
   edit: GifEdit,
@@ -119,6 +133,12 @@ export function editGif(
         for (const f of gifPictures(bytes)) yield { ...f, rgba: turnRgba(f.rgba, size.width, size.height, edit.degrees, edit.flip).rgba };
       };
       return packFrames(turned(), out, keep, loops, onProgress, breathe);
+    }
+    case "crop": {
+      const cropped = function* () {
+        for (const f of gifPictures(bytes)) yield { ...f, rgba: cropRgba(f.rgba, size.width, edit) };
+      };
+      return packFrames(cropped(), { width: edit.width, height: edit.height }, keep, loops, onProgress, breathe);
     }
   }
 }
